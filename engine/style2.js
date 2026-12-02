@@ -42,3 +42,6 @@ WORDS.forEach(([t0,w])=>{if(!HITS.some(h=>Math.abs(h[0]-t0)<0.05))HITS.push([t0,
 // мягкая виньетка 15% по краям
 function vignette15(){ctx.save();ctx.setTransform(1,0,0,1,0,0);const g=ctx.createRadialGradient(540,960,620,540,960,1250);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,0.15)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.restore();}
 const _grain0=grain;grain=function(t){vignette15();_grain0(t);};
+
+// Зерно и виньетка отключены по просьбе пользователя
+grain=function(t){};
