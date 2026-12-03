@@ -13,7 +13,7 @@ i=s.index('const HITS=');j=s.index('\n',s.index('const WORDS=',i))
 s=s[:i]+open(J('hw.js'),encoding='utf-8').read().strip()+s[j:]
 i=s.index('function loop(')
 code=''.join(open(E1(f),encoding='utf-8').read()+'\n' for f in ['chars.js','scenes.js','ep.js','style3.js','style4.js'])
-code+=''.join(open(J(f),encoding='utf-8').read()+'\n' for f in ['lip.js','scenes2.js','sc.js'])
+code+=''.join(open(J(f),encoding='utf-8').read()+'\n' for f in ['lip.js','scenes2.js','bg5.js','sc.js'])
 s=s[:i]+code+s[i:]
 b=base64.b64encode(open(J('mix.mp3'),'rb').read()).decode()
 s=re.sub(r'data:audio/mpeg;base64,[A-Za-z0-9+/=]+',lambda m:'data:audio/mpeg;base64,'+b,s,count=1)
