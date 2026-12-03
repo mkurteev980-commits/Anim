@@ -18,6 +18,6 @@ function bgPodezd(){
 render=function(t){ctx.setTransform(1,0,0,1,0,0);bgPodezd();
  ctx.fillStyle='rgba(20,16,18,0.88)';rr(30,24,1020,96,16);ctx.fill();ctx.font='900 56px Montserrat';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText('НОВЫЙ СЕРИАЛ · ГЕРОИ',540,92);
  const cast=[[TIMUR,'ТИМУР',{look:[6,0],mouth:'o'}],[ZINA,'БАБА ЗИНА',{look:[2,2]}],[GOSHA,'ДЯДЯ ГОША',{look:[-4,0]}],[ZHILEC,'ЖИЛЕЦ С 9-ГО',{look:[0,0]}]];
- cast.forEach(([c,n,o],i)=>{const x=140+i*267,y=270;ctx.save();ctx.beginPath();circ(x,y,120);ctx.fillStyle='#F4ECD8';ctx.fill();ctx.lineWidth=12;ctx.strokeStyle=OLR;ctx.stroke();ctx.clip();person(x,y+1150*0.93,1150,P_(c,o),t);ctx.restore();
+ cast.forEach(([c,n,o],i)=>{const x=140+i*267,y=270;ctx.save();ctx.beginPath();circ(x,y,120);ctx.fillStyle='#F4ECD8';ctx.fill();ctx.lineWidth=12;ctx.strokeStyle=OLR;ctx.stroke();ctx.clip();person(x,y+1000*0.97,1000,P_(c,o),t);ctx.restore();
   ctx.fillStyle='rgba(20,16,18,0.88)';rr(x-120,400,240,52,10);ctx.fill();ctx.font='900 26px Montserrat';ctx.fillStyle='#F2C040';ctx.fillText(n,x,436);});
- [[TIMUR,135,760,{look:[6,0],mouth:"o"}],[ZINA,400,680,{look:[2,2]}],[GOSHA,665,780,{look:[-4,0]}],[ZHILEC,930,830,{look:[0,0]}]].forEach(([c,x,h,o])=>person(x,1790,h,P_(c,o),t));};
+ [[TIMUR,140,680,{look:[6,0],mouth:"o"}],[ZINA,405,600,{look:[2,2]}],[GOSHA,672,700,{look:[-4,0]}],[ZHILEC,940,740,{look:[0,0]}]].forEach(([c,x,h,o])=>person(x,1790,h,P_(c,o),t));};

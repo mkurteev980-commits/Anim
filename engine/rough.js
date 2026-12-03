@@ -1,5 +1,4 @@
 // ===== СТИЛЬ «ГРУБЫЙ 2D»: толстые чёрные контуры, плоские цвета, угловатые формы, огромные кисти =====
-// Копия из serialy/novyi/rough.js. Подключать после chars.js «Новенького» (без style3/style4). Лист: serialy/novyi/character_sheet.html
 // Подключать после chars.js «Новенького» (person/tube/mitt/pattern/shoe). Без style3/style4.
 const OLR='#141012';let CHK=0;
 const _F=F;F=function(c,lw=4.5){_F(c,CHK?Math.max(lw,5)*1.8:lw);};
@@ -11,7 +10,7 @@ const _mitt=mitt;mitt=function(x,y,a,s,col){ctx.save();ctx.translate(x,y);ctx.ro
 const _person=person;person=function(x,y,h,o,t){CHK=1;_person(x,y,h,o,t);CHK=0;extras(x,y,h,o,t);};
 // --- голова: угловатое лицо, большие круглые глаза с радужкой, нос-уголок, маленький рот
 head=function(o,t,sk){const tn=o.turn||0,dk=shade(sk,0.8);
- const FACE=()=>P([[-78,-100],[78,-100],[88,8],[66,96],[22,124],[-22,124],[-66,96],[-88,8]]);
+ const FACE=()=>P([[-76,-100],[76,-100],[84,20],[70,92,30,118],[0,124],[-30,118,-70,92],[-84,20]]);
  if(o.hairS==='bob'){P([[-104,90],[-110,-60],[-70,-136],[70,-136],[110,-60],[104,90],[70,96],[76,-40],[-76,-40],[-70,96]]);_F(o.hair,10);}
  [-1,1].forEach(s=>{const ex=s*88+tn*10;P([[ex,-14],[ex+s*24,-6],[ex+s*26,30],[ex+s*8,44],[ex,40]]);_F(sk,8);});
  FACE();_F(sk,10);
@@ -23,7 +22,7 @@ head=function(o,t,sk){const tn=o.turn||0,dk=shade(sk,0.8);
   if(lid>0){ctx.save();circ(ex,ey,er);ctx.clip();ctx.fillStyle=sk;ctx.fillRect(ex-er-3,ey-er-3,2*er+6,(2*er+6)*lid);ctx.restore();_S([[ex-er,ey-er+lid*2*er],[ex+er,ey-er+lid*2*er]],8,OLR);}
   circ(ex,ey,er);ctx.lineWidth=8;ctx.strokeStyle=OLR;ctx.stroke();});
  const b=o.brow||0;[-1,1].forEach(s=>{const bx=s*31+tn*16;_S([[bx-s*18,-34-b*8],[bx+s*18,-40+b*2]],9,o.browC||shade(o.hair,0.7));});
- _S([[8+tn*20,22],[18+tn*22,58],[2+tn*20,62]],7,OLR);
+ _S([[6+tn*20,20],[16+tn*22,58],[2+tn*20,62]],5.5,OLR);circ(12+tn*22,60,3);ctx.fillStyle=OLR;ctx.fill();
  const m=o.mouth||'line',mx=tn*16,my=88;
  if(m==='o'){ell(mx,my,10,13);_F('#7A2A2A',7);}else if(m==='grin'){P([[mx-22,my-6],[mx+22,my-6],[mx+12,my+10],[mx-12,my+10]]);_F('#7A2A2A',7);P([[mx-16,my-5],[mx+16,my-5],[mx+14,my+1],[mx-14,my+1]]);ctx.fillStyle='#fff';ctx.fill();}
  else if(m==='frown'){_S([[mx-16,my+6],[mx,my-2],[mx+16,my+6]],8,OLR);}else _S([[mx-14,my],[mx+14,my]],8,OLR);
@@ -45,8 +44,8 @@ function extras(x,y,h,o,t){const k=h/1000;ctx.save();ctx.translate(x,y);ctx.scal
  if(o.band){[-1,1].forEach(s=>{rr(s>0?52:-118,-690,66,40,4);_F(o.band,8);});}
  if(o.hood){P([[-96,-812],[-80,-842],[80,-842],[96,-812],[56,-800],[-56,-800]]);_F(o.hood,9);}
  if(o.bag){_S([[-110,-800],[120,-520]],22,OLR);_S([[-110,-800],[120,-520]],12,o.bag);rr(60,-560,140,120,14);_F(o.bag,9);rr(80,-540,100,30,6);_F(shade(o.bag,0.8),7);}
- if(o.vest){P([[-150,-760],[-140,-812],[-60,-818],[-30,-600],[-118,-480]]);_F(o.vest,9);P([[150,-760],[140,-812],[60,-818],[30,-600],[118,-480]]);_F(o.vest,9);
-  [[-140,-640,-40,-630],[140,-640,40,-630],[-134,-560,-60,-552],[134,-560,60,-552]].forEach(([a,b2,c,d])=>{_S([[a,b2],[c,d]],16,OLR);_S([[a,b2],[c,d]],8,'#D8DCE0');});}
+ if(o.vest){P([[-122,-790],[-112,-826],[-50,-830],[-26,-600],[-110,-474]]);_F(o.vest,9);P([[122,-790],[112,-826],[50,-830],[26,-600],[110,-474]]);_F(o.vest,9);
+  [[-116,-650,-34,-640],[116,-650,34,-640],[-112,-560,-50,-552],[112,-560,50,-552]].forEach(([a,b2,c,d])=>{_S([[a,b2],[c,d]],16,OLR);_S([[a,b2],[c,d]],8,'#D8DCE0');});}
  if(o.check){const ap=()=>P([[-96,-700],[96,-700],[116,-300],[-116,-300]]);ap();_F(o.check,9);ctx.save();ap();ctx.clip();for(let yy=-700;yy<-300;yy+=40)for(let xx=-120;xx<120;xx+=40)if(((yy+xx)/40|0)%2===0){ctx.fillStyle='rgba(60,30,20,0.35)';ctx.fillRect(xx,yy,40,40);}ctx.restore();ap();ctx.lineWidth=9;ctx.strokeStyle=OLR;ctx.stroke();_S([[-96,-700],[-50,-818]],9,OLR);_S([[96,-700],[50,-818]],9,OLR);}
  if(o.string){const hx=-150,hy=-380;_S([[hx,hy],[hx-30,hy+120]],6,OLR);_S([[hx,hy],[hx+30,hy+120]],6,OLR);[[-20,150],[20,160],[0,190],[-30,200],[28,205]].forEach(([dx,dy])=>{circ(hx+dx,hy+dy,26);_F('#F09030',7);});ctx.save();ctx.beginPath();ctx.ellipse(hx,hy+180,60,70,0,0,Math.PI*2);ctx.lineWidth=4;ctx.strokeStyle=OLR;for(let a=0;a<6;a++){ctx.moveTo(hx-60+a*24,hy+110);ctx.lineTo(hx-40+a*16,hy+250);}ctx.stroke();ctx.restore();}
  if(o.broom){_S([[-170,-900],[-210,-60]],26,OLR);_S([[-170,-900],[-210,-60]],14,'#B07A3E');P([[-260,-80],[-160,-80],[-130,40],[-300,40]]);_F('#C8A050',9);for(let k=0;k<7;k++)_S([[-270+k*22,-60],[-280+k*26,36]],4,'rgba(80,50,10,0.5)');}
@@ -63,7 +62,7 @@ tube=function(pts,w,col){ctx.save();ctx.lineCap='round';ctx.lineJoin='round';P(p
 const _hairR=hair;hair=function(o){_hairR(o);
  if(o.hat){ctx.save();ctx.translate(0,-104);ell(0,20,150,30);_F(o.hat,10);P([[-84,20],[-80,-70],[-40,-92],[0,-78],[40,-92],[80,-70],[84,20]]);_F(o.hat,10);rr(-84,-6,168,24,4);_F('#2A2420',8);ctx.restore();}};
 const _headR=head;head=function(o,t,sk){_headR(o,t,sk);if(o.shades){[-1,1].forEach(s=>{const ex=s*33;rr(ex-36,-24,72,52,10);_F('#141218',10);_S([[ex-24,-14],[ex-8,-14]],4,'rgba(255,255,255,0.5)');});_S([[-6,-4],[6,-4]],10,OLR);}};
-const _extras=extras;extras=function(x,y,h,o,t){const k=h/1000;if(o.coat2){ctx.save();ctx.translate(x,y);ctx.scale(k,k);CHK=1;P([[-122,-500],[122,-500],[150,-170],[-150,-170]]);_F(o.top,9);_S([[0,-500],[0,-176]],6,OLR);_S([[-60,-480],[-80,-200]],4,'rgba(20,16,18,0.5)');_S([[70,-470],[86,-220]],4,'rgba(20,16,18,0.5)');
+const _extras=extras;extras=function(x,y,h,o,t){const k=h/1000;if(o.coat2){ctx.save();ctx.translate(x,y);ctx.scale(k,k);CHK=1;P([[-112,-500],[112,-500],[134,-200],[-134,-200]]);_F(o.top,9);_S([[0,-500],[0,-176]],6,OLR);_S([[-60,-480],[-80,-200]],4,'rgba(20,16,18,0.5)');_S([[70,-470],[86,-220]],4,'rgba(20,16,18,0.5)');
  [[-24,-440],[-24,-340],[-24,-240]].forEach(([bx,by])=>{circ(bx,by,9);_F('#2A2420',4);});P([[-70,-816],[0,-700],[-30,-818]]);_F(shade(o.top,1.25),8);P([[70,-816],[0,-700],[30,-818]]);_F(shade(o.top,1.25),8);CHK=0;ctx.restore();}
  _extras(x,y,h,o,t);};
 const ZHILEC={ph:2.7,skin:'#E2DCD2',hair:'#2A2420',hairS:'side',hat:'#3A3430',shades:true,iris:'#3A3A3A',top:'#6A5E52',inner:'#2E2C30',turtle:true,bot:'#2E2C30',shoe:'#1A1A1E',coat2:true,mouth:'line'};
