@@ -1,5 +1,5 @@
 // ===== СТИЛЬ «ГРУБЫЙ 2D»: толстые чёрные контуры, плоские цвета, угловатые формы, огромные кисти =====
-// Копия из serialy/novyi/rough.js. Подключать после chars.js «Новенького» (без style3/style4). Лайнап: serialy/novyi/geroi_lineup.html
+// Копия из serialy/novyi/rough.js. Подключать после chars.js «Новенького» (без style3/style4). Лист: serialy/novyi/character_sheet.html
 // Подключать после chars.js «Новенького» (person/tube/mitt/pattern/shoe). Без style3/style4.
 const OLR='#141012';let CHK=0;
 const _F=F;F=function(c,lw=4.5){_F(c,CHK?Math.max(lw,5)*1.8:lw);};
@@ -55,3 +55,15 @@ function extras(x,y,h,o,t){const k=h/1000;ctx.save();ctx.translate(x,y);ctx.scal
 const TIMUR={ph:0.2,skin:'#E8C098',hair:'#1E1A1A',hairS:'curly',iris:'#6A4428',top:'#E8B020',band:'#8A8F98',hood:'#8A8F98',inner:'#8A8F98',bot:'#4A505C',shoe:'#C8302A',bag:'#2E3E6A',freckles:false,bandaid:true};
 const ZINA={ph:1.1,skin:'#F0D0B8',hair:'#C8C4BC',hairS:'bob',beret:'#6A3A7A',iris:'#5A6A50',top:'#2E7A80',check:'#C8A070',skirt:'#2E7A80',bot:'#E8C8A8',shoe:'#7A2A30',mole:true,string:true,mouth:'frown',browC:'#7A7068'};
 const GOSHA={ph:2.0,skin:'#E8B890',hair:'#8A7A6A',hairS:'side',cap:'#4A4A50',mustache:'#6A4A30',iris:'#4A5A7A',top:'#2E4A7A',vest:'#E8702A',bot:'#3A3A40',shoe:'#1A1A1E',broom:true,mouth:'grin'};
+// ---- неровный «рукодельный» контур: второй проход со сдвигом и другой толщиной
+F=function(c,lw=4.5){if(!CHK){_F(c,lw);return;}const L=Math.max(lw,5)*1.8;_F(c,L);ctx.save();const j=(Math.sin(c.length*13.7+L)*1.5);ctx.translate(j,-j*0.7);ctx.lineWidth=L*0.55;ctx.strokeStyle=OLR;ctx.stroke();ctx.restore();};
+tube=function(pts,w,col){ctx.save();ctx.lineCap='round';ctx.lineJoin='round';P(pts,false);ctx.lineWidth=w+18;ctx.strokeStyle=OLR;ctx.stroke();ctx.save();ctx.translate(1.8,-1.4);P(pts,false);ctx.lineWidth=w+12;ctx.stroke();ctx.restore();P(pts,false);ctx.lineWidth=w;ctx.strokeStyle=col;ctx.stroke();
+ const p0=pts[0],p1=pts[pts.length-1];const e=p1.length>=4?[p1[p1.length-2],p1[p1.length-1]]:p1;_S([[p0[0]*0.4+e[0]*0.6+w*0.15,p0[1]*0.4+e[1]*0.6],[p0[0]*0.3+e[0]*0.7+w*0.25,p0[1]*0.3+e[1]*0.7+14]],4,'rgba(20,16,18,0.55)');ctx.restore();};
+// ---- шляпа, тёмные очки, пальто
+const _hairR=hair;hair=function(o){_hairR(o);
+ if(o.hat){ctx.save();ctx.translate(0,-104);ell(0,20,150,30);_F(o.hat,10);P([[-84,20],[-80,-70],[-40,-92],[0,-78],[40,-92],[80,-70],[84,20]]);_F(o.hat,10);rr(-84,-6,168,24,4);_F('#2A2420',8);ctx.restore();}};
+const _headR=head;head=function(o,t,sk){_headR(o,t,sk);if(o.shades){[-1,1].forEach(s=>{const ex=s*33;rr(ex-36,-24,72,52,10);_F('#141218',10);_S([[ex-24,-14],[ex-8,-14]],4,'rgba(255,255,255,0.5)');});_S([[-6,-4],[6,-4]],10,OLR);}};
+const _extras=extras;extras=function(x,y,h,o,t){const k=h/1000;if(o.coat2){ctx.save();ctx.translate(x,y);ctx.scale(k,k);CHK=1;P([[-122,-500],[122,-500],[150,-170],[-150,-170]]);_F(o.top,9);_S([[0,-500],[0,-176]],6,OLR);_S([[-60,-480],[-80,-200]],4,'rgba(20,16,18,0.5)');_S([[70,-470],[86,-220]],4,'rgba(20,16,18,0.5)');
+ [[-24,-440],[-24,-340],[-24,-240]].forEach(([bx,by])=>{circ(bx,by,9);_F('#2A2420',4);});P([[-70,-816],[0,-700],[-30,-818]]);_F(shade(o.top,1.25),8);P([[70,-816],[0,-700],[30,-818]]);_F(shade(o.top,1.25),8);CHK=0;ctx.restore();}
+ _extras(x,y,h,o,t);};
+const ZHILEC={ph:2.7,skin:'#E2DCD2',hair:'#2A2420',hairS:'side',hat:'#3A3430',shades:true,iris:'#3A3A3A',top:'#6A5E52',inner:'#2E2C30',turtle:true,bot:'#2E2C30',shoe:'#1A1A1E',coat2:true,mouth:'line'};
