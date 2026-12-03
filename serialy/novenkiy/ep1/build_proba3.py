@@ -12,8 +12,8 @@ a="let tt=a;const times=all.map(";assert a in s;s=s.replace(a,"let tt=a;const ti
 i=s.index('const HITS=');j=s.index('\n',s.index('const WORDS=',i))
 s=s[:i]+open(J('hw.js'),encoding='utf-8').read().strip()+s[j:]
 i=s.index('function loop(')
-fs=['chars.js','scenes.js','ep.js','warp.js','voice.js','lip.js','style3.js']
+fs=['chars.js','scenes.js','ep.js','warp.js','voice.js','lip.js','style3.js']+(['style4.js'] if os.environ.get('V4') else [])
 s=s[:i]+''.join(open(J(f),encoding='utf-8').read()+'\n' for f in fs)+s[i:]
 b=base64.b64encode(open(J('proba3.mp3'),'rb').read()).decode()
 s=re.sub(r'data:audio/mpeg;base64,[A-Za-z0-9+/=]+',lambda m:'data:audio/mpeg;base64,'+b,s,count=1)
-open(J('novenkiy_proba_stil3.html'),'w',encoding='utf-8').write(s);print(len(s))
+open(J('novenkiy_proba_stil4.html' if os.environ.get('V4') else 'novenkiy_proba_stil3.html'),'w',encoding='utf-8').write(s);print(len(s))
