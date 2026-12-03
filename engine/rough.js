@@ -4,9 +4,7 @@ const OLR='#141012';let CHK=0;
 const _F=F;F=function(c,lw=4.5){_F(c,CHK?Math.max(lw,5)*1.8:lw);};
 const _S=S;S=function(pts,lw=4,col){_S(pts,CHK&&(col===OL2||col===undefined)?lw*1.6:lw,col);};
 tube=function(pts,w,col){ctx.save();ctx.lineCap='round';ctx.lineJoin='round';P(pts,false);ctx.lineWidth=w+18;ctx.strokeStyle=OLR;ctx.stroke();P(pts,false);ctx.lineWidth=w;ctx.strokeStyle=col;ctx.stroke();ctx.restore();};
-const _mitt=mitt;mitt=function(x,y,a,s,col){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.scale(1.4*(s||1),1.4*(s||1));
- P([[-40,-30],[30,-36],[46,-4],[40,28],[8,48],[-32,40],[-48,8]]);_F(col,7);P([[-42,-12],[-64,0],[-56,24],[-34,20]]);_F(col,6.5);
- _S([[-16,8],[-14,36]],5,OLR);_S([[4,6],[6,40]],5,OLR);_S([[22,4],[24,32]],5,OLR);ctx.restore();};
+const _mitt=mitt;mitt=function(x,y,a,sc,col){const pc=CHK;CHK=1;_mitt(x,y,a,(sc||1)*1.05,col);CHK=pc;};   // кисти как в «Новеньком»
 const _person=person;person=function(x,y,h,o,t){CHK=1;_person(x,y,h,o,t);CHK=0;extras(x,y,h,o,t);};
 // --- голова: угловатое лицо, большие круглые глаза с радужкой, нос-уголок, маленький рот
 head=function(o,t,sk){const tn=o.turn||0,dk=shade(sk,0.8);

@@ -9,7 +9,7 @@ function paper(nShow,hl,newK){// лист в локальных координа
   if(hl===i){ctx.save();ctx.globalAlpha=0.35;ctx.fillStyle='#F2D040';ctx.fillRect(100,y-40,620,96);ctx.restore();}});
  if(newK>0){const s='8. Тимур, кв. 37 — один до 19:00';const n=Math.floor(s.length*newK);ctx.save();ctx.translate(110,900);ctx.rotate(0.02);ctx.font='700 50px Caveat';ctx.fillStyle='#B8201A';ctx.textAlign='left';ctx.fillText(s.slice(0,n),0,0);
   if(newK<1){const w=ctx.measureText(s.slice(0,n)).width;ctx.translate(w+6,-6);ctx.rotate(-0.6);rr(-6,-120,12,120,5);FO('#B8201A',2);P([[-6,0],[6,0],[0,16]]);FO('#E8D8B0',1.5);}ctx.restore();}}
-function handsPaper(x,y,a,sc,nShow,hl,newK){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.scale(sc,sc);ctx.translate(-380,-500);paper(nShow,hl,newK);ctx.restore();
+function handsPaper(x,y,a,sc,nShow,hl,newK){const bt=RTS||0;y+=Math.sin(bt*2.2)*6;a+=Math.sin(bt*1.7)*0.008;ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.scale(sc,sc);ctx.translate(-380,-500);paper(nShow,hl,newK);ctx.restore();
  tube([[60,1990],[x-400*sc,y+540*sc]],96,TIMUR.top);mitt(x-392*sc,y+500*sc,0.9,1.4,TIMUR.skin);tube([[1020,1990],[x+400*sc,y+540*sc]],96,TIMUR.top);mitt(x+392*sc,y+500*sc,-0.9,1.4,TIMUR.skin);}
 function dim(a){ctx.fillStyle=`rgba(20,12,8,${a})`;ctx.fillRect(0,0,W,H);}
 // ---------- 1. стена ящиков: 42 квартиры, 8 детей
@@ -28,14 +28,23 @@ function S_L7(t,lt){ctx.save();L_mail();dim(0.55);ctx.restore();ctx.save();cam(l
  ctx.restore();}
 // ---------- 8. Тимур выдыхает (у двери 37)
 function S_SIGH(t,lt){ctx.save();cam(lerp(1.5,1.62,ease(lt/2)),540,820);L_door();ctx.restore();
- const k=clamp(lt/0.6,0,1);person(560,2050,1280,P_(TIMUR,{look:[0,4],lid:0.45*k,mouth:'line',brow:-0.4*k,tilt:-0.04*k}),t);
+ const k=clamp(lt/0.6,0,1);const ch=ease(clamp(lt/0.5,0,1));person(560,2050+18*k,1280,P_(TIMUR,{look:[0,4],lid:0.45*k,mouth:'line',brow:-0.4*k,tilt:-0.05*k,arms:{l:[[-150,-640],[lerp(-150,-30,ch),lerp(-430,-640,ch)]],r:[[150,-640],[lerp(150,40,ch),lerp(-430,-620,ch)]]}}),t);
+ ctx.save();ctx.translate(560,2050+18*k-1280*0.66);ctx.rotate(-0.08);if(ch>0.5){rr(-80,-100,160,200,3);ctx.fillStyle='#FFF9E6';ctx.fill();ctx.lineWidth=8;ctx.strokeStyle=OLR;ctx.stroke();}ctx.restore();
  for(let i=0;i<3;i++){const d=lt-0.4-i*0.12;if(d>0&&d<0.8){ctx.save();ctx.globalAlpha=0.6*(1-d/0.8);ell(640+d*120,1010+i*20,30+d*40,14);ctx.fillStyle='#fff';ctx.fill();ctx.restore();}}}
 // ---------- 9. баба Зина на лавке смотрит
 function S_ZINA(t,lt){ctx.save();cam(lerp(1.15,1.3,ease(lt/2.6)),540,1150);L_bench();
- const k=h=>h;person(520,1390+480*0.74,740,P_(ZINA,{sit:true,look:lt>0.6?[16,2]:[0,2],turn:lt>0.6?0.3:0,lid:lt>0.6?0.3:0,arms:{l:[[-160,-600],[-80,-470]],r:[[160,-600],[90,-470]]}}),t);ctx.restore();}
+ const k=h=>h;person(520,1390+480*0.74,740,P_(ZINA,{sit:true,look:lt>0.6?[16,2]:[0,2],turn:lt>0.6?0.3:0,lid:lt>0.6?0.3:0,arms:{l:[[-160,-600],[-80,-470]],r:lt>0.8?[[200,-700],[lerp(90,40,ease(clamp((lt-0.8)/0.5,0,1))),lerp(-470,-800,ease(clamp((lt-0.8)/0.5,0,1)))]]:[[160,-600],[90,-470]]}}),t);ctx.restore();}
 // ---------- 10. дядя Гоша метёт у ящиков
 function S_GOSHA(t,lt){ctx.save();cam(lerp(1.0,1.08,ease(lt/2.5)),540,1100);L_mail();ctx.restore();
- person(700,1900,1150,P_(GOSHA,{look:[-12,0],tilt:Math.sin(t*6)*0.04,mouth:'line'}),t);
+ const sw=Math.sin(lt*5.5),px=lerp(780,600,ease(clamp(lt/2.8,0,1))),h=1150,k=h/1000,by=1900;
+ const h1=[-30+sw*40,-640],h2=[10+sw*90,-470];// хваты на черенке (координаты фигуры)
+ person(px,by,h,P_(GOSHA,{broom:false,look:[sw>0?-14:-6,4],tilt:sw*0.05,walk:lt*4.2,mouth:'line',arms:{l:[[-150,-640],h1],r:[[150,-600],h2]}}),t);
+ // метла: черенок через обе руки, щётка у пола ходит влево-вправо
+ const W1=[px+h1[0]*k,by+h1[1]*k-40*k],W2=[px+h2[0]*k,by+h2[1]*k-40*k];const dx=W2[0]-W1[0],dy=W2[1]-W1[1];const L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+ const top=[W1[0]-ux*260*k,W1[1]-uy*260*k];const bot=[W1[0]+ux*(by-60-W1[1])/uy,by-60];
+ ctx.save();ctx.lineCap='round';P([top,bot],false);ctx.lineWidth=34;ctx.strokeStyle=OLR;ctx.stroke();P([top,bot],false);ctx.lineWidth=18;ctx.strokeStyle='#B07A3E';ctx.stroke();
+ ctx.translate(bot[0],bot[1]);ctx.rotate(Math.atan2(uy,ux)-Math.PI/2);P([[-70,-10],[70,-10],[110,110],[-110,110]]);ctx.fillStyle='#C8A050';ctx.fill();ctx.lineWidth=12;ctx.strokeStyle=OLR;ctx.stroke();for(let q=0;q<8;q++){P([[-90+q*26,10],[-104+q*30,104]],false);ctx.lineWidth=4;ctx.strokeStyle='rgba(80,50,10,0.55)';ctx.stroke();}ctx.restore();
+ mitt(W1[0],W1[1]+20*k,0.2,1.0*k*1.0,GOSHA.skin);mitt(W2[0],W2[1]+20*k,-0.2,1.0*k,GOSHA.skin);
  for(let i=0;i<5;i++){const ph=((t*1.6+i*0.2)%1);ctx.save();ctx.globalAlpha=0.5*(1-ph);ell(400+i*30-ph*60,1860-ph*80,30+ph*30,14);ctx.fillStyle='#D8C8A8';ctx.fill();ctx.restore();}}
 // ---------- 11. лифт уезжает на 9-й
 function S_LIFT(t,lt){ctx.save();cam(lerp(1.1,1.25,ease(lt/2.6)),540,700);L_lift();
@@ -56,7 +65,7 @@ function END_S(t,lt){ctx.fillStyle='#0E0C10';ctx.fillRect(0,0,W,H);const k=easeO
  ctx.font='900 92px Montserrat, Inter, sans-serif';ctx.fillStyle='#fff';ctx.fillText('ПРОДОЛЖЕНИЕ',540,860);ctx.fillText('СЛЕДУЕТ…',540,970);
  ctx.font='800 52px Montserrat, Inter, sans-serif';ctx.fillStyle='#F23B2E';ctx.fillText('СЕРИЯ 2 — СКОРО',540,1110);ctx.font='700 40px Montserrat, Inter, sans-serif';ctx.fillStyle='#9A96A8';ctx.fillText('СПИСОК · СЕРИЯ 1',540,1220);ctx.restore();}
 function titleS(t){if(t>2.8)return;const k=easeOut(clamp((t-0.1)/0.3,0,1))*clamp((2.8-t)/0.25,0,1);ctx.save();ctx.globalAlpha=k;ctx.textAlign='center';ctx.font='900 150px Montserrat';ctx.lineWidth=20;ctx.strokeStyle='#141012';ctx.strokeText('СПИСОК',540,330);ctx.fillStyle='#fff';ctx.fillText('СПИСОК',540,330);rr(330,370,420,88,8);ctx.fillStyle='#E8302A';ctx.fill();ctx.font='900 60px Montserrat';ctx.fillStyle='#fff';ctx.fillText('ЧАСТЬ 1',540,436);ctx.restore();}
-render=function(t){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);
+let RTS=0;render=function(t){RTS=t;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);
  let i=0;for(let k=0;k<SC1.length;k++)if(t>=SC1[k][0])i=k;const lt=t-SC1[i][0];const [shx,shy]=camShake(t);
  ctx.save();ctx.translate(shx,shy);if(i>0){const p=1+0.05*(1-easeOut(clamp(lt/0.3,0,1)));ctx.translate(540,960);ctx.scale(p,p);ctx.translate(-540,-960);}SC1[i][1](t,lt);ctx.restore();
  titleS(t);sfxWords(t);if(i>0&&lt<0.07){ctx.fillStyle=`rgba(255,255,255,${0.35*(1-lt/0.07)})`;ctx.fillRect(0,0,W,H);}
