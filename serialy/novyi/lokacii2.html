@@ -1253,6 +1253,101 @@ function L_hall(){cacheHi('M5',()=>{
 const LOCS2=[['ДВЕРЬ КВ.37',L_door],['ПОЧТОВЫЕ ЯЩИКИ',L_mail],['ЛАВКА',L_bench],['ЛИФТ',L_lift],['ПРИХОЖАЯ',L_hall]];
 render=function(t){ctx.setTransform(1,0,0,1,0,0);LOCS2[Math.min(4,Math.floor(t))][1]();};
 
+// ===== ЛОКАЦИИ «СПИСОК» v2b — второй слой деталей поверх v2 =====
+function web(x,y,s,fl){ctx.save();ctx.translate(x,y);ctx.scale(fl||1,1);ctx.strokeStyle='rgba(250,250,250,0.55)';ctx.lineWidth=1.5;for(let k=0;k<6;k++){const a=k/5*Math.PI/2;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(a)*s,Math.sin(a)*s);ctx.stroke();}for(let r=1;r<5;r++){ctx.beginPath();for(let k=0;k<6;k++){const a=k/5*Math.PI/2,rr2=s*r/5;k?ctx.lineTo(Math.cos(a)*rr2,Math.sin(a)*rr2):ctx.moveTo(Math.cos(a)*rr2,Math.sin(a)*rr2);}ctx.stroke();}ctx.restore();}
+function sticker(x,y,w,h,c,t,a,tc){ctx.save();ctx.translate(x,y);ctx.rotate(a||0);LS(1,6,2,3,0.3);rr(-w/2,-h/2,w,h,4);FO(c,2);LS(0);if(t)LT(t,0,h*0.18,Math.min(h*0.5,22),tc||'#3A2418','center',900);ctx.restore();}
+function sconce(x,y){LLi(x,y,260,0.35);LS(1,10,3,6,0.3);rr(x-14,y+20,28,20,4);FO('#C8A050');P([[x-40,y+20],[x-26,y-30],[x+26,y-30],[x+40,y+20]]);FO('#F4E6C0');LS(0);}
+function shoe2(x,y,c,a){ctx.save();ctx.translate(x,y);ctx.rotate(a||0);LS(1,6,2,4,0.3);P([[-44,0],[40,0],[56,26],[-48,26]]);FO(c);LS(0);SO([[-40,14],[50,14]],2.5,'rgba(255,255,255,0.45)');ctx.restore();}
+function wrap(old,key,extra){return function(){cacheHi(key,()=>{old();extra();});};}
+// 1. дверь
+L_door=wrap(L_door,'M1b',()=>{
+ web(0,0,150,1);web(W,0,120,-1);sconce(960,200);
+ // бордюр-трафарет по линии панели
+ for(let x=0;x<W;x+=60){ctx.save();ctx.translate(x+30,1030);ctx.fillStyle='rgba(78,132,120,0.6)';P([[0,-10],[10,0],[0,10],[-10,0]]);ctx.fill();ctx.restore();}
+ // детский рисунок на двери, записка в щели, царапины
+ ctx.save();ctx.translate(420,760);ctx.rotate(-0.06);LS(1,8,2,4,0.3);rr(-70,-60,140,120,2);FO('#FFFBEF',2);LS(0);P([[-40,30],[-40,-10],[0,-40],[40,-10],[40,30]]);ctx.lineWidth=4;ctx.strokeStyle='#C8302A';ctx.stroke();circ(36,-36,12);ctx.fillStyle='#F2C040';ctx.fill();LH('мама',0,52,22,'#2A3A7A');rr(-14,-66,28,12,2);ctx.fillStyle='rgba(240,230,200,0.8)';ctx.fill();ctx.restore();
+ ctx.save();ctx.translate(856,700);ctx.rotate(0.2);rr(-6,-40,40,70,1);FO('#FFF9E6',2);for(let k=0;k<3;k++)SO([[2,-30+k*14],[28,-30+k*14]],1.5,'rgba(40,60,120,0.5)');ctx.restore();
+ for(let k=0;k<6;k++)SO([[340+k*80,1560+rnd(k)*20],[360+k*80,1600]],2,'rgba(240,220,200,0.35)');
+ // стопка газет, зонт, самокат детский, тапки-резинки
+ for(let k=0;k<5;k++){ctx.save();ctx.translate(140,1640-k*12);ctx.rotate((rnd(k)-0.5)*0.15);rr(-80,-10,160,22,2);FO(k%2?'#E8E0C8':'#DCD2B8',2);ctx.restore();}LT('ВЕЧЕРКА',140,1588,16,'#3A2418','center',900);
+ SO([[1010,1100],[990,1600]],6,'#2A2420');P([[960,1600],[1030,1600],[1000,1640]]);FO('#2A2420');P([[1010,1100],[980,1300],[1040,1300]]);FO('#4E7AA0');
+ // перила лестницы справа внизу
+ SO([[880,1500],[1080,1380]],16,'#7A4E2E');for(let k=0;k<4;k++)SO([[900+k*50,1490-k*30],[900+k*50,1620]],5,'#3A2E28');
+ // моль у лампы, паук
+ [[940,140],[990,170]].forEach(([x,y])=>{ell(x,y,8,5);ctx.fillStyle='#8A7A5A';ctx.fill();ell(x-6,y-4,6,3,-0.6);ctx.fill();ell(x+6,y-4,6,3,0.6);ctx.fill();});
+ SO([[70,0],[70,90]],1.5,'rgba(250,250,250,0.7)');circ(70,96,7);ctx.fillStyle='#2A1A14';ctx.fill();
+ // номер на стене и стрелка, розетка-звонок
+ LH('35—38 ↑',200,980,34,'rgba(60,40,30,0.55)',0);});
+// 2. ящики
+L_mail=wrap(L_mail,'M2b',()=>{
+ SO([[20,0],[20,1720]],22,'#C8C0B0');SO([[20,0],[20,1720]],2);for(let k=0;k<5;k++){rr(8,200+k*320,24,30,4);FO('#B0A898',2);}rr(0,900,60,40,6);FO('#C8302A',2);
+ SO([[1060,0],[1060,1720]],8,'#F2EEE4');for(let k=0;k<8;k++)rr(1052,100+k*200,16,10,2),FO('#D8D2C2',1.5);
+ // ручка на верёвочке, перчатка сверху, жвачка, черточки мелом
+ SO([[980,180],[1000,420]],2,'#3A2418');ctx.save();ctx.translate(1000,440);ctx.rotate(0.4);rr(-5,-40,10,80,4);FO('#3E5070',2);ctx.restore();
+ ctx.save();ctx.translate(300,166);LS(1,6,2,4,0.3);P([[-40,10],[-30,-20],[40,-20],[50,10]]);FO('#C8302A',2);LS(0);for(let k=0;k<4;k++)rr(-30+k*18,-40,12,24,5),FO('#C8302A',2);ctx.restore();
+ circ(760,1110,10);ctx.fillStyle='#E88AA8';ctx.fill();circ(210,1430,8);ctx.fillStyle='#8AC8E8';ctx.fill();
+ for(let k=0;k<4;k++)SO([[880+k*14,1580],[880+k*14,1630]],3,'rgba(255,255,255,0.8)');SO([[872,1630],[938,1580]],3,'rgba(255,255,255,0.8)');
+ // объявление о ключах, наклейки
+ sticker(560,1600,300,120,'#FFF6E0','',0.03);LT('ПОТЕРЯН КЛЮЧ',560,1584,22,'#B8302A','center',900);LT('от ящика №37',560,1612,20,'#3A2418','center',800);for(let k=0;k<6;k++){rr(430+k*44,1650,36,40,1);FO('#FFF6E0',1.5);}
+ sticker(180,140,120,40,'#F2C040','ГАЗ',0.1);sticker(900,1530,90,90,'#8AC8E8','★',-0.2,'#B8302A');
+ // паутина, тень человека справа (намёк)
+ web(1080,1720,140,-1);ctx.save();ctx.globalAlpha=0.22;ctx.fillStyle='#1A0E08';ell(1110,560,70,90);ctx.fill();rr(1040,640,160,700,60);ctx.fill();P([[1040,500],[1180,500],[1150,450],[1070,450]]);ctx.fill();ctx.restore();
+ // потёки ржавчины
+ for(let k=0;k<10;k++){const x=120+rnd(k+40)*860,y=500+rnd(k+41)*900;SO([[x,y],[x+2,y+30+rnd(k)*40]],4,'rgba(150,80,30,0.35)');}});
+// 3. лавка
+L_bench=wrap(L_bench,'M3b',()=>{
+ // водосточная труба, вентрешётка, табличка с адресом, фонарь над подъездом
+ SO([[300,300],[300,1100]],16,'#8A9AA0');SO([[300,300],[300,1100]],2);P([[280,1100],[330,1100],[350,1130],[260,1130]]);FO('#8A9AA0');
+ rr(760,760,80,60,4);FO('#B8B0A0');for(let k=0;k<5;k++)SO([[770,772+k*10],[830,772+k*10]],2);
+ LS(1,8,2,4,0.3);rr(100,760,180,70,6);FO('#3E5A8A');LS(0);LT('САДОВАЯ',190,792,22,'#F4EEDC','center',900);LT('14',190,820,22,'#F4EEDC','center',900);
+ SO([[540,300],[540,330]],4);circ(540,345,18);FO('#FFF2B8',3);LLi(540,345,160,0.5);
+ // доска объявлений у двери
+ LS(1,10);rr(720,560,0,0,0);LS(0);
+ // граффити, мел на асфальте
+ LH('Мирон+Лена',190,890,32,'rgba(40,40,120,0.6)',-0.04);
+ ctx.save();ctx.strokeStyle='rgba(255,255,255,0.8)';ctx.lineWidth=5;circ(560,1840,40);ctx.stroke();for(let k=0;k<8;k++){const a=k/8*Math.PI*2;ctx.beginPath();ctx.moveTo(560+Math.cos(a)*50,1840+Math.sin(a)*50);ctx.lineTo(560+Math.cos(a)*70,1840+Math.sin(a)*70);ctx.stroke();}
+ ctx.beginPath();ctx.moveTo(880,1900);ctx.lineTo(880,1830);ctx.lineTo(930,1790);ctx.lineTo(980,1830);ctx.lineTo(980,1900);ctx.closePath();ctx.stroke();ctx.restore();
+ // лужа с отражением, самокат, спящая собака, воробей на лавке, мяч
+ ell(380,1780,160,34);ctx.fillStyle='rgba(240,190,140,0.55)';ctx.fill();ell(380,1780,160,34);ctx.lineWidth=2;ctx.strokeStyle='rgba(90,58,40,0.5)';ctx.stroke();
+ ctx.save();ctx.translate(980,1360);SO([[-60,0],[60,0]],10,'#C8302A');SO([[50,0],[30,-150]],8,'#8A8A90');SO([[10,-150],[50,-150]],8,'#2A2420');[[-60,10],[60,10]].forEach(([dx,dy])=>{circ(dx,dy,16);FO('#2A2420',2.5);});ctx.restore();
+ ctx.save();ctx.translate(140,1560);LS(1,8,2,4,0.3);ell(0,0,90,36);FO('#C8A070',3);LS(0);circ(-80,-14,30);FO('#C8A070',3);P([[-100,-30],[-118,-6],[-96,-6]]);FO('#8A6A44',2);SO([[-92,-14],[-76,-12]],2.5);SO([[90,0],[130,10]],8,'#C8A070');for(let k=0;k<3;k++)LT('z',-40+k*20,-50-k*20,20+k*4,'#3A2418','center',900);ctx.restore();
+ ctx.save();ctx.translate(820,1176);ell(0,0,16,11);FO('#A07A50',2);circ(12,-8,8);FO('#A07A50',1.5);P([[20,-8],[28,-6],[20,-4]]);FO('#E8A030',1);ctx.restore();
+ circ(700,1700,30);FO('#E8402A',3);SO([[672,1700],[728,1700]],3,'#F4EEDC');
+ // провода над двором, птицы
+ SO([[0,120],[540,180],[1080,110]],3,'#3A2418');[[220,148],[260,152],[300,156]].forEach(([x,y])=>{ell(x,y-8,9,7);ctx.fillStyle='#3A2418';ctx.fill();});});
+// 4. лифт
+L_lift=wrap(L_lift,'M4b',()=>{
+ web(0,0,170,1);web(W,1092,-1,1);
+ // наклейки, теги, номера
+ sticker(160,640,180,70,'#F2E08A','ГРУЗЧИКИ',-0.05);sticker(160,740,180,60,'#E8BEB8','ДОСТАВКА',0.04);sticker(900,1120,160,60,'#BED8E8','8-916-...',0.06);
+ LH('Таня + Мирон',150,560,32,'rgba(40,40,120,0.6)',0.04);LH('VITYA',160,880,40,'rgba(30,30,30,0.6)',-0.1);
+ // табличка про отключение, щиток, плитка отбитая
+ LS(1,8);rr(870,660,170,110,4);FO('#F4EEDC');LS(0);LT('ЛИФТ НЕ',955,694,18,'#B8302A','center',900);LT('РАБОТАЕТ',955,716,18,'#B8302A','center',900);LT('с 23:00',955,746,18,'#3A2418','center',800);
+ for(let k=0;k<3;k++){const x=80+k*360,y=980+k*30;P([[x,y],[x+60,y-10],[x+70,y+40],[x+10,y+50]]);ctx.fillStyle='#C8B898';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=BO;ctx.stroke();}
+ // коляска у мусоропровода, лист бумаги на полу, окурок нет — фантик
+ ctx.save();ctx.translate(140,1560);LS(1,10,3,6,0.35);rr(-80,-130,160,100,30);FO('#8C4A5C');LS(0);P([[-80,-80],[-60,-160],[30,-160]]);FO('#6E3A4A',2.5);[[-50,0],[50,0]].forEach(([dx])=>{circ(dx,0,26);FO('#2A2420',3);circ(dx,0,8);FO('#8A8278',2);});SO([[80,-100],[120,-170]],6);ctx.restore();
+ ctx.save();ctx.translate(560,1760);ctx.rotate(-0.15);LS(1,8,2,4,0.35);rr(-80,-60,160,120,2);FO('#FFF9E6',2);LS(0);for(let k=0;k<5;k++)SO([[-60,-30+k*18],[60,-30+k*18]],2,'rgba(40,60,120,0.45)');LH('37 —',-20,-36,24,'#B8302A');ctx.restore();
+ ctx.save();ctx.translate(980,1840);ctx.rotate(0.6);rr(-20,-8,40,16,3);FO('#E8402A',1.5);ctx.restore();});
+// 5. прихожая
+L_hall=wrap(L_hall,'M5b',()=>{
+ sconce(160,180);
+ // фото в рамках, полка с кошкой-копилкой
+ [[880,180,'#8AA0B8'],[1000,200,'#C8A878']].forEach(([x,y,c],i)=>{LS(1,8,2,4,0.3);rr(x-50,y-60,100,120,4);FO('#7A5034',3);LS(0);rr(x-38,y-48,76,96,2);ctx.fillStyle=c;ctx.fill();circ(x,y-12,16);ctx.fillStyle='#F0D2B4';ctx.fill();rr(x-24,y+8,48,40,10);ctx.fillStyle=i?'#4A5A7A':'#C8302A';ctx.fill();});
+ // ключница с ключами
+ LS(1,8);rr(250,740,90,60,6);FO('#7A5034');LS(0);LT('КЛЮЧИ',295,766,14,'#F4EEDC','center',900);[[270,820],[300,826],[326,818]].forEach(([x,y],i)=>{SO([[x,800],[x,y]],2);circ(x,y+10,10);FO(['#D8B048','#C8C0B0','#D8B048'][i],2);});
+ // обувница, тапки, сумка с продуктами, рюкзак Тимура
+ LS(1,14);rr(30,1360,240,140,6);FO('#7A5034');LS(0);for(let k=0;k<2;k++)SO([[40,1400+k*46],[260,1400+k*46]],3);shoe2(90,1390,'#4E7AA0');shoe2(200,1390,'#8C4A5C');shoe2(100,1436,'#2A2420');shoe2(210,1436,'#C8302A');
+ ctx.save();ctx.translate(820,1440);LS(1,10,3,6,0.35);P([[-60,0],[60,0],[70,-110],[-70,-110]]);FO('#3E8070',3);LS(0);SO([[-40,-110],[-20,-170],[20,-170],[40,-110]],5);circ(-20,-120,22);FO('#F09030',2);rr(10,-150,24,50,6);FO('#E8E0C8',2);P([[30,-130],[60,-170],[40,-120]]);FO('#5E8A44',2);ctx.restore();
+ ctx.save();ctx.translate(990,1440);LS(1,12,3,6,0.35);rr(-60,-150,120,150,24);FO('#C2382E',3);LS(0);rr(-40,-90,80,50,10);FO('#A8302A',2.5);SO([[-40,-150],[-30,-200],[30,-200],[40,-150]],6);ctx.restore();
+ // кошка спит на коврике
+ ctx.save();ctx.translate(560,1580);LS(1,8,2,4,0.3);ell(0,0,70,32);FO('#8A8A90',3);LS(0);circ(-56,-10,26);FO('#8A8A90',3);P([[-72,-28],[-68,-50],[-58,-32]]);FO('#8A8A90',2);P([[-46,-30],[-40,-50],[-34,-30]]);FO('#8A8A90',2);SO([[-66,-10],[-58,-8]],2.5);SO([[-50,-10],[-42,-8]],2.5);SO([[70,0],[96,-20],[90,-40]],10,'#8A8A90');ctx.restore();
+ // счётчик/звонок над дверью, детский рисунок у зеркала, термометр
+ rr(820,700,0,0,0);LS(1,6,2,3,0.3);rr(250,620,50,90,8);FO('#F4EEDC',2);LS(0);SO([[275,630],[275,690]],4,'#E8402A');for(let k=0;k<6;k++)SO([[262,636+k*10],[270,636+k*10]],1.5);
+ ctx.save();ctx.translate(950,1260);ctx.rotate(0.05);LS(1,8,2,4,0.3);rr(-60,-50,120,100,2);FO('#FFFBEF',2);LS(0);circ(-10,0,24);ctx.lineWidth=4;ctx.strokeStyle='#F2C040';ctx.stroke();P([[20,30],[40,-20],[60,30]]);ctx.lineWidth=4;ctx.strokeStyle='#3E8A54';ctx.stroke();ctx.restore();
+ web(W,0,110,-1);});
+
+
+LOCS2=[['Д',L_door],['Я',L_mail],['Л',L_bench],['Л',L_lift],['П',L_hall]];
 function loop(ts){if(playing){T=!SND.paused?SND.currentTime:((performance.now()-t0)/1000)%DUR;}render(Math.min(T,DUR-0.01));requestAnimationFrame(loop);}
 if(Q.has('t')){playing=false;T=parseFloat(Q.get('t'));}
 (document.fonts?Promise.all([['900 84px Montserrat','АБВ'],['800 44px Montserrat','АБВ'],['700 72px Caveat','Отбой Папа 21'],['700 72px Caveat','abc 21']].map(([f,s])=>document.fonts.load(f,s).catch(()=>0))):Promise.resolve()).then(()=>requestAnimationFrame(loop));
