@@ -108,12 +108,12 @@ function PH(t,lt){ctx.save();cam(lerp(1.05,1.3,ease(lt/2.8)),560,980);
 const S16=(t,lt)=>{faceShot(HERO,{look:[lt>0.3?18:0,0],turn:lt>0.3?0.35:0,small:true,mouth:'o',brow:1.2,sweat:true,noBlink:true,tilt:Math.sin(t*40)*0.005},540,FY+70,3.2,3.8,2.5,'rgba(30,30,40,0.2)','forest')(t,lt);};
 // --- 17. новенький среди деревьев
 function NF(t,lt){ctx.save();cam(lerp(1.0,1.18,ease(lt/3.5)),560,1150);bgForest(t);ctx.fillStyle='rgba(40,40,55,0.3)';ctx.fillRect(0,0,W,H);
- person(560,1640,900,P_(NEWK,{look:[0,4],lid:0.45,mouth:lt>0.3&&lt<3?(Math.floor(t*8)%2?'whisper':'line'):'line'}),t);
+ person(560,1640,900,P_(NEWK,{look:[0,4],lid:0.45,mouth:nkM('whisper','line')}),t);
  // туман
  for(let i=0;i<6;i++){ell(((i*260+t*30)%1500)-200,1450+i*30,300,60);ctx.fillStyle='rgba(230,230,235,0.18)';ctx.fill();}
  leaves(t);ctx.restore();vig(0.5);}
 // --- 18. новенький очень крупно — признание
-const NE=(t,lt)=>{faceShot(NEWK,{look:[0,0],lid:0.3,mouth:lt<2.6?(Math.floor(t*8)%2?'whisper':'smirk'):'smirk',brow:-1,noBlink:true,tilt:-0.05},545,FY+60,3.6,4.6,3.0,'rgba(60,0,10,0.3)','forest')(t,lt);if(lt>1.5)pulse2(t,0.5);};
+const NE=(t,lt)=>{faceShot(NEWK,{look:[0,0],lid:0.3,mouth:nkM('whisper','smirk'),brow:-1,noBlink:true,tilt:-0.05},545,FY+60,3.6,4.6,3.0,'rgba(60,0,10,0.3)','forest')(t,lt);if(lt>1.5)pulse2(t,0.5);};
 // --- финальная карточка
 function END(t,lt){ctx.fillStyle='#0E0C10';ctx.fillRect(0,0,W,H);const k=easeOut(clamp(lt/0.5,0,1));ctx.save();ctx.globalAlpha=k;ctx.textAlign='center';ctx.textBaseline='middle';
  ctx.font='900 92px Montserrat, Inter, sans-serif';ctx.fillStyle='#fff';ctx.fillText('ПРОДОЛЖЕНИЕ',540,860);ctx.fillText('СЛЕДУЕТ…',540,970);

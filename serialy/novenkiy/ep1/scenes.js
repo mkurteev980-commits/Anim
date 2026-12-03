@@ -99,7 +99,7 @@ function faceShot(who,o,fx,fy,z0,z1,dur,bgTint,bgKey){return (t,lt)=>{ctx.save()
  blurB(bgKey||'cls');if(bgTint){ctx.fillStyle=bgTint;ctx.fillRect(0,0,W,H);}
  person(540,1960+0,1100,P_(who,o),t);ctx.restore();vig(0.4);};}
 const FY=1960-1100*0.90;
-function S4(t,lt){faceShot(NEWK,{turn:-0.9,look:[-16,2],lid:0.5,mouth:'whisper',tilt:-0.08},560,FY+30,3.0,3.3,2.2)(t,lt);}
+function S4(t,lt){faceShot(NEWK,{turn:-0.9,look:[-16,2],lid:0.5,mouth:nkM('whisper','line'),tilt:-0.08},560,FY+30,3.0,3.3,2.2)(t,lt);}
 function S5(t,lt){faceShot(HERO,{look:[0,0],small:true,mouth:'o',brow:1,sweat:lt>0.4,tilt:Math.sin(t*40)*0.006},540,FY+70,3.1,3.5,1.4)(t,lt);}
 function S6(t,lt){faceShot(NEWK,{turn:-0.5,look:[-12,0],lid:0.55,mouth:'smirk',brow:-1},545,FY+50,3.5,3.9,1.2,'rgba(60,0,10,0.25)')(t,lt);pulse2(t,0.45);}
 let NSC=[[0,S1],[2.6,S2],[3.9,S3],[5.5,S4],[7.7,S5],[9.0,S6]];
