@@ -61,10 +61,17 @@ function S_NEW2(t,lt){ctx.save();L_mail();dim(0.6);ctx.restore();ctx.save();cam(
 function S_HALL(t,lt){ctx.save();cam(lerp(1.0,1.15,ease(lt/3)),540,700);L_hall();
  const fl=0.5+0.5*Math.sin(t*14);if(lt>1.0){LLi(540,560,140,0.25+0.25*fl,'255,240,200');}
  ctx.restore();[1.8,2.3,2.8].forEach(k=>waves(860,560,k,lt,1.5));if(lt>2.8)pulse2(t,0.5);}
+// ---------- ХУК: строчка пишется сама, звонок, карточка «за два дня до этого»
+function H_NEW(t,lt){ctx.save();L_mail();dim(0.62);ctx.restore();ctx.save();cam(lerp(1.75,1.6,ease(lt/3)),560,1360);handsPaper(540,960,-0.03+Math.sin(t*30)*0.004,1.0,7,-1,clamp((lt-0.2)/1.5,0,1));
+ if(lt>1.6){ctx.save();ctx.globalAlpha=clamp((lt-1.6)/0.2,0,1)*0.9;ctx.lineWidth=8;ctx.strokeStyle='#E8201A';ctx.beginPath();ctx.ellipse(560,1360,380,62,-0.01,0,Math.PI*2);ctx.stroke();ctx.restore();}ctx.restore();}
+function H_DOOR(t,lt){ctx.save();cam(lerp(1.35,1.5,ease(lt/1.3)),540,620);L_hall();LLi(540,560,160,0.3+0.3*(0.5+0.5*Math.sin(t*16)),'255,240,200');ctx.restore();[0.15,0.6].forEach(k=>waves(860,560,k,lt,1.5));pulse2(t,0.45);}
+function H_CARD(t,lt){ctx.fillStyle='#0E0C10';ctx.fillRect(0,0,W,H);const k=backOut(clamp(lt/0.35,0,1));ctx.save();ctx.translate(540,940);ctx.scale(k,k);ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.font='900 112px Montserrat';ctx.fillStyle='#F2C040';ctx.fillText('ЗА ДВА ДНЯ',0,-70);ctx.fillText('ДО ЭТОГО',0,70);ctx.restore();
+ for(let i=0;i<5;i++){const x=((i*260+lt*900)%1400)-160;ctx.fillStyle='rgba(242,192,64,0.08)';ctx.fillRect(x,0,40,H);}}
 function END_S(t,lt){ctx.fillStyle='#0E0C10';ctx.fillRect(0,0,W,H);const k=easeOut(clamp(lt/0.5,0,1));ctx.save();ctx.globalAlpha=k;ctx.textAlign='center';ctx.textBaseline='middle';
  ctx.font='900 92px Montserrat, Inter, sans-serif';ctx.fillStyle='#fff';ctx.fillText('ПРОДОЛЖЕНИЕ',540,860);ctx.fillText('СЛЕДУЕТ…',540,970);
  ctx.font='800 52px Montserrat, Inter, sans-serif';ctx.fillStyle='#F23B2E';ctx.fillText('СЕРИЯ 2 — СКОРО',540,1110);ctx.font='700 40px Montserrat, Inter, sans-serif';ctx.fillStyle='#9A96A8';ctx.fillText('СПИСОК · СЕРИЯ 1',540,1220);ctx.restore();}
-function titleS(t){if(t>2.8)return;const k=easeOut(clamp((t-0.1)/0.3,0,1))*clamp((2.8-t)/0.25,0,1);ctx.save();ctx.globalAlpha=k;ctx.textAlign='center';ctx.font='900 150px Montserrat';ctx.lineWidth=20;ctx.strokeStyle='#141012';ctx.strokeText('СПИСОК',540,330);ctx.fillStyle='#fff';ctx.fillText('СПИСОК',540,330);rr(330,370,420,88,8);ctx.fillStyle='#E8302A';ctx.fill();ctx.font='900 60px Montserrat';ctx.fillStyle='#fff';ctx.fillText('ЧАСТЬ 1',540,436);ctx.restore();}
+function titleS(t){if(t>3.2)return;const k=easeOut(clamp((t-0.1)/0.3,0,1))*clamp((2.8-t)/0.25,0,1);ctx.save();ctx.globalAlpha=k;ctx.textAlign='center';ctx.font='900 150px Montserrat';ctx.lineWidth=20;ctx.strokeStyle='#141012';ctx.strokeText('СПИСОК',540,250);ctx.fillStyle='#fff';ctx.fillText('СПИСОК',540,250);rr(330,290,420,88,8);ctx.fillStyle='#E8302A';ctx.fill();ctx.font='900 60px Montserrat';ctx.fillStyle='#fff';ctx.fillText('ЧАСТЬ 1',540,356);ctx.restore();}
 let RTS=0;render=function(t){RTS=t;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);
  let i=0;for(let k=0;k<SC1.length;k++)if(t>=SC1[k][0])i=k;const lt=t-SC1[i][0];const [shx,shy]=camShake(t);
  ctx.save();ctx.translate(shx,shy);if(i>0){const p=1+0.05*(1-easeOut(clamp(lt/0.3,0,1)));ctx.translate(540,960);ctx.scale(p,p);ctx.translate(-540,-960);}SC1[i][1](t,lt);ctx.restore();

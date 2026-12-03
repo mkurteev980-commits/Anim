@@ -1,8 +1,8 @@
 # Таймлайн «Список» · серия 1: python3 tl_s1.py → lines.js, hw.js, sc.js, place.json
 import json
-OFF=0.4   # озвучка кладётся целиком со сдвигом
+OFF=1.12  # сюжет: сдвиг всей озвучки (после хука)
+HOOK_SH=0.4-40.152  # хук: шёпот «Тимур, 37-я…» в самом начале
 P=[
- (0.16,4.12,'В НАШЕМ ПОДЪЕЗДЕ|СОРОК ДВЕ КВАРТИРЫ.|И *ВОСЕМЬ ДЕТЕЙ.',[0.16,0.32,0.64,1.36,1.76,2.0,3.04,3.28,3.6],'S_MAIL0',1650),
  (4.88,8.43,'В ПОНЕДЕЛЬНИК В МОЁМ ЯЩИКЕ —|*ЛИСТ. БЕЗ КОНВЕРТА.',[4.88,4.96,5.56,5.68,5.92,6.72,6.8,7.68,7.92],'S_BOX',1500),
  (9.12,11.39,'*СПИСОК.|ВСЕ ДЕТИ ПОДЪЕЗДА.',[9.12,10.08,10.4,10.72],'S_L0',1720),
  (12.0,14.56,'«ЛЕНА, ДВЕНАДЦАТАЯ —|ГУЛЯЕТ ДО *ДЕВЯТИ».',[12.0,12.64,13.52,13.627,14.0,14.12],'S_L1',1720),
@@ -19,11 +19,14 @@ P=[
  (44.0,46.4,'БЕЗ ПЯТИ СЕМЬ.|В ДВЕРЬ *ЗВОНЯТ.',[44.0,44.2,44.48,45.36,45.44,45.8],'S_HALL',1700),
 ]
 lines=[];sc=[];sy=[]
+# --- хук
+hk=(40.152,43.12,'«ТИМУР, ТРИДЦАТЬ СЕДЬМАЯ —|ОДИН ДО *СЕМИ».',[40.152,40.88,41.24,42.0,42.08,42.4,42.56])
+lines.append([round(hk[0]+HOOK_SH,2),round(hk[1]+HOOK_SH,2),hk[2],[round(w+HOOK_SH,3) for w in hk[3]]])
+sc+= [[0.0,'H_NEW'],[3.45,'H_DOOR'],[4.75,'H_CARD']];sy+=[1720,1700,1180]
 for s,e,txt,wt,scn,y in P:
     assert len(txt.replace('|',' ').split(' '))==len(wt),txt
     lines.append([round(s+OFF,2),round(e+OFF,2),txt,[round(w+OFF,3) for w in wt]])
     sc.append([round(s+OFF-0.1,3),scn]);sy.append(y)
-sc[0][0]=0.0
 END_T=round(P[-1][1]+OFF+1.6,2);DUR=round(END_T+2.6,2);sc.append([END_T,'END_S']);sy.append(1180)
 st={n:t for t,n in sc}
 hits=[];words=[]
@@ -38,7 +41,9 @@ add(st['S_NEW2']+0.4,16,'!!!',860,520,'#F23B2E',0)
 add(st['S_HALL']+1.8,10,'ДИНЬ-ДОН!',760,420,'#F2D23A',0.06)
 add(st['S_HALL']+3.4,22,'!!!',860,330,'#F23B2E',0)
 open('lines.js','w',encoding='utf-8').write('const LINES=[\n'+''.join(' '+json.dumps(l,ensure_ascii=False)+',\n' for l in lines)+'];\n')
+# хук: на экране, в конце списка (индексы H[] в zvuk_s1 не сдвигаются)
+hits+=[[2.0,16],[3.6,10]];words+=[[2.0,'!!!',860,520,'#F23B2E',0],[3.6,'ДИНЬ-ДОН!',600,400,'#F2D23A',0.06]]
 open('hw.js','w',encoding='utf-8').write('const HITS='+json.dumps(hits)+';\nconst WORDS='+json.dumps(words,ensure_ascii=False)+';\n')
 open('sc.js','w',encoding='utf-8').write('const SC1=['+','.join(f'[{t},{n}]' for t,n in sc)+'];\nconst SY1=['+','.join(map(str,sy))+'];\n')
-json.dump({'DUR':DUR,'OFF':OFF,'sc':sc,'hits':hits,'lines':[l[:2] for l in lines]},open('place.json','w'),ensure_ascii=False,indent=1)
+json.dump({'DUR':DUR,'OFF':OFF,'place':[['nar',40.05,43.3,HOOK_SH],['nar',4.78,46.6,OFF]],'hook':{'hit':2.0,'bell':3.6,'swoosh':4.75},'sc':sc,'hits':hits,'lines':[l[:2] for l in lines]},open('place.json','w'),ensure_ascii=False,indent=1)
 print('DUR',DUR);[print(t,n) for t,n in sc]

@@ -13,9 +13,9 @@ def noise(n):return rng.normal(size=n)
 def seg(a,b,fi=0.3,fo=0.3):return np.clip((t-a)/fi,0,1)*np.clip((b-t)/fo,0,1)
 # дрон + «музыкальная шкатулка»
 dr=sum(np.sin(2*np.pi*f*t+np.sin(2*np.pi*0.1*t)*0.3)*a for f,a in [(55,0.5),(82.4,0.3),(110,0.45),(146.8,0.3)])
-dr*=(0.06+0.05*seg(ST['S_NEW'],ST['END_S'],1,0.2))*np.clip(t/1.2,0,1)*(t<ST['END_S']+0.1);L+=dr;R+=dr
+dr*=(0.06+0.05*seg(ST['S_NEW'],ST['END_S'],1,0.2)+0.06*seg(0,ST['H_CARD'],0.1,0.3))*np.clip(t/1.2,0,1)*(t<ST['END_S']+0.1);L+=dr;R+=dr
 notes=[659,587,523,494,523,440,392,440]
-for k,at in enumerate(np.arange(0.3,ST['S_NEW'],0.8)):
+for k,at in enumerate(np.arange(ST['H_CARD']+1.0,ST['S_NEW'],0.8)):
     f=notes[k%8];n=int(0.9*SR);bt=np.arange(n)/SR;add((np.sin(2*np.pi*f*bt)+0.3*np.sin(4*np.pi*f*bt))*env(n,0.002,0.25),at,0.035,0.25*((k%2)*2-1))
 # подъезд: гул, капли, дальняя дверь
 amb=lp(noise(N),0.02)*0.05;L+=amb;R+=amb
@@ -46,9 +46,18 @@ for k,f in enumerate([784,622]):n=int(0.9*SR);bt=np.arange(n)/SR;add((np.sin(2*n
 for at in np.arange(H[6]+1.0,H[7]-0.2,0.62):
     for off,g in [(0,1),(0.18,0.7)]:n=int(0.18*SR);bt=np.arange(n)/SR;add(np.sin(2*np.pi*(55-80*bt)*bt)*env(n,0.004,0.05),at+off,0.6*g)
 n=int(2.0*SR);bt=np.arange(n)/SR;add((np.sin(2*np.pi*(46-18*bt)*bt)*0.9+lp(noise(n),0.1)*0.6)*env(n,0.002,0.45),H[7],1.0)
+# хук: удар, звонок, свист перехода
+HK=PJ['hook']
+n=int(1.6*SR);bt=np.arange(n)/SR;add((np.sin(2*np.pi*(50-18*bt)*bt)*0.9+lp(noise(n),0.1)*0.5)*env(n,0.002,0.35),HK['hit'],0.9)
+for at in np.arange(0.4,2.9,0.11):n=int(0.08*SR);add(hp(noise(n),0.5)*env(n,0.004,0.03),at,0.13,0.2)
+for k,f in enumerate([784,622]):n=int(0.9*SR);bt=np.arange(n)/SR;add((np.sin(2*np.pi*f*bt)+0.4*np.sin(4*np.pi*f*bt))*env(n,0.003,0.5),HK['bell']+k*0.45,0.22)
+n=int(0.6*SR);bt=np.arange(n)/SR;add(hp(noise(n),0.3)*np.sin(np.pi*bt/0.6)**2*0.5,HK['swoosh']-0.2,1)
 # голос + ducking
 w=wave.open('vo/nar.wav');x=np.frombuffer(w.readframes(w.getnframes()),'<i2').astype(float)/32768;w.close()
-V=np.zeros(N);i=int(PJ['OFF']*SR);n=min(len(x),N-i);V[i:i+n]=x[:n]
+V=np.zeros(N)
+for f,a,b,sh in PJ['place']:
+    seg_=x[int(a*SR):int(b*SR)].copy();k=int(0.03*SR);seg_[:k]*=np.linspace(0,1,k);seg_[-k:]*=np.linspace(1,0,k)
+    i=int((a+sh)*SR);n=min(len(seg_),N-i);V[i:i+n]+=seg_[:n]
 fr=int(0.01*SR);ev=np.array([np.abs(V[i:i+fr]).max() for i in range(0,N,fr)]);ev=np.minimum(ev/0.08,1);gv=np.zeros(len(ev));cur=0
 up,dn=1-np.exp(-1/4),1-np.exp(-1/35)
 for i,v in enumerate(ev):cur+=(v-cur)*(up if v>cur else dn);gv[i]=cur
