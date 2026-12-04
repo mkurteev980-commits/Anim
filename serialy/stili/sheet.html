@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="stage" width="1080" height="1920"></canvas>
+<script>var playing=false,T=0;const cv=document.getElementById('stage'),ctx=cv.getContext('2d'),W=1080,H=1920;</script>
+<script src="clean2.js"></script>
+<script>
+const CAST=[
+ {name:'ТЫ',role:'главный герой · 17 лет',o:{ph:0.2,skin:'#F2CDB0',hair:'#E8B848',hairS:'spiky',headS:'square',eyeT:'normal',iris:'#3A7AB8',top:'#E23A30',bot:'#2E3E5A',shoe:'#F4F2EE',lace:'#E8302A',backpack:'#2E4A8A',build:1.0},h:1.0,
+  emo:['calm','horror','surprise','angry','relief','laugh'],poses:['walk','run','look','pockets'],pal:['#E23A30','#E8B848','#2E3E5A','#2E4A8A','#F2C24A']},
+ {name:'ДЭН',role:'знал о шторме · 17 лет',o:{ph:1.1,skin:'#ECC8A8',hair:'#1E1A22',hairS:'side',headS:'long',eyeT:'narrow',iris:'#5A3A22',pupil:0.34,top:'#F4F0EA',bot:'#2A2A32',shoe:'#2A2A32',lace:'#F4F0EA',watch:1,earbud:1,build:0.86,browW:0.034},h:1.08,
+  emo:['sly','suspicious','calm','angry','laugh','disgust'],poses:['walk','run','look','phone'],pal:['#F4F0EA','#1E1A22','#2A2A32','#8AD0FF','#5A3A22']},
+ {name:'ВИКА',role:'умная, в очках · 16 лет',o:{ph:1.9,skin:'#C8946A',hair:'#F27AAE',hairS:'long',headS:'heart',eyeT:'big',iris:'#4A3A2A',top:'#4AA864',topT:'jacket',inner:'#F2C24A',bot:'#3A3046',shoe:'#7A2A30',lace:'#F2C24A',glasses:1,freckles:1,earring:1,scrunch:'#7AC8F0',build:0.8,badges:[[-0.55,0.45,'#E8302A'],[-0.6,0.8,'#7AC8F0'],[0.55,0.55,'#F2C24A']]},h:0.92,
+  emo:['surprise','laugh','cry','angry','suspicious','horror'],poses:['walk','run','look','point'],pal:['#4AA864','#F27AAE','#F2C24A','#3A3046','#7AC8F0']},
+ {name:'СТАС',role:'паникует · 17 лет',o:{ph:2.6,skin:'#F4D6BA',hair:'#7A4A2A',hairS:'curly',headS:'round',eyeT:'small',cap:'#2E6A9A',iris:'#5A4A3A',top:'#F28A2A',puffer:1,bot:'#4A4A52',shoe:'#2A2A2E',lace:'#F28A2A',bandaid:1,build:1.38},h:0.95,
+  emo:['horror','cry','laugh','disgust','relief','surprise'],poses:['walk','run','look','head'],pal:['#F28A2A','#2E6A9A','#7A4A2A','#4A4A52','#F4D6BA']}];
+const POSE_RU={walk:'идёт',run:'бежит',look:'оглядывается',pockets:'руки в карманах',phone:'с телефоном',point:'показывает',head:'паника'};
+function label(x,y,s,sz,c){ctx.font=`800 ${sz||30}px sans-serif`;ctx.textAlign='center';ctx.fillStyle=c||OL;ctx.fillText(s,x,y);}
+function render(t){const i=Math.min(3,Math.floor(t/10)),l=t%10,C=CAST[i];ctx.setTransform(1,0,0,1,0,0);
+ ctx.fillStyle='#F6F0E4';ctx.fillRect(0,0,W,H);ctx.strokeStyle='rgba(120,100,80,0.08)';ctx.lineWidth=2;for(let x=0;x<W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}for(let y=0;y<H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+ ctx.fillStyle=lt(C.pal[0],0.65);ctx.fillRect(0,0,W,1220);
+ rr(30,26,1020,110,24);F('#fff',5);label(240,98,C.name,64);label(640,92,C.role,32,'#5A4A3A');C.pal.forEach((c,k)=>{ell(860+k*40,82,17,17);F(c,4);});
+ person(330,1180,960*C.h,C.o,l,'stand','calm');personSide(800,1180,960*C.h,C.o,l);
+ rr(250,1190,160,40,12);F('#fff',3);label(330,1220,'СПЕРЕДИ',24,'#5A4A3A');rr(720,1190,160,40,12);F('#fff',3);label(800,1220,'СБОКУ',24,'#5A4A3A');
+ // эмоции 2×3
+ ctx.fillStyle='#fff';rr(20,1236,1040,350,24);F('#fff',4);
+ C.emo.forEach((e,k)=>{const cx=110+(k%3)*170+(k>=3?510:0)-(k>=3?0:0),col=k%3,row=0;const gx=[95,265,435,645,815,985][k],gy=1380;
+  ctx.save();ctx.beginPath();ctx.arc(gx,gy,78,0,7);ctx.fillStyle=lt(C.pal[0],0.8);ctx.fill();ctx.lineWidth=4;ctx.strokeStyle=OL;ctx.stroke();ctx.clip();headF(gx,gy+10,150,C.o,e,l,0);ctx.restore();label(gx,1500,EMO_RU[e],26);});
+ L([[540,1260],[540,1560]],3,'rgba(90,74,58,0.3)');
+ // позы
+ label(540,1630,'ПОЗЫ',28,'#5A4A3A');C.poses.forEach((p,k)=>{const px=150+k*260;person(px,1880,300*C.h,C.o,l+k*0.3,p,p==='head'?'horror':p==='phone'?'sly':p==='run'?'horror':'calm');label(px,1910,POSE_RU[p],24);});}
+render(parseFloat(new URLSearchParams(location.search).get('t')||'0'));
+</script></body></html>
