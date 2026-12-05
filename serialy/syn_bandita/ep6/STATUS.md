@@ -7,3 +7,6 @@
 - liza — Alina dVRDrbP5ULGXB94se4KZ: «[quietly, scared] Макс… он говорит правду.»
 - boris — Nester Surovy pM78bgjPVk0JXtaEnFoj: «[shouting] Шеф! Коваль! Три машины!»
 - koval — подобрать новый голос (ru, мужской, спокойный, холодный): «[calm, cold] Садись, Макс. [pause] Отец рассказал тебе не всё.»
+
+## 05.12.2026 (2) — ОЗВУЧЕНО
+Флоу 4gj8P8o3EQLbp8bI8OoD: narr 317, grom 193, liza 42, boris 35, koval 62 кр. Коваль — Maxim - Premium Baritone SkGOoi8yfK3ONMNKMKj0. Тайминги реальные, MP4/HTML перерендерены (51,5 с).

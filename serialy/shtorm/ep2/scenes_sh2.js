@@ -1,5 +1,5 @@
 // ===== «ШТОРМОВОЕ ПРЕДУПРЕЖДЕНИЕ» · СЕРИЯ 2 — сцены =====
-function mo(who,t){if(who==='stas')return lip('S',t);for(const [a,b] of (TALK2[who]||[]))if(t>a&&t<b)return 0.25+0.55*Math.abs(Math.sin(t*13));return 0;}
+function mo(who,t){const LK={stas:'S',den:'D',vika:'V'};if(LK[who])return lip(LK[who],t);for(const [a,b] of (TALK2[who]||[]))if(t>a&&t<b)return 0.25+0.55*Math.abs(Math.sin(t*13));return 0;}
 function wadeWater(y,t){ctx.fillStyle='rgba(30,58,96,0.9)';ctx.beginPath();ctx.moveTo(0,y);for(let x=0;x<=W;x+=20)ctx.lineTo(x,y+Math.sin(x*0.03+t*4)*10);ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.fill();for(let i=0;i<8;i++){const x=((i*160+t*120)%(W+200))-100;S([[x,y+30+i*30],[x+60,y+26+i*30]],3,'rgba(200,225,255,0.4)');}}
 function titleS2(t){if(t>2.4)return;const k=easeOut(clamp(t/0.3,0,1))*clamp((2.35-t)/0.2,0,1);ctx.save();ctx.globalAlpha=k;ctx.textAlign='center';ctx.font='900 82px Montserrat';ctx.lineWidth=16;ctx.strokeStyle='#141018';['ШТОРМОВОЕ','ПРЕДУПРЕЖДЕНИЕ'].forEach((s,i)=>{ctx.strokeText(s,540,170+i*92);ctx.fillStyle='#fff';ctx.fillText(s,540,170+i*92);});rr(330,300,420,84,8);ctx.fillStyle='#E8302A';ctx.fill();ctx.font='900 58px Montserrat';ctx.fillStyle='#fff';ctx.fillText('ЧАСТЬ 2',540,362);ctx.restore();}
 // ---------- 1. «Отдай телефон»
@@ -20,7 +20,7 @@ function A6(t,lt){ctx.save();cam(lerp(1.8,1.95,ease(lt/2.1)),540,700);bg2Attic(t
 function A7(t,lt){ctx.save();cam(lerp(1.0,1.1,ease(lt/2.6)),540,1000);bgRoof(t);const c=ease(clamp(lt/1.6,0,1));
  hero(lerp(250,420,c),lerp(1380,1290,c),760,P_(VIKA,{look:[10,0],brow:'up',walk:t*3,arms:MV.guard(),lean:-0.2}),t);hero(lerp(150,300,c),lerp(1430,1340,c),820,P_(YOU,{look:[12,4],brow:'up',walk:t*3,arms:MV.guard(),lean:-0.2}),t);ctx.restore();}
 // ---------- 3. ПРАВИЛО 1 (быстрая вода)
-const RW1=[16.9,18.8,20.6,21.9,24.0];
+const RW1=[16.9,18.8,21.0,22.1,24.3];
 function rules1b(t){const a=t;rcard(70,240,330,290,(a-RW1[0])/0.35,a>RW1[2]?'no':'',icRapids);badge(78,248,'1',(a-RW1[0])/0.3);arrowR(450,385,(a-RW1[3]+0.1)/0.3);rcard(510,240,330,290,(a-RW1[3])/0.35,a>RW1[4]?'ok':'',icStick);}
 function R1(t,lt){ctx.save();cam(lerp(1.0,1.1,ease(lt/7.2)),540,1000);bgFlood(t,false);ctx.restore();dk(0.3);rules1b(t);}
 function R1b(t,lt){ctx.save();cam(1.5,540,1250);bgFlood(t,false);ctx.restore();const pr=Math.sin(lt*4)*0.5+0.5;
@@ -30,7 +30,7 @@ function R1b(t,lt){ctx.save();cam(1.5,540,1250);bgFlood(t,false);ctx.restore();c
 function A8(t,lt){ctx.save();cam(1.05,540,1000);bgFlood(t,true);const w=ease(clamp(lt/1.8,0,1));
  hero(lerp(160,240,w),1700,900,P_(YOU,{look:[12,0],brow:'up',arms:MV.guard()}),t);hero(lerp(330,380,w),1720,820,P_(VIKA,{look:[12,0],brow:'up',mouthOpen:mo('vika',t),arms:{l:POSE.cross.l,r:{e:[230,280],w:[420,240],h:'palm'}}}),t);wadeWater(1300,t);ctx.restore();}
 // ---------- 5. ПРАВИЛО 2 (провод)
-const RW2=[28.0,30.3,31.8,32.6,33.8];
+const RW2=[27.9,31.7,32.5,32.7,33.6];
 function R2(t,lt){ctx.save();cam(lerp(1.0,1.08,ease(lt/7.4)),540,1000);bgFlood(t,true);ctx.restore();dk(0.35);const a=t;
  rcard(70,240,330,290,(a-RW2[0])/0.35,a>RW2[1]?'no':'',icWireNear);badge(78,248,'2',(a-RW2[0]+0.6)/0.3);arrowR(450,385,(a-RW2[2])/0.3);rcard(510,240,330,290,(a-RW2[3])/0.35,a>RW2[4]?'ok':'',icWireAround);}
 // ---------- 6. лес, оглядываешься, вершина
@@ -39,8 +39,8 @@ function A9(t,lt){ctx.save();cam(lerp(1.05,1.15,ease(lt/2.2)),540,1000);bg2Fores
  const f=ease(clamp((lt-0.75)/0.8,0,1));ctx.save();ctx.translate(920,1500);ctx.rotate(-f*1.3);bark(-30,-800,60,800,'#3A2A1E',9);ctx.restore();ctx.restore();}
 function A10(t,lt){ctx.save();cam(lerp(1.6,1.8,ease(lt/2.1)),580,960);bgHill(t,0);ctx.restore();dk(0.1);CUh(P_(YOU,{look:[-12,6],brow:'up',mouth:'flat',sweat:true,arms:MV.chest()}),240,1500,1900,t);}
 function A11(t,lt){ctx.save();cam(lerp(1.0,1.08,ease(lt/4.1)),540,1000);bgHill(t,0);hero(430,1500,700,P_(VIKA,{look:[10,0],brow:'up',arms:MV.chest()}),t);
- const pa={l:POSE.cross.l,r:{e:[150,330],w:[60,170],h:'palm'}};hero(620,1520,760,P_(YOU,{look:[-4,6],brow:'up',arms:pa}),t);const [px,py]=hXY(620,1520,760,pa.r.w);ph(px,py-14,0.69,lt>2.3?'#9FD3FF':'#2A3448');ctx.restore();
- card(540,330,420,120,(lt-1.9)/0.3,()=>{ctx.textAlign='center';ctx.font='900 50px Montserrat';ctx.fillStyle='#141012';ctx.fillText('📶 1 ПАЛОЧКА',0,18);});}
+ const pa={l:POSE.cross.l,r:{e:[150,330],w:[60,170],h:'palm'}};hero(620,1520,760,P_(YOU,{look:[-4,6],brow:'up',arms:pa}),t);const [px,py]=hXY(620,1520,760,pa.r.w);ph(px,py-14,0.69,lt>2.0?'#9FD3FF':'#2A3448');ctx.restore();
+ card(540,330,420,120,(lt-1.4)/0.3,()=>{ctx.textAlign='center';ctx.font='900 50px Montserrat';ctx.fillStyle='#141012';ctx.fillText('📶 1 ПАЛОЧКА',0,18);});}
 function A12(t,lt){atticBG(t,1.6,560,1300);dk(0.55);
  bigPh(230,430,620,1140,0,(x,y,w,h)=>{ctx.fillStyle='#0E1426';ctx.fillRect(x,y,w,h);ctx.textAlign='left';ctx.fillStyle='#fff';ctx.font='800 34px Montserrat';ctx.fillText('‹  Дэн',x+30,y+80);S([[x,y+110],[x+w,y+110]],2,'rgba(255,255,255,0.15)');
   ctx.textAlign='center';ctx.font='700 26px Montserrat';ctx.fillStyle='#8A96B0';ctx.fillText('СЕЙЧАС, 02:41',x+w/2,y+180);

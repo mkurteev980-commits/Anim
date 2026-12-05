@@ -1,5 +1,5 @@
 // ---------- СЕРИЯ 6 «Причал» ----------
-function mo(who,t){for(const [a,b] of (TALK6[who]||[]))if(t>a&&t<b)return 0.25+0.55*Math.abs(Math.sin(t*13+(who.length)));return 0;}
+function mo(who,t){const LK={grom:'G',liza:'L',boris:'B',koval:'K'};if(LK[who])return lip(LK[who],t);for(const [a,b] of (TALK6[who]||[]))if(t>a&&t<b)return 0.25+0.55*Math.abs(Math.sin(t*13+(who.length)));return 0;}
 function card6(x,y,w,h,k,fn){if(k<=0)return;const s=backOut(Math.min(1,k));ctx.save();ctx.translate(x,y);ctx.scale(s,s);rr(-w/2,-h/2,w,h,24);ctx.fillStyle='rgba(250,248,244,0.96)';ctx.fill();ctx.lineWidth=4;ctx.strokeStyle='#141012';ctx.stroke();fn();ctx.restore();}
 function CU(o,t,lt,bg,x){ctx.save();cam(lerp(2.3,2.5,ease(lt/2.6)),540,1000);bg(t);hero(x||540,1900,1100,o,t);ctx.restore();}
 // мигалки: синий/красный свет волнами
