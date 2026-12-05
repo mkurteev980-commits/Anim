@@ -13,10 +13,21 @@ function knitBeanie(x,fy,Hh){const [hx,ey,s]=headXY(x,fy,Hh);ctx.save();ctx.tran
 function mittens(x,fy,Hh,wf,col){const b=bodyBox(x,fy,Hh,wf);[-1,1].forEach(sd=>{const hx=b.hx+sd*(b.w+36*b.s),hy=fy-0.43*Hh;ctx.save();ctx.translate(hx,hy);ell(0,0,46*b.s,56*b.s);F(col,6*b.s);ell(sd*-36*b.s,-10*b.s,18*b.s,28*b.s);F(col,5*b.s);rr(-46*b.s,-62*b.s,92*b.s,26*b.s,10*b.s);F('#F2EEE6',5*b.s);for(let k=-36;k<=36;k+=12)S([[k*b.s,-58*b.s],[k*b.s,-40*b.s]],3*b.s,'rgba(0,0,0,0.2)');for(let k=0;k<3;k++)S([[-30*b.s,(k*18-6)*b.s],[30*b.s,(k*18-6)*b.s]],4*b.s,'rgba(255,255,255,0.45)');ctx.restore();});}
 function shawlFringe(x,fy,Hh){const [hx,ey,s]=headXY(x,fy,Hh);ctx.save();ctx.translate(hx,ey+135*s);ctx.scale(s*0.5,s*0.5);for(let r=0;r<4;r++)for(let k=-260;k<=260;k+=40){ctx.beginPath();ctx.arc(k,20+r*45,14,0,Math.PI*2);ctx.lineWidth=4;ctx.strokeStyle='rgba(255,255,255,0.25)';ctx.stroke();}ctx.restore();}
 function rimLight(x,fy,Hh,col){ctx.save();ctx.globalCompositeOperation='screen';ctx.fillStyle=rad(x-260*Hh/1100,fy-0.75*Hh,10,700*Hh/1100,[[0,col],[1,'rgba(0,0,0,0)']]);ctx.fillRect(x-500,fy-1.2*Hh,1000,1.3*Hh);ctx.restore();}
-// --- полные персонажи
-function drawMisha(x,fy,Hh,o,t){const p=P_(MISHA,o||{});hero(x,fy,Hh,p,t);quiltLines(x,fy,Hh,MISHA.wf);zipper(x,fy,Hh,MISHA.wf);scarf(x,fy,Hh,'#C8302A');beanie(x,fy,Hh,'#2E5A8A','#E8E2D6');knitBeanie(x,fy,Hh);frostHat(x,fy,Hh);}
-function drawMama(x,fy,Hh,o,t){hero(x,fy,Hh,P_(MAMA,o||{}),t);shawl(x,fy,Hh,'#9A9AA8');shawlFringe(x,fy,Hh);}
-function drawPapa(x,fy,Hh,o,t){hero(x,fy,Hh,P_(PAPA,o||{}),t);furCollar(x,fy,Hh,PAPA.wf,'#E8DCC4','#C8B898');quiltLines(x,fy,Hh,PAPA.wf,'rgba(60,30,10,0.5)');beard(x,fy,Hh,'#B8582A',1.3);ushanka(x,fy,Hh,'#6A4A30','#D8C8A8');frostHat(x,fy,Hh);}
+// --- полные персонажи: детали привязаны к телу/голове героя (дыхание, покачивание, наклон, пружина реплики)
+function heroT(x,fy,Hh,o,t,head){const id=(o.top||'')+(o.hairS||'')+(o.skin||'');const m=(typeof SPR!=='undefined')?SPR[id]:null;let sq=0;if(m){const dt=t-m.start;if(dt>=0&&dt<0.9)sq=Math.sin(dt*16)*Math.exp(-dt*5.5)*0.035;}
+ ctx.translate(x,fy);ctx.scale(1-sq*0.6,1+sq);const k=Hh/1100;ctx.scale(k,k);if(o.lean)ctx.rotate(o.lean);const WK=o.walk;const bob=WK!==undefined?-Math.abs(Math.sin(WK))*10*(o.stride||1):Math.sin((t||0)*2.2+(o.seed||0))*2;ctx.translate(0,-1100+bob);
+ if(head){const hs=o.headS||1;ctx.translate(0,170);ctx.scale(hs,hs);if(o.tilt)ctx.rotate(o.tilt);ctx.translate(0,-170);}}
+function onBody(x,fy,Hh,o,t,fn){ctx.save();heroT(x,fy,Hh,o,t,false);fn();ctx.restore();}
+function onHead(x,fy,Hh,o,t,fn){ctx.save();heroT(x,fy,Hh,o,t,true);fn();ctx.restore();}
+const Z=[0,1100,1100];
+function drawMisha(x,fy,Hh,o,t){o=o||{};const p=P_(MISHA,o);hero(x,fy,Hh,p,t);
+ onBody(x,fy,Hh,p,t,()=>{quiltLines(...Z,MISHA.wf);zipper(...Z,MISHA.wf);scarf(...Z,'#C8302A');});
+ onHead(x,fy,Hh,p,t,()=>{beanie(...Z,'#2E5A8A','#E8E2D6');knitBeanie(...Z);frostHat(...Z);if(o.breath!==undefined)breath(20,178,t,1,o.breath);});}
+function drawMama(x,fy,Hh,o,t){o=o||{};const p=P_(MAMA,o);hero(x,fy,Hh,p,t);
+ onBody(x,fy,Hh,p,t,()=>{shawl(...Z,'#9A9AA8');shawlFringe(...Z);});onHead(x,fy,Hh,p,t,()=>{if(o.breath!==undefined)breath(20,178,t,1,o.breath);});}
+function drawPapa(x,fy,Hh,o,t){o=o||{};const p=P_(PAPA,o);hero(x,fy,Hh,p,t);
+ onBody(x,fy,Hh,p,t,()=>{furCollar(...Z,PAPA.wf,'#E8DCC4','#C8B898');quiltLines(...Z,PAPA.wf,'rgba(60,30,10,0.5)');});
+ onHead(x,fy,Hh,p,t,()=>{beard(...Z,'#B8582A',1.3);ushanka(...Z,'#6A4A30','#D8C8A8');frostHat(...Z);if(o.breath!==undefined)breath(20,178,t,1,o.breath);});}
 // ===== ФОН: квартира на 40-й день (тёплый свет буржуйки + холодный из окна)
 function wallpaper(x0,y0,w,h){ctx.fillStyle='#5A6A5E';ctx.fillRect(x0,y0,w,h);for(let y=y0;y<y0+h;y+=90)for(let x=x0+((y/90)%2)*45;x<x0+w;x+=90){ctx.save();ctx.translate(x,y);ctx.fillStyle='rgba(230,220,180,0.16)';for(let k=0;k<4;k++){ctx.rotate(Math.PI/2);ell(0,-16,8,16);ctx.fill();}circ(0,0,5);ctx.fill();ctx.restore();}
  for(let x=x0;x<x0+w;x+=180)S([[x,y0],[x,y0+h]],2,'rgba(0,0,0,0.12)');}
@@ -81,8 +92,7 @@ function bgFlat(t,o){o=o||{};
  frostCorner(0,0,1,1,14);frostCorner(W,0,-1,1,14);
  ctx.fillStyle=`rgba(6,8,16,${o.dim||0.12})`;ctx.fillRect(0,0,W,H);}
 function lineupDet(t){bgFlat(t,{dim:0.35});
- drawMama(210,1760,960,{look:[4,0]},t);drawMisha(540,1790,1000,{look:[0,0]},t);drawPapa(870,1780,1100,{look:[-4,0]},t);
- [[210,1760,960,0],[540,1790,1000,0.3],[870,1780,1100,0.6]].forEach(([x,fy,Hh,ph])=>{const [hx,ey,s]=headXY(x,fy,Hh);breath(hx+20*s,ey+70*s,t,s,ph);});
+ drawMama(210,1760,960,{look:[4,0],breath:0},t);drawMisha(540,1790,1000,{look:[0,0],breath:0.3},t);drawPapa(870,1780,1100,{look:[-4,0],breath:0.6},t);
  [[210,'МАМА','шаль · кардиган'],[540,'ТЫ · МИША, 13','шапка · шарф'],[870,'ПАПА','ушанка · дублёнка']].forEach(([x,n,d])=>{ctx.fillStyle='rgba(20,16,18,0.9)';rr(x-165,1800,330,96,14);ctx.fill();ctx.font='900 34px Montserrat';ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText(n,x,1842);ctx.font='700 21px Montserrat';ctx.fillStyle='#9AD4FF';ctx.fillText(d,x,1876);});}
 function bgOnly(t){bgFlat(t,{});}
 render=function(t){ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);if(t<3)lineupDet(t);else bgOnly(t);};

@@ -17,7 +17,7 @@ function K0(t,lt){ctx.fillStyle='#030407';ctx.fillRect(0,0,W,H);snowFG(t,140,0.3
  if(lt>3.6){ctx.fillStyle=`rgba(255,255,255,${(lt-3.6)/0.6*0.9})`;ctx.fillRect(0,0,W,H);}}
 // ---------- 1. Окно, Миша, титр
 function title1(lt){if(lt>2.1)return;const k=easeOut(clamp(lt/0.3,0,1))*clamp((2.05-lt)/0.2,0,1);ctx.save();ctx.globalAlpha=k;ctx.textAlign='center';ctx.font='900 112px Montserrat';ctx.lineWidth=18;ctx.strokeStyle='#0A0E18';ctx.strokeText('40 ДНЕЙ СНЕГА',540,330);ctx.fillStyle='#fff';ctx.fillText('40 ДНЕЙ СНЕГА',540,330);rr(330,370,420,88,8);ctx.fillStyle='#E8302A';ctx.fill();ctx.font='900 60px Montserrat';ctx.fillStyle='#fff';ctx.fillText('ЧАСТЬ 1',540,436);ctx.restore();}
-function K1(t,lt){ctx.save();cam(lerp(1.0,1.12,ease(lt/2.2)),560,1000);bgFlat(t,{dim:0.15});drawMisha(640,1720,900,{look:[-4,-8],lid:0.3,brow:'sad'},t);const [hx,ey,s]=headXY(640,1720,900);breath(hx-10*s,ey+70*s,t,s);ctx.restore();title1(lt);}
+function K1(t,lt){ctx.save();cam(lerp(1.0,1.12,ease(lt/2.2)),560,1000);bgFlat(t,{dim:0.15});drawMisha(640,1720,900,{look:[-4,-8],lid:0.3,brow:'sad',breath:0},t);ctx.restore();title1(lt);}
 // ---------- 2. Выключатель — света нет
 function K2(t,lt){ctx.save();cam(lerp(1.0,1.05,lt/3),540,900);wallpaper(0,0,W,H);for(let i=0;i<30;i++)frostCorner(0,0,1,1,1);ctx.restore();
  const fl=lt>1.8;ctx.save();ctx.translate(540,820);rr(-170,-250,340,500,30);ctx.fillStyle=lin(-170,0,170,0,[[0,'#D8D2C2'],[0.5,'#F2EEE4'],[1,'#B8B2A2']]);ctx.fill();ctx.lineWidth=8;ctx.strokeStyle='#3A3428';ctx.stroke();
@@ -50,14 +50,13 @@ function K4(t,lt){ctx.fillStyle=lin(0,0,0,H,[[0,'#8A9AB0'],[0.5,'#C8D2DE'],[1,'#
  for(let k=0;k<10;k++){ell(560-80+k*30,1255+Math.sin(k)*6,14,8);ctx.lineWidth=6;ctx.strokeStyle='#5A5A62';ctx.stroke();}// цепь уходит в снег
  ell(820,1400,110,34);F('#C8302A',7);ell(820,1392,86,22);ctx.fillStyle='#F2F6FA';ctx.fill();ctx.font='900 30px Montserrat';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText('ДРУЖОК',820,1440);
  ctx.restore();snowFG(t,220,0.9,700);if(lt>0.7&&lt<1.8)wavesAt(940,620,lt-0.7,'rgba(60,70,90,0.6)');stamp('ДЕНЬ 27',lt-0.4,540,260);}
-function K4b(t,lt){ctx.save();CUcam(lt);bgFlat(t,{dim:0.2});drawMisha(540,1900,1100,{look:[4,8],lid:0.45,brow:'sad'},t);const [hx,ey,s]=headXY(540,1900,1100);breath(hx+10*s,ey+70*s,t,s,0.4);ctx.restore();nightTint(0.08);}
+function K4b(t,lt){ctx.save();CUcam(lt);bgFlat(t,{dim:0.2});drawMisha(540,1900,1100,{look:[4,8],lid:0.45,brow:'sad',breath:0.4},t);ctx.restore();nightTint(0.08);}
 // ---------- 5. Потолок: стучим шваброй — тишина
 function K5(t,lt){ctx.save();cam(lerp(2.2,2.35,lt/2.3),540,330);bgFlat(t,{dim:0.25});ctx.restore();const hitsT=[0.9,1.2,1.5];let up=0;hitsT.forEach(h=>{const d=lt-h;if(d>-0.12&&d<0.12)up=Math.max(up,1-Math.abs(d)/0.12);});
  ctx.save();ctx.translate(620,lerp(1950,280,0.85+up*0.15));ctx.rotate(0.12);rr(-22,0,44,1800,18);ctx.fillStyle=lin(-22,0,22,0,[[0,'#7A5232'],[0.5,'#B8885A'],[1,'#5A3A22']]);ctx.fill();ctx.lineWidth=6;ctx.strokeStyle='#2A1A10';ctx.stroke();ctx.restore();
  for(let i=0;i<30;i++){const p=((lt-0.9)*1.2+rnd(i+300))%1;if(lt<0.9)break;circ(600+(rnd(i+301)-0.5)*200,200+p*900,3+rnd(i)*4);ctx.fillStyle=`rgba(230,225,215,${0.8*(1-p)})`;ctx.fill();}
  if(lt>0.9&&lt<2.2)wavesAt(620,240,lt-0.9,'#F2C83A');stamp('ДЕНЬ 40',lt-0.2,540,1250);}
-function K5b(t,lt){ctx.save();cam(lerp(1.05,1.12,lt/2),540,1050);bgFlat(t,{dim:0.2});drawMama(230,1760,900,{look:[2,-10],brow:'sad'},t);drawPapa(850,1790,1050,{look:[-2,-10],brow:'angry'},t);drawMisha(540,1820,960,{look:[0,-10],brow:'up',lid:0},t);
- [[230,1760,900,0.2],[850,1790,1050,0.7],[540,1820,960,0.4]].forEach(([x,fy,Hh,ph])=>{const [hx,ey,s]=headXY(x,fy,Hh);breath(hx+16*s,ey+70*s,t,s,ph);});ctx.restore();}
+function K5b(t,lt){ctx.save();cam(lerp(1.05,1.12,lt/2),540,1050);bgFlat(t,{dim:0.2});drawMama(230,1760,900,{look:[2,-10],brow:'sad',breath:0.2},t);drawPapa(850,1790,1050,{look:[-2,-10],brow:'angry',breath:0.7},t);drawMisha(540,1820,960,{look:[0,-10],brow:'up',lid:0,breath:0.4},t);ctx.restore();}
 // ---------- 6. Термометр –47
 function K6(t,lt){ctx.save();cam(lerp(2.8,3.1,lt/2.8),850,470);bgFlat(t,{dim:0.05});ctx.restore();const g=clamp(lt/2.5,0,1);frostCorner(0,0,1,1,Math.floor(10+g*20));frostCorner(W,H,-1,-1,Math.floor(10+g*20));frostCorner(0,H,1,-1,Math.floor(8+g*16));
  if(lt>0.6){const k=bo((lt-0.6)/0.3);ctx.save();ctx.translate(540,1340);ctx.scale(k,k);ctx.font='900 220px Montserrat';ctx.textAlign='center';ctx.lineWidth=20;ctx.strokeStyle='#0A1420';ctx.strokeText('–47°',0,0);ctx.fillStyle='#BFE4FF';ctx.fillText('–47°',0,0);ctx.restore();}snowFG(t,40,0.4,600);}
@@ -113,7 +112,7 @@ function K11b(t,lt){ctx.fillStyle='#08060A';ctx.fillRect(0,0,W,H);const out=lt>0
 // ---------- 12–13. В темноте
 function K12(t,lt){ctx.save();CUcam(lt,2.3,2.5);bgFlat(t,{dim:0.5});drawMama(540,1900,1100,{look:[-6,2],lid:0,brow:'sad',mouthOpen:mama_o(t)*0.7,sweat:true},t);ctx.restore();nightTint(0.5);
  ctx.save();ctx.globalCompositeOperation='screen';ctx.fillStyle=rad(800,700,20,800,[[0,'rgba(120,150,220,0.3)'],[1,'rgba(0,0,0,0)']]);ctx.fillRect(0,0,W,H);ctx.restore();}
-function K13(t,lt){ctx.save();CUcam(lt,2.3,2.6);bgFlat(t,{dim:0.5});drawMisha(540,1900,1100,{look:[-10,0],lid:0,brow:'up',sweat:true,lean:-0.02*lt},t);const [hx,ey,s]=headXY(540,1900,1100);breath(hx-20*s,ey+70*s,t*1.6,s);ctx.restore();nightTint(0.5);
+function K13(t,lt){ctx.save();CUcam(lt,2.3,2.6);bgFlat(t,{dim:0.5});drawMisha(540,1900,1100,{look:[-10,0],lid:0,brow:'up',sweat:true,lean:-0.02*lt,breath:0},t);ctx.restore();nightTint(0.5);
  ctx.save();ctx.globalCompositeOperation='screen';ctx.fillStyle=rad(800,700,20,800,[[0,'rgba(120,150,220,0.3)'],[1,'rgba(0,0,0,0)']]);ctx.fillRect(0,0,W,H);ctx.restore();}
 // ---------- 14. Иду к двери (от первого лица)
 function K14(t,lt){const p=ease(clamp(lt/2.8,0,1));const bob=Math.sin(lt*7)*14;ctx.save();ctx.translate(0,bob);ctx.translate(540,1000);ctx.scale(lerp(0.45,0.9,p),lerp(0.45,0.9,p));ctx.translate(-540,-1000);frontDoor(t,0);ctx.restore();
