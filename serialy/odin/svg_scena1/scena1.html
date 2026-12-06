@@ -43,6 +43,7 @@
     <rect x="40" y="1232" width="64" height="40" rx="18" fill="#D85A48" stroke="#111" stroke-width="6"/>
     <rect x="130" y="1232" width="64" height="40" rx="18" fill="#EDE7DA" stroke="#111" stroke-width="6"/>
 
+    <g id="doorLayer"><!-- дверь и цепочка — всегда под персонажем -->
     <!-- дверь -->
     <rect x="250" y="280" width="430" height="1140" rx="6" fill="#EFE9DC" stroke="#111" stroke-width="6"/>
     <g id="door">
@@ -66,6 +67,7 @@
       <ellipse cx="663" cy="848" rx="7" ry="10"/><circle cx="663" cy="874" r="11" fill="#C8C8D4"/>
     </g>
     <rect x="284" y="1410" width="362" height="7" fill="#FFE6A0"/>
+    </g>
 
     <!-- правая стена: календарь, часы, розетка, бита -->
     <rect x="800" y="330" width="190" height="230" rx="8" fill="#F6F2EA" stroke="#111" stroke-width="6"/>
@@ -92,7 +94,7 @@
     <g id="waves" fill="none"></g>
 
     <!-- ===== ПАРЕНЬ ===== -->
-    <g id="boy" transform="translate(720,1700)">
+    <g id="boy" transform="translate(750,1700)">
       <ellipse cx="0" cy="8" rx="150" ry="22" fill="#000" opacity="0.18"/>
       <g id="boyInner">
         <!-- ноги -->
@@ -237,7 +239,7 @@ function frame(now){const t=QT!==null?parseFloat(QT):((now-t0)/1000)%DUR;
  // БУМ!
  const bk=t-1.0;if(bk>0&&bk<1.6){const s=bk<0.12?bk/0.12*1.25:(bk<0.24?lerp(1.25,1,(bk-0.12)/0.12):1);const op=bk>1.2?1-(bk-1.2)/0.4:1;$('bum').setAttribute('opacity',op);$('bum').setAttribute('transform',`translate(${(470+Math.sin(bk*50)*3).toFixed(1)},520) rotate(-8) scale(${s.toFixed(3)})`);}else $('bum').setAttribute('opacity',0);
  // --- камера: наезд 1.5–4.0 до пояса
- const zk=sm((t-1.5)/2.5),z=lerp(1,1.95,zk),fx=lerp(540,720,zk),fy=lerp(960,880,zk);
+ const zk=sm((t-1.5)/2.5),z=lerp(1,1.95,zk),fx=lerp(540,750,zk),fy=lerp(960,880,zk);
  $('cam').setAttribute('transform',`translate(540,960) scale(${z.toFixed(4)}) translate(${(-fx).toFixed(1)},${(-fy).toFixed(1)})`);
  // --- парень: дыхание и вздрагивание
  const scared=t>=1.05;const br=Math.sin(t*Math.PI*(scared?2.2:1))*(scared?6:4);
