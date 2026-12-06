@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Один дома · Контакт «Дед» (SVG)</title>
+<style>
+  html,body{margin:0;height:100%;background:#111;}
+  body{display:flex;align-items:center;justify-content:center;}
+  svg{height:100vh;width:auto;max-width:100vw;aspect-ratio:9/16;display:block;background:#161424;}
+  #again{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);font:700 14px/1 Arial,sans-serif;padding:8px 18px;border:3px solid #111;border-radius:20px;background:#FFD23A;color:#111;cursor:pointer;}
+</style>
+</head>
+<body>
+<svg id="sv" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <filter id="blur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="16"/></filter>
+    <clipPath id="dedC"><circle r="100"/></clipPath>
+    <clipPath id="scr"><rect x="-196" y="-404" width="392" height="808" rx="38"/></clipPath>
+    <clipPath id="outside"><rect x="-200" y="-200" width="866" height="2400"/></clipPath>
+    <clipPath id="crowClip"><rect x="-200" y="-200" width="866" height="2400"/></clipPath>
+    <clipPath id="frameClip"><rect x="664" y="-200" width="700" height="2400"/></clipPath>
+  </defs>
+
+  <!-- ================= ПЛАН А: телефон ================= -->
+  <g id="planA">
+    <!-- размытая тёмная прихожая -->
+    <g filter="url(#blur)">
+      <rect x="-100" y="-100" width="1280" height="2120" fill="#3A3448"/>
+      <rect x="250" y="200" width="460" height="1300" fill="#1E2848"/>
+      <rect x="80" y="300" width="120" height="520" fill="#5A2E5A"/>
+      <rect x="180" y="300" width="100" height="500" fill="#7A5A2A"/>
+      <rect x="820" y="330" width="180" height="230" fill="#8A8478"/>
+      <rect x="830" y="640" width="180" height="90" fill="#2A1E22"/>
+      <rect x="880" y="660" width="80" height="40" fill="#C83A2E"/>
+      <rect x="-100" y="1500" width="1280" height="600" fill="#4A3426"/>
+      <circle cx="480" cy="120" r="90" fill="#8A7A5A"/>
+    </g>
+    <rect x="-100" y="-100" width="1280" height="2120" fill="#0E0C1A" opacity="0.35"/>
+
+    <g id="phoneRig">
+      <!-- рукава и ладони (за телефоном) -->
+      <g id="handsBack"></g>
+      <!-- смартфон -->
+      <g id="phone" transform="translate(540,880) rotate(-3)">
+        <rect x="-226" y="-440" width="452" height="880" rx="62" fill="#16151C" stroke="#111" stroke-width="5"/>
+        <rect x="150" y="-440" width="76" height="880" rx="30" fill="#0C0B10"/>
+        <rect x="229" y="-260" width="10" height="90" rx="4" fill="#16151C" stroke="#111" stroke-width="4"/>
+        <rect x="-239" y="-300" width="10" height="70" rx="4" fill="#16151C" stroke="#111" stroke-width="4"/>
+        <rect x="-239" y="-210" width="10" height="70" rx="4" fill="#16151C" stroke="#111" stroke-width="4"/>
+        <g clip-path="url(#scr)">
+          <rect x="-196" y="-404" width="392" height="808" fill="#141C34"/>
+          <path d="M-196 120 L196 -40 L196 404 L-196 404 Z" fill="#101629"/>
+          <!-- статус-бар -->
+          <text x="-160" y="-360" font-family="Arial,sans-serif" font-weight="700" font-size="30" fill="#fff">00:21</text>
+          <rect x="-50" y="-388" width="100" height="30" rx="15" fill="#000"/>
+          <path d="M110 -366 L118 -366 L118 -372 M126 -366 L126 -378 M134 -366 L134 -384" stroke="#fff" stroke-width="5"/>
+          <rect x="146" y="-384" width="34" height="18" rx="4" fill="none" stroke="#fff" stroke-width="3"/><rect x="149" y="-381" width="14" height="12" fill="#E8402A"/>
+          <text x="-170" y="-290" font-family="Arial,sans-serif" font-weight="700" font-size="30" fill="#8E94A8">‹ Контакты</text>
+          <!-- портрет деда -->
+          <g transform="translate(0,-150)">
+            <circle r="100" fill="#2A3A6A" stroke="#111" stroke-width="5"/>
+            <g clip-path="url(#dedC)">
+              <path d="M-110 120 Q-100 50 -40 40 L40 40 Q100 50 110 120 Z" fill="#5E4A2E" stroke="#111" stroke-width="5"/>
+              <path d="M40 40 Q100 50 110 120 L60 120 Q70 70 40 40 Z" fill="#46361F"/>
+              <path d="M-22 40 L0 78 L22 40 Z" fill="#E2D8C2" stroke="#111" stroke-width="4"/>
+              <path d="M-14 22 L14 22 L16 46 L-16 46 Z" fill="#EAC0A0" stroke="#111" stroke-width="4"/>
+              <ellipse cx="-58" cy="-20" rx="12" ry="17" fill="#EAC0A0" stroke="#111" stroke-width="4"/><ellipse cx="58" cy="-20" rx="12" ry="17" fill="#EAC0A0" stroke="#111" stroke-width="4"/>
+              <path d="M-56 -40 Q-58 -96 0 -98 Q58 -96 56 -40 Q56 6 30 20 Q0 30 -30 20 Q-56 6 -56 -40 Z" fill="#EAC0A0" stroke="#111" stroke-width="5"/>
+              <path d="M30 -90 Q58 -70 56 -40 Q56 6 30 20 Q44 -30 30 -90 Z" fill="#C89C7E"/>
+              <path d="M-58 -30 Q-66 -70 -40 -84 Q-46 -60 -44 -34 Z M58 -30 Q66 -70 40 -84 Q46 -60 44 -34 Z" fill="#ECECF0" stroke="#111" stroke-width="4"/>
+              <path d="M-44 -50 L-10 -44 L-10 -36 L-44 -42 Z M44 -50 L10 -44 L10 -36 L44 -42 Z" fill="#E8E8EC" stroke="#111" stroke-width="3"/>
+              <circle cx="-24" cy="-22" r="7" fill="#5A7AA8" stroke="#111" stroke-width="3"/><circle cx="24" cy="-22" r="7" fill="#5A7AA8" stroke="#111" stroke-width="3"/>
+              <rect x="-44" y="-40" width="38" height="34" rx="10" fill="none" stroke="#2A2030" stroke-width="5"/><rect x="6" y="-40" width="38" height="34" rx="10" fill="none" stroke="#2A2030" stroke-width="5"/>
+              <path d="M-6 -26 L6 -26" stroke="#2A2030" stroke-width="5"/>
+              <path d="M3 -16 Q10 -2 0 4" fill="none" stroke="#111" stroke-width="4"/>
+              <path d="M-30 14 Q-16 2 0 8 Q16 2 30 14 Q16 12 0 16 Q-16 12 -30 14 Z" fill="#F2F2F4" stroke="#111" stroke-width="4"/>
+            </g>
+          </g>
+          <text x="0" y="0" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="64" fill="#fff">Дед</text>
+          <text x="0" y="46" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="32" fill="#8E94A8">(этажом ниже)</text>
+          <g fill="#2A324E" stroke="#111" stroke-width="3"><rect x="-170" y="90" width="100" height="90" rx="20"/><rect x="-50" y="90" width="100" height="90" rx="20"/><rect x="70" y="90" width="100" height="90" rx="20"/></g>
+          <text x="-120" y="146" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" fill="#C8CCD8">✉</text><text x="0" y="146" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" fill="#C8CCD8">★</text><text x="120" y="146" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" fill="#C8CCD8">⋯</text>
+          <circle id="callBtn" cx="0" cy="300" r="62" fill="#2EB85A" stroke="#111" stroke-width="5"/>
+          <path d="M-26 284 Q-30 262 -10 258 L-2 280 L-12 288 Q-4 306 12 314 L20 304 L42 312 Q38 332 16 328 Q-20 318 -26 284 Z" fill="#fff" stroke="#111" stroke-width="3"/>
+        </g>
+        <!-- блик на стекле -->
+        <path d="M-180 -420 L-120 -420 L-196 -300 L-196 -380 Z" fill="#FFFFFF" opacity="0.12"/>
+      </g>
+      <!-- пальцы и большие пальцы (перед телефоном) -->
+      <g id="handsFront"></g>
+    </g>
+  </g>
+
+  <!-- ================= ПЛАН Б: замок и косяк ================= -->
+  <g id="planB" style="display:none">
+    <g id="shakeB">
+      <!-- стена справа -->
+      <rect x="900" y="-100" width="300" height="2120" fill="#D8C8A4"/>
+      <g fill="#C6B48C"><circle cx="960" cy="300" r="5"/><circle cx="1040" cy="520" r="5"/><circle cx="980" cy="900" r="5"/><circle cx="1050" cy="1300" r="5"/><circle cx="960" cy="1620" r="5"/></g>
+      <!-- щель между дверью и косяком (то, что снаружи) -->
+      <rect id="gapBack" x="630" y="-100" width="60" height="2120" fill="#0A0810"/>
+      <rect id="gapLight" x="652" y="-100" width="8" height="2120" fill="#F2D890" opacity="0.7"/>
+      <!-- лом (видна только часть, вошедшая в щель) -->
+      <g id="crowbar" style="display:none" clip-path="url(#crowClip)">
+        <path id="crowSh" d="" fill="#16203C" opacity="0.6"/>
+        <path id="crowBody" fill="#C42424" stroke="#111" stroke-width="5"/>
+        <path id="crowHi" fill="none" stroke="#FF8A7A" stroke-width="8"/>
+        <path id="crowDark" fill="#8A1818"/>
+      </g>
+      <!-- деревянный косяк -->
+      <g id="frame">
+        <rect x="664" y="-100" width="240" height="2120" fill="#C89A64" stroke="#111" stroke-width="5"/>
+        <rect x="664" y="-100" width="40" height="2120" fill="#A87A48"/>
+        <rect x="850" y="-100" width="54" height="2120" fill="#B48654"/>
+        <g id="grain" fill="none" stroke="#9A6E40" stroke-width="4"></g>
+        <!-- ответная планка -->
+        <rect x="700" y="760" width="70" height="420" rx="10" fill="#D8C070" stroke="#111" stroke-width="5"/>
+        <rect x="742" y="764" width="26" height="412" fill="#B89E50"/>
+        <rect x="716" y="900" width="38" height="70" rx="8" fill="#2A2228" stroke="#111" stroke-width="4"/>
+        <circle cx="735" cy="800" r="9" fill="#9A8840" stroke="#111" stroke-width="3"/><circle cx="735" cy="1140" r="9" fill="#9A8840" stroke="#111" stroke-width="3"/>
+        <path id="crack" fill="none" stroke="#111" stroke-width="8"/>
+        <path id="crack2" fill="none" stroke="#111" stroke-width="5"/>
+        <g id="splinters"></g>
+      </g>
+      <!-- дверь -->
+      <g id="doorB">
+        <path id="doorPanel" fill="#24345E" stroke="#111" stroke-width="5"/>
+        <path id="doorShade" fill="#1A2648"/>
+        <path d="M-100 300 L240 -100 L360 -100 L-100 420 Z" fill="#2E4074"/>
+        <path d="M60 1420 L560 1420" stroke="#1A2648" stroke-width="8"/>
+        <path d="M60 420 L560 420" stroke="#1A2648" stroke-width="8"/>
+        <!-- замок -->
+        <g id="lock">
+          <rect x="430" y="640" width="150" height="560" rx="28" fill="#E2C46C" stroke="#111" stroke-width="5"/>
+          <path d="M540 646 Q578 650 578 690 L578 1150 Q578 1192 540 1194 Z" fill="#C2A24A"/>
+          <circle cx="505" cy="760" r="38" fill="#D0B060" stroke="#111" stroke-width="5"/>
+          <rect x="492" y="728" width="26" height="64" rx="10" fill="#B8984A" stroke="#111" stroke-width="4" id="thumb"/>
+          <g id="keyhole">
+            <circle cx="505" cy="940" r="58" fill="#D8BC68" stroke="#111" stroke-width="5"/>
+            <path d="M505 900 A22 22 0 1 1 504 900 Z M493 935 L517 935 L526 990 L484 990 Z" fill="#14101A" stroke="#111" stroke-width="3"/>
+            <path d="M540 905 A58 58 0 0 1 540 975" fill="none" stroke="#B0944A" stroke-width="8"/>
+          </g>
+          <circle cx="505" cy="1110" r="10" fill="#9A8840" stroke="#111" stroke-width="3"/>
+        </g>
+      </g>
+      <g id="sparks"></g>
+    </g>
+    <text id="skr" x="0" y="0" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="130" fill="#FFD23A" stroke="#111" stroke-width="18" paint-order="stroke" opacity="0">СКРЕЖЕТ!</text>
+    <text id="trsk" x="0" y="0" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="160" fill="#FFD23A" stroke="#111" stroke-width="20" paint-order="stroke" opacity="0">ТРЕСК!</text>
+    <rect x="-100" y="-100" width="1280" height="2120" fill="#2A1E5A" opacity="0.14" pointer-events="none"/>
+  </g>
+  <g id="vib" fill="none"></g>
+  <text id="dz" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="130" fill="#FFD23A" stroke="#111" stroke-width="18" paint-order="stroke" opacity="0">ДЗЫНЬ!</text>
+  <rect id="flash" x="-100" y="-100" width="1280" height="2120" fill="#fff" opacity="0" pointer-events="none"/>
+</svg>
+<button id="again">Заново</button>
+
+<script>
+const $=id=>document.getElementById(id);const NS='http://www.w3.org/2000/svg';
+const mk=(tag,a,p)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,k)=>a+(b-a)*k;
+const sm=k=>{k=clamp(k,0,1);return k*k*(3-2*k);};
+const bo=k=>{k=clamp(k,0,1);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(k-1,3)+c1*Math.pow(k-1,2);};
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+const f=v=>v.toFixed(1);
+const SK='#F0C8A6',SKS='#D2A584',NAIL='#F8DCD2',NAILS='#E4B8AC',SL='#2F5FA8',SLS='#244C88';
+
+// ---------- руки, держащие телефон ----------
+// сужающийся рукав (полигон по кривой + жёсткая тень)
+function taper(g,s,c,h,w0,w1,col,shc){const N=16,L=[],R=[],S=[];for(let i=0;i<=N;i++){const t=i/N,u=1-t,x=u*u*s[0]+2*u*t*c[0]+t*t*h[0],y=u*u*s[1]+2*u*t*c[1]+t*t*h[1],tx=2*u*(c[0]-s[0])+2*t*(h[0]-c[0]),ty=2*u*(c[1]-s[1])+2*t*(h[1]-c[1]),l=Math.hypot(tx,ty)||1;let nx=-ty/l,ny=tx/l;if(nx<0){nx=-nx;ny=-ny;}const w=lerp(w0,w1,t)/2;L.push([x-nx*w,y-ny*w]);R.push([x+nx*w,y+ny*w]);S.push([x+nx*w*0.3,y+ny*w*0.3]);}
+ const pd=p=>p.map((q,i)=>(i?'L':'M')+f(q[0])+' '+f(q[1])).join(' ');mk('path',{d:pd(L)+' '+pd(R.slice().reverse()).replace('M','L')+' Z',fill:col,stroke:'#111','stroke-width':5},g);mk('path',{d:pd(S)+' '+pd(R.slice().reverse()).replace('M','L')+' Z',fill:shc},g);}
+// палец: трубка с ногтем и линиями сгиба (x,y — основание, a — угол, len, w)
+function finger(g,x,y,a,len,w,nail){const gg=mk('g',{transform:`translate(${x},${y}) rotate(${a})`},g);
+ mk('path',{d:`M${-w/2} 0 L${-w/2} ${-len+w/2} A${w/2} ${w/2} 0 0 1 ${w/2} ${-len+w/2} L${w/2} 0 Z`,fill:SK,stroke:'#111','stroke-width':5},gg);
+ mk('path',{d:`M${w*0.15} 0 L${w*0.15} ${-len+w/2} A${w/2} ${w/2} 0 0 1 ${w/2} ${-len+w/2} L${w/2} 0 Z`,fill:SKS},gg);
+ mk('path',{d:`M${-w*0.3} ${-len*0.38} Q0 ${-len*0.34} ${w*0.3} ${-len*0.38} M${-w*0.28} ${-len*0.62} Q0 ${-len*0.58} ${w*0.28} ${-len*0.62}`,fill:'none',stroke:'#A87A5E','stroke-width':3.5},gg);
+ if(nail!==false){mk('path',{d:`M${-w*0.3} ${-len+w*0.75} L${-w*0.3} ${-len+w*0.45} A${w*0.3} ${w*0.3} 0 0 1 ${w*0.3} ${-len+w*0.45} L${w*0.3} ${-len+w*0.75} Q0 ${-len+w*0.85} ${-w*0.3} ${-len+w*0.75} Z`,fill:NAIL,stroke:'#111','stroke-width':3},gg);
+  mk('path',{d:`M${w*0.08} ${-len+w*0.75} L${w*0.3} ${-len+w*0.75} L${w*0.3} ${-len+w*0.45} A${w*0.3} ${w*0.3} 0 0 0 ${w*0.12} ${-len+w*0.18} Z`,fill:NAILS},gg);}
+ return gg;}
+(function hands(){const B=$('handsBack'),Fr=$('handsFront');
+ // рукава снизу
+ taper(B,[150,2050],[170,1650],[270,1330],230,150,SL,SLS);taper(B,[930,2050],[910,1650],[810,1330],230,150,SL,SLS);
+ // манжеты
+ mk('path',{d:'M188 1360 Q270 1300 352 1350 L362 1400 Q270 1360 196 1410 Z',fill:SLS,stroke:'#111','stroke-width':5},B);
+ mk('path',{d:'M892 1360 Q810 1300 728 1350 L718 1400 Q810 1360 884 1410 Z',fill:SLS,stroke:'#111','stroke-width':5},B);
+ // ладони (за телефоном), выступают по краям
+ mk('path',{d:'M220 1340 Q230 1180 300 1120 L360 1110 L370 1340 Q300 1380 220 1340 Z',fill:SK,stroke:'#111','stroke-width':5},B);
+ mk('path',{d:'M860 1340 Q850 1180 780 1120 L720 1110 L710 1340 Q780 1380 860 1340 Z',fill:SK,stroke:'#111','stroke-width':5},B);
+ mk('path',{d:'M800 1130 L720 1110 L712 1336 Q770 1366 830 1350 Q790 1250 800 1130 Z',fill:SKS},B);
+ mk('path',{d:'M250 1250 Q290 1230 320 1250',fill:'none',stroke:'#A87A5E','stroke-width':4},B);
+ // пальцы, обхватывающие левый край телефона (кончики видны спереди)
+ [[318,1010,62,96,46],[314,1080,66,100,48],[316,1150,70,92,46],[322,1215,74,80,42]].forEach(([x,y,a,l,w])=>finger(Fr,x,y,a,l,w));
+ // правый край
+ [[762,1000,-62,96,46],[766,1070,-66,100,48],[764,1140,-70,92,46],[758,1205,-74,80,42]].forEach(([x,y,a,l,w])=>finger(Fr,x,y,a,l,w));
+ // большие пальцы на рамке снизу
+ const tL=mk('g',{},Fr);mk('path',{d:'M250 1330 Q300 1260 360 1250 Q350 1290 300 1350 Z',fill:SK,stroke:'#111','stroke-width':5},tL);finger(tL,348,1262,40,110,52);
+ const tR=mk('g',{},Fr);mk('path',{d:'M830 1330 Q780 1260 720 1250 Q730 1290 780 1350 Z',fill:SK,stroke:'#111','stroke-width':5},tR);finger(tR,732,1262,-40,110,52);})();
+
+// ---------- план Б: статика ----------
+for(let i=0;i<16;i++){const x=690+rnd(i)*200,y=-100+i*140;mk('path',{d:`M${f(x)} ${f(y)} Q${f(x+8)} ${f(y+70)} ${f(x-4)} ${f(y+140)}`},$('grain'));}
+const SPK=[];for(let i=0;i<26;i++)SPK.push(mk('path',{stroke:i%3?'#FFFFFF':'#FFE68A','stroke-width':i%4?5:7},$('sparks')));
+const DST=[];for(let i=0;i<20;i++)DST.push(mk('circle',{fill:'#CFC6B6',stroke:'#111','stroke-width':2},$('sparks')));
+const SPL=[];for(let i=0;i<9;i++)SPL.push(mk('path',{fill:'#E2B880',stroke:'#111','stroke-width':3},$('splinters')));
+// трещина: зигзаг по косяку от точки входа лома
+const CR=[[666,1010],[700,980],[690,930],[730,890],[720,830],[765,780],[752,720],[800,660],[790,600]],CR2=[[666,1010],[706,1050],[694,1110],[740,1160],[728,1230],[772,1290]];
+
+const DUR=2.0,QT=new URLSearchParams(location.search).get('t');let t0=performance.now();$('again').onclick=()=>{t0=performance.now();};
+$('planB').style.display='none';
+const VB=[];[-1,1].forEach(sd=>{for(let i=0;i<3;i++){const x=540+sd*(290+i*30);VB.push([mk('path',{d:`M${x} 760 Q${x+sd*14} 800 ${x} 840 Q${x-sd*14} 880 ${x} 920`,stroke:'#111','stroke-width':16},$('vib')),mk('path',{d:`M${x} 760 Q${x+sd*14} 800 ${x} 840 Q${x-sd*14} 880 ${x} 920`,stroke:'#fff','stroke-width':8},$('vib')),i]);}});
+const BZ=[0.25,1.1];
+function frame(now){const t=(window.EXT_T!==undefined)?window.EXT_T:(QT!==null?parseFloat(QT):((now-t0)/1000)%DUR);
+ let vk=0;BZ.forEach(b=>{const d=t-b;if(d>=0&&d<0.5)vk=Math.max(vk,1-d/0.5);});
+ const jx=Math.sin(t*31)*3+Math.sin(t*90)*14*vk,jy=Math.cos(t*27)*3,rt=Math.sin(t*23)*0.6+Math.sin(t*80)*2*vk;
+ $('phoneRig').setAttribute('transform',`translate(540,1000) scale(${(1.02+t*0.02).toFixed(4)}) translate(-540,-1000) translate(${f(jx)},${f(jy)}) rotate(${f(rt)} 540 900)`);
+ $('callBtn').setAttribute('r',f(62+Math.sin(t*7)*5));
+ VB.forEach(([o,w,i])=>{const op=vk>0?Math.max(0,vk-i*0.15):0;o.setAttribute('opacity',op.toFixed(2));w.setAttribute('opacity',op.toFixed(2));});
+ const k=t-BZ[0];if(k>0&&k<1.7){const s=k<0.1?k/0.1*1.3:(k<0.22?lerp(1.3,1,(k-0.1)/0.12):1);$('dz').setAttribute('opacity',k>1.4?((1.7-k)/0.3).toFixed(2):1);$('dz').setAttribute('transform',`translate(${f(560+Math.sin(k*50)*4)},300) rotate(-6) scale(${s.toFixed(3)})`);}else $('dz').setAttribute('opacity',0);
+ if(QT===null&&window.EXT_T===undefined)requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
