@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Один дома · Сцена 5 — цепочка (SVG)</title>
+<style>
+  html,body{margin:0;height:100%;background:#111;}
+  body{display:flex;align-items:center;justify-content:center;}
+  svg{height:100vh;width:auto;max-width:100vw;aspect-ratio:9/16;display:block;background:#161424;}
+  #again{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);font:700 14px/1 Arial,sans-serif;padding:8px 18px;border:3px solid #111;border-radius:20px;background:#FFD23A;color:#111;cursor:pointer;}
+</style>
+</head>
+<body>
+<svg id="sv" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <filter id="endBlur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur id="blurVal" stdDeviation="0"/></filter>
+    <pattern id="wp" width="90" height="90" patternUnits="userSpaceOnUse"><rect width="90" height="90" fill="#D8C8A4"/><path d="M45 30 Q53 42 45 54 Q37 42 45 30 Z" fill="#C6B48C"/></pattern>
+  </defs>
+  <g id="root" filter="url(#endBlur)">
+  <g id="cam"><g id="shake">
+    <!-- стена справа -->
+    <rect x="880" y="-400" width="700" height="2800" fill="url(#wp)"/>
+    <!-- щель (подъезд) -->
+    <g id="gap">
+      <rect x="400" y="-400" width="320" height="2800" fill="#0A0810"/>
+      <rect id="gapLanding" x="400" y="-400" width="320" height="2800" fill="#2A2418"/>
+      <path id="gapLight" d="" fill="#F2D890" opacity="0.55"/>
+    </g>
+    <!-- косяк -->
+    <g id="frame">
+      <rect x="700" y="-400" width="200" height="2800" fill="#C89A64" stroke="#111" stroke-width="5"/>
+      <rect x="700" y="-400" width="36" height="2800" fill="#A87A48"/>
+      <rect x="860" y="-400" width="40" height="2800" fill="#B48654"/>
+      <g id="grain" fill="none" stroke="#9A6E40" stroke-width="4"></g>
+      <path id="crk" fill="none" stroke="#111" stroke-width="6"/>
+      <g id="chips"></g>
+      <!-- крепление цепочки на косяке -->
+      <g id="anchor">
+        <path d="M748 700 L800 700 Q812 700 812 712 L812 888 Q812 900 800 900 L748 900 Q736 900 736 888 L736 712 Q736 700 748 700 Z" fill="#C8C8D4" stroke="#111" stroke-width="5"/>
+        <path d="M784 702 L800 702 Q810 702 810 712 L810 888 Q810 898 800 898 L784 898 Z" fill="#A4A4B2"/>
+        <g id="screw1"><rect id="shaft1" x="768" y="736" width="12" height="0" fill="#8A8A96" stroke="#111" stroke-width="3"/><circle cx="774" cy="740" r="12" fill="#B0B0BC" stroke="#111" stroke-width="4"/><path d="M766 740 L782 740" stroke="#111" stroke-width="4"/></g>
+        <g id="screw2"><rect id="shaft2" x="768" y="856" width="12" height="0" fill="#8A8A96" stroke="#111" stroke-width="3"/><circle cx="774" cy="860" r="12" fill="#B0B0BC" stroke="#111" stroke-width="4"/><path d="M766 860 L782 860" stroke="#111" stroke-width="4"/></g>
+        <circle cx="774" cy="800" r="10" fill="#8A8A96" stroke="#111" stroke-width="4"/>
+      </g>
+    </g>
+    <!-- дверь -->
+    <g id="door">
+      <path id="doorFace" fill="#24345E" stroke="#111" stroke-width="5"/>
+      <path id="doorEdge" fill="#3A4C80" stroke="#111" stroke-width="5"/>
+      <path id="doorShade" fill="#1A2648"/>
+      <path id="doorHi" fill="#2E4074"/>
+      <g id="track">
+        <path d="M0 -26 L150 -26 Q162 -26 162 -14 L162 14 Q162 26 150 26 L0 26 Q-12 26 -12 14 L-12 -14 Q-12 -26 0 -26 Z" fill="#C8C8D4" stroke="#111" stroke-width="5"/>
+        <path d="M110 -24 L150 -24 Q160 -24 160 -14 L160 14 Q160 24 150 24 L110 24 Z" fill="#A4A4B2"/>
+        <path d="M14 -6 L144 -6 L144 6 L14 6 Z" fill="#2A2228" stroke="#111" stroke-width="3"/>
+        <circle cx="14" cy="0" r="12" fill="#2A2228" stroke="#111" stroke-width="3"/>
+        <circle cx="-2" cy="0" r="6" fill="#8A8A96"/><circle cx="154" cy="0" r="6" fill="#8A8A96"/>
+      </g>
+    </g>
+    <!-- рука взломщика (просунута в щель, поверх двери) -->
+    <g id="glove"></g>
+    <!-- цепочка -->
+    <g id="chain"></g>
+    <!-- рука героя -->
+    <g id="heroHand"></g>
+    <g id="sparks"></g>
+  </g></g>
+  <text id="w1" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="130" fill="#FFD23A" stroke="#111" stroke-width="18" paint-order="stroke" opacity="0">ЩЁЛК!</text>
+  <text id="w2" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="170" fill="#FFD23A" stroke="#111" stroke-width="20" paint-order="stroke" opacity="0">БАХ!</text>
+  <text id="w3" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="140" fill="#FFD23A" stroke="#111" stroke-width="18" paint-order="stroke" opacity="0">ХРУСТ!</text>
+  <rect x="-100" y="-100" width="1280" height="2120" fill="#2A1E5A" opacity="0.16" pointer-events="none"/>
+  </g>
+  <rect id="flash" x="-100" y="-100" width="1280" height="2120" fill="#fff" opacity="0" pointer-events="none"/>
+</svg>
+<button id="again">Заново</button>
+
+<script>
+const $=id=>document.getElementById(id);const NS='http://www.w3.org/2000/svg';
+const mk=(tag,a,p)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,k)=>a+(b-a)*k;
+const sm=k=>{k=clamp(k,0,1);return k*k*(3-2*k);};
+const bo=k=>{k=clamp(k,0,1);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(k-1,3)+c1*Math.pow(k-1,2);};
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+const f=v=>v.toFixed(1);const pd=p=>p.map((q,i)=>(i?'L':'M')+f(q[0])+' '+f(q[1])).join(' ');
+function kf(t,K){if(t<=K[0][0])return K[0][1];for(let i=0;i<K.length-1;i++){const a=K[i][0],b=K[i+1][0];if(t<b){const k=(t-a)/(b-a),e=K[i+1][2]==='bo'?bo(k):sm(k);const va=K[i][1],vb=K[i+1][1];return Array.isArray(va)?va.map((v,j)=>lerp(v,vb[j],e)):lerp(va,vb,e);}}return K[K.length-1][1];}
+const SK='#F0C8A6',SKS='#D2A584',NAIL='#F8DCD2',NAILS='#E4B8AC',SL='#2F5FA8',SLS='#244C88',GL='#18181C',GLS='#0C0C0E',GLH='#55555F',U='#1F2A46',US='#151E34';
+
+// палец: сегмент с ногтем/бликом и складками; возвращает элементы для анимации
+function finger(g,x,y,a,len,w,c,cs,mode){const gg=mk('g',{transform:`translate(${x},${y}) rotate(${a})`},g);
+ mk('path',{d:`M${-w/2} 0 L${-w/2} ${-len+w/2} A${w/2} ${w/2} 0 0 1 ${w/2} ${-len+w/2} L${w/2} 0 Z`,fill:c,stroke:'#111','stroke-width':5},gg);
+ mk('path',{d:`M${w*0.15} 0 L${w*0.15} ${-len+w/2} A${w/2} ${w/2} 0 0 1 ${w/2} ${-len+w/2} L${w/2} 0 Z`,fill:cs},gg);
+ mk('path',{d:`M${-w*0.3} ${-len*0.36} Q0 ${-len*0.32} ${w*0.3} ${-len*0.36} M${-w*0.28} ${-len*0.62} Q0 ${-len*0.58} ${w*0.28} ${-len*0.62}`,fill:'none',stroke:mode==='glove'?'#000':'#9A6E52','stroke-width':3},gg);
+ if(mode==='glove'){mk('path',{d:`M${-w*0.25} ${-len*0.15} L${-w*0.25} ${-len+w*0.6}`,fill:'none',stroke:GLH,'stroke-width':5},gg);}
+ else{mk('path',{d:`M${-w*0.3} ${-len+w*0.75} L${-w*0.3} ${-len+w*0.45} A${w*0.3} ${w*0.3} 0 0 1 ${w*0.3} ${-len+w*0.45} L${w*0.3} ${-len+w*0.75} Q0 ${-len+w*0.85} ${-w*0.3} ${-len+w*0.75} Z`,fill:NAIL,stroke:'#111','stroke-width':3},gg);
+  mk('path',{d:`M${w*0.08} ${-len+w*0.75} L${w*0.3} ${-len+w*0.75} L${w*0.3} ${-len+w*0.45} A${w*0.3} ${w*0.3} 0 0 0 ${w*0.12} ${-len+w*0.18} Z`,fill:NAILS},gg);}
+ return gg;}
+// двухфаланговый палец (для перчатки — хищный сгиб)
+function finger2(g,len,w,c,cs){const a=mk('g',{},g);const p1=finger(a,0,0,0,len*0.55,w,c,cs,'glove');const b=mk('g',{transform:`translate(0,${-len*0.5})`},a);finger(b,0,0,0,len*0.55,w*0.92,c,cs,'glove');return{a,b};}
+function taperD(s,c,h,w0,w1){const N=16,L=[],R=[],S=[];for(let i=0;i<=N;i++){const t=i/N,u=1-t,x=u*u*s[0]+2*u*t*c[0]+t*t*h[0],y=u*u*s[1]+2*u*t*c[1]+t*t*h[1],tx=2*u*(c[0]-s[0])+2*t*(h[0]-c[0]),ty=2*u*(c[1]-s[1])+2*t*(h[1]-c[1]),l=Math.hypot(tx,ty)||1;let nx=-ty/l,ny=tx/l;if(nx<0){nx=-nx;ny=-ny;}const w=lerp(w0,w1,t)/2;L.push([x-nx*w,y-ny*w]);R.push([x+nx*w,y+ny*w]);S.push([x+nx*w*0.3,y+ny*w*0.3]);}
+ return{body:pd(L)+' '+pd(R.slice().reverse()).replace('M','L')+' Z',sh:pd(S)+' '+pd(R.slice().reverse()).replace('M','L')+' Z'};}
+
+// ---- статика: волокна, звенья, щепки, искры
+for(let i=0;i<22;i++){const x=740+rnd(i)*120,y=-400+i*130;mk('path',{d:`M${f(x)} ${f(y)} Q${f(x+8)} ${f(y+65)} ${f(x-4)} ${f(y+130)}`},$('grain'));}
+const LINKS=[];for(let i=0;i<9;i++){const g=mk('g',{},$('chain'));const o=mk('ellipse',{fill:'none',stroke:'#111','stroke-width':14},g),c=mk('ellipse',{fill:'none',stroke:'#C8C8D4','stroke-width':7},g),h=mk('path',{fill:'none',stroke:'#FFFFFF','stroke-width':3},g);LINKS.push({g,o,c,h});}
+const KNOB=mk('g',{},$('chain'));mk('circle',{cx:0,cy:0,r:17,fill:'#C8C8D4',stroke:'#111','stroke-width':5},KNOB);mk('path',{d:'M4 -14 A16 16 0 0 1 4 14 A20 20 0 0 0 4 -14 Z',fill:'#A4A4B2'},KNOB);mk('circle',{cx:-5,cy:-5,r:4,fill:'#fff'},KNOB);
+const SPK=[];for(let i=0;i<16;i++)SPK.push(mk('path',{stroke:i%3?'#FFFFFF':'#FFE68A','stroke-width':5},$('sparks')));
+const CH=[];for(let i=0;i<10;i++)CH.push(mk('path',{fill:'#E2B880',stroke:'#111','stroke-width':3},$('chips')));
+const CRK=[[[774,740],[756,716],[770,690],[748,660],[762,630],[740,600]],[[774,740],[800,726],[790,700],[824,680]],[[774,860],[750,884],[766,912],[744,944],[760,980]],[[774,860],[804,876],[794,906],[830,930],[820,964]],[[774,800],[810,808],[804,830]]];
+
+// ---- рука героя (рукав снизу справа + кисть, держащая шарик цепочки)
+const HH=$('heroHand');const hSl=mk('path',{fill:SL,stroke:'#111','stroke-width':5},HH),hSlS=mk('path',{fill:SLS},HH),hCuff=mk('path',{fill:SLS,stroke:'#111','stroke-width':5},HH);
+const hHand=mk('g',{},HH);
+mk('path',{d:'M-46 10 Q-54 -40 -20 -62 L36 -58 Q62 -30 50 20 Q20 46 -20 40 Z',fill:SK,stroke:'#111','stroke-width':5},hHand);
+mk('path',{d:'M24 -60 L36 -58 Q62 -30 50 20 Q40 30 26 34 Q46 -10 24 -60 Z',fill:SKS},hHand);
+[[-30,-58,-20,40,22],[-10,-64,-8,46,22],[10,-62,6,44,21],[28,-54,18,36,19]].forEach(([x,y,a,l,w])=>finger(hHand,x,y,a,l,w,SK,SKS));
+mk('path',{d:'M-24 -40 Q-14 -46 -4 -40 M0 -44 Q10 -50 20 -44',fill:'none',stroke:'#9A6E52','stroke-width':3},hHand);
+finger(hHand,-44,-6,-70,56,24,SK,SKS);
+
+// ---- рука в чёрной перчатке
+const GG=$('glove');const gSl=mk('path',{fill:U,stroke:'#111','stroke-width':5},GG),gSlS=mk('path',{fill:US},GG),gCuff=mk('path',{fill:GL,stroke:'#111','stroke-width':5},GG);
+const gHand=mk('g',{},GG);
+const GF=[];[[-26,-40,-14,74,24],[-8,-46,-4,84,25],[10,-44,6,80,24],[27,-36,16,64,21]].forEach(([x,y,a,l,w])=>{const base=mk('g',{transform:`translate(${x},${y}) rotate(${a})`},gHand);GF.push({...finger2(base,l,w,GL,GLS),a0:a});});
+mk('path',{d:'M-42 30 Q-50 -20 -32 -44 Q0 -56 36 -42 Q52 -10 44 30 Q10 52 -42 30 Z',fill:GL,stroke:'#111','stroke-width':5},gHand);
+mk('path',{d:'M16 -48 Q36 -42 36 -42 Q52 -10 44 30 Q34 38 22 42 Q42 0 16 -48 Z',fill:GLS},gHand);
+mk('path',{d:'M-30 -20 Q-34 0 -30 20',fill:'none',stroke:GLH,'stroke-width':6},gHand);
+mk('path',{d:'M-14 0 L-10 24 M4 -4 L6 22 M20 0 L20 20 M-30 -32 Q-12 -40 6 -36',fill:'none',stroke:'#000','stroke-width':3.5},gHand);
+const gThumb=mk('g',{transform:'translate(-40,10) rotate(-64)'},gHand);const GT=finger2(gThumb,64,26,GL,GLS);
+
+const DUR=5.0,CUT=2.2,QT=new URLSearchParams(location.search).get('t');let t0=performance.now();$('again').onclick=()=>{t0=performance.now();};
+const ANC=[774,800],CLICK=1.0,BANG=1.3,CRUNCH=3.4;
+function chainDraw(A,B,sag,vib,t){const n=LINKS.length;for(let i=0;i<n;i++){const k=(i+0.5)/n,x=A[0]+(B[0]-A[0])*k,y=A[1]+(B[1]-A[1])*k+Math.sin(k*Math.PI)*sag+Math.sin(t*90+i*1.7)*vib*Math.sin(k*Math.PI);
+ const ang=Math.atan2(B[1]-A[1]+Math.cos(k*Math.PI)*sag*2.5/n,B[0]-A[0])*180/Math.PI,flat=i%2;const rx=flat?20:16,ry=flat?8:13;
+ [LINKS[i].o,LINKS[i].c].forEach(e=>{e.setAttribute('cx',0);e.setAttribute('cy',0);e.setAttribute('rx',rx);e.setAttribute('ry',ry);});
+ LINKS[i].h.setAttribute('d',flat?'M-12 -5 L6 -6':'M-8 -8 L-4 -10');LINKS[i].g.setAttribute('transform',`translate(${f(x)},${f(y)}) rotate(${f(ang)})`);}
+ KNOB.setAttribute('transform',`translate(${f(B[0])},${f(B[1])})`);}
+function frame(now){const t=QT!==null?parseFloat(QT):((now-t0)/1000)%DUR;const fi=Math.floor(t*60);
+ const A=t<CUT;
+ // дверь: распахивается на щель после БАХ
+ const ob=t-BANG,open=ob<0?0:kf(ob,[[0,0],[0.07,1.08],[0.18,0.94],[0.3,1]]);let jerk=0;if(t>CUT)jerk=Math.sin(t*7)*0.02+(t>CRUNCH&&t<CRUNCH+0.3?Math.sin((t-CRUNCH)*60)*0.04:0);
+ const edge=lerp(698,520,open+jerk),thick=lerp(0,46,open);
+ $('doorFace').setAttribute('d',`M-400 -400 L${f(edge)} -400 L${f(edge)} 2400 L-400 2400 Z`);
+ $('doorEdge').setAttribute('d',thick>1?`M${f(edge)} -400 L${f(edge+thick)} -380 L${f(edge+thick)} 2380 L${f(edge)} 2400 Z`:'');
+ $('doorShade').setAttribute('d',`M${f(edge-60)} -400 L${f(edge)} -400 L${f(edge)} 2400 L${f(edge-60)} 2400 Z`);
+ $('doorHi').setAttribute('d',`M-400 300 L100 -400 L240 -400 L-400 480 Z`);
+ const tx=edge-200;$('track').setAttribute('transform',`translate(${f(tx)},800)`);
+ $('gapLight').setAttribute('d',open>0?`M${f(edge+thick)} -400 L700 -400 L700 2400 L${f(edge+thick)} 2400 Z`:'');$('gapLight').setAttribute('opacity',(0.25*open).toFixed(2));
+ $('gapLanding').setAttribute('opacity',(0.9*open).toFixed(2));
+ // рука героя: тянется снизу справа, накидывает цепочку
+ const hk=kf(t,[[0,[1100,1500]],[0.45,[860,880],'bo'],[0.95,[tx+170,800]],[1.1,[tx+150,800]],[1.4,[1150,1500]]]);
+ const showH=t<1.45;HH.style.display=showH?'':'none';
+ if(showH){const s=[1250,2150],c=[1100,1600];const d=taperD(s,c,[hk[0]+30,hk[1]+40],220,110);hSl.setAttribute('d',d.body);hSlS.setAttribute('d',d.sh);
+  hCuff.setAttribute('d',`M${f(hk[0]-30)} ${f(hk[1]+10)} Q${f(hk[0]+30)} ${f(hk[1]-20)} ${f(hk[0]+90)} ${f(hk[1]+30)} L${f(hk[0]+80)} ${f(hk[1]+80)} Q${f(hk[0]+30)} ${f(hk[1]+40)} ${f(hk[0]-20)} ${f(hk[1]+60)} Z`);
+  hHand.setAttribute('transform',`translate(${f(hk[0])},${f(hk[1])}) rotate(-35)`);}
+ // цепочка
+ let B,sag,vib=0;
+ if(t<0.45){B=[ANC[0]+Math.sin(t*3)*6,ANC[1]+190];sag=0;}
+ else if(t<CLICK){const k=sm((t-0.45)/0.55);B=[lerp(ANC[0],hk[0]-6,Math.min(1,k*1.6)),lerp(ANC[1]+190,hk[1]-8,Math.min(1,k*1.6))];sag=30*(1-k);}
+ else {B=[tx+14+(t<BANG?lerp(0,20,clamp((t-CLICK)/0.2,0,1)):0),800];const d=Math.hypot(B[0]-ANC[0],B[1]-ANC[1]);sag=Math.max(0,Math.sqrt(Math.max(0,250*250-d*d))*0.4);vib=t>BANG?(t<BANG+0.4?6:2)+(t>CRUNCH&&t<CRUNCH+0.5?8:0):0;}
+ if(t<0.45){// висит вертикально
+  chainDraw(ANC,B,0,0,t);}else chainDraw(ANC,B,sag,vib,t);
+ // искры при ЩЁЛК
+ SPK.forEach((p,i)=>{const k=(t-CLICK)/0.35;if(k<0||k>1){p.setAttribute('d','');return;}const a=rnd(i)*Math.PI*2,r=20+k*(80+rnd(i+3)*80);const x=tx+20+Math.cos(a)*r,y=800+Math.sin(a)*r;p.setAttribute('d',`M${f(x)} ${f(y)} L${f(x+Math.cos(a)*18*(1-k))} ${f(y+Math.sin(a)*18*(1-k))}`);});
+ // рука в перчатке (план Б)
+ const gk=t-CUT;GG.style.display=gk>0?'':'none';
+ if(gk>0){const reach=sm(gk/1.2),hx=lerp(edge+120,600,reach)+Math.sin(t*2.6)*20,hy=lerp(1260,880,reach)+Math.sin(t*3.4)*26;
+  const d=taperD([edge+90,1800],[edge+40,1400],[hx+26,hy+66],170,120);gSl.setAttribute('d',d.body);gSlS.setAttribute('d',d.sh);
+  gCuff.setAttribute('d',`M${f(hx-54)} ${f(hy+30)} Q${f(hx+14)} ${f(hy+4)} ${f(hx+82)} ${f(hy+40)} L${f(hx+76)} ${f(hy+100)} Q${f(hx+8)} ${f(hy+68)} ${f(hx-48)} ${f(hy+88)} Z`);
+  gHand.setAttribute('transform',`translate(${f(hx)},${f(hy)}) rotate(${f(-20+Math.sin(t*2)*8)}) scale(1.35)`);
+  GF.forEach((F,i)=>{const fl=0.5+0.5*Math.sin(t*6+i*0.9);F.a.setAttribute('transform',`rotate(${f(-fl*18)})`);F.b.setAttribute('transform',`translate(0,${f(-F.a.childNodes[0].getBBox?0:0)})`);
+   F.b.setAttribute('transform',`translate(0,-${(0.5*[74,84,80,64][i]).toFixed(1)}) rotate(${f(-fl*55)})`);});
+  GT.b.setAttribute('transform',`translate(0,-32) rotate(${f(30+Math.sin(t*6)*15)})`);}
+ // крепление вырывается: трещины, шурупы, ХРУСТ
+ const pull=t<CUT?0:sm((t-CUT-0.5)/2.0)+(t>CRUNCH?0.15:0);
+ CRK.forEach((c,ci)=>{});
+ const crk=clamp(pull*1.4,0,1);let dd='';CRK.forEach(c=>{const n=Math.max(1,Math.round(c.length*crk));if(crk>0.02)dd+=pd(c.slice(0,n))+' ';});$('crk').setAttribute('d',dd);
+ $('anchor').setAttribute('transform',`translate(${f(-pull*22)},${f(Math.sin(t*80)*(pull>0.1?2:0))}) rotate(${f(-pull*4)} 774 800)`);
+ $('shaft1').setAttribute('height',f(pull*26));$('shaft1').setAttribute('x',f(768+pull*26));$('shaft1').setAttribute('width',f(12));
+ $('screw1').setAttribute('transform',`translate(${f(pull*26)},0)`);$('screw2').setAttribute('transform',`translate(${f(pull*16)},0)`);
+ $('shaft1').setAttribute('transform',`rotate(90 774 740) translate(0,0)`);$('shaft2').setAttribute('height',f(pull*16));$('shaft2').setAttribute('transform','rotate(90 774 860)');
+ CH.forEach((p,i)=>{const k=(t-CRUNCH)/0.9;if(k<0||k>1){p.setAttribute('d','');return;}const a=-0.3-rnd(i)*2.4,sp=150+rnd(i+1)*220,x=774+Math.cos(a)*sp*k,y=800+Math.sin(a)*sp*k+500*k*k,r=t*7+i;
+  p.setAttribute('d',`M${f(x)} ${f(y)} l${f(Math.cos(r)*18)} ${f(Math.sin(r)*18)} l${f(Math.cos(r+2)*9)} ${f(Math.sin(r+2)*9)} Z`);});
+ // камера и тряска
+ const z=A?lerp(1.7,1.78,t/CUT):lerp(1.3,1.4,(t-CUT)/2.8),fx=A?700:640,fy=A?820:900;
+ let sh=0;[[CLICK,8],[BANG,60],[CRUNCH,26]].forEach(([k,a])=>{const d=t-k;if(d>=0&&d<0.45)sh+=a*(1-d/0.45);});
+ $('cam').setAttribute('transform',`translate(540,960) scale(${z.toFixed(4)}) translate(${-fx},${-fy})`);
+ $('shake').setAttribute('transform',`translate(${f((rnd(fi)-0.5)*sh)},${f((rnd(fi+5)-0.5)*sh*0.8)})`);
+ $('flash').setAttribute('opacity',(t>=CUT&&t<CUT+0.07)?(0.8*(1-(t-CUT)/0.07)).toFixed(2):0);
+ // надписи
+ const word=(id,t0,x,y,r)=>{const k=t-t0;if(k<0||k>1.1){$(id).setAttribute('opacity',0);return;}const s=k<0.1?k/0.1*1.3:(k<0.22?lerp(1.3,1,(k-0.1)/0.12):1);$(id).setAttribute('opacity',k>0.85?(1-(k-0.85)/0.25).toFixed(2):1);$(id).setAttribute('transform',`translate(${f(x+Math.sin(k*50)*4)},${y}) rotate(${r}) scale(${s.toFixed(3)})`);};
+ word('w1',CLICK,330,560,-8);word('w2',BANG,560,1450,5);word('w3',CRUNCH,620,470,-6);
+ // финальное размытие 4.3–5.0
+ $('blurVal').setAttribute('stdDeviation',f(sm((t-4.3)/0.7)*22));
+ if(QT===null)requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
