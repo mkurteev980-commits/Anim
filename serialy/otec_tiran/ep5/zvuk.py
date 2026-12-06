@@ -27,6 +27,23 @@ def rain(t0,d,g=0.06):add(out,t0,norm(band(nz(d),1200,9000))*env(d,0.4,0.4),g)
 
 
 # Серия 5 — звук без голоса (голос добавить потом в vo и смешать с ducking)
+# --- голоса (ElevenLabs, флоу aYC2IGUieYjcgja9usTr)
+exec(open('timings.py').read())
+def L(f):
+    x=load('vo/'+f+'.mp3');return x/np.abs(x).max()
+LIP={k:[0.0]*(int(DUR*30)+2) for k in 'DGB'}
+def lipc(k,sg,o):
+    h=SR//30
+    for i in range(0,len(sg)-h,h):
+        fi=int(o*30)+i//h
+        if fi<len(LIP[k]):LIP[k][fi]=float(np.sqrt(np.mean(sg[i:i+h]**2)))
+nr=L('narr')
+for a,b,o in NAR:add(vo,o,seg(nr,a,b),0.95)
+for f,k,parts in [('papa','D',PAPA),('girl','G',GIRL),('baba','B',BABA)]:
+    x=L(f)
+    for a,b,o in parts:sg=seg(x,a,b);add(vo,o,sg,0.95);lipc(k,sg,o)
+for k in LIP:m=max(LIP[k]) or 1;LIP[k]=[round(min(1,v/m*1.4),2) for v in LIP[k]]
+json.dump(LIP,open('lip.json','w'))
 fxo=np.zeros(N)
 def tone(t0,d,f,g,dec=4,tgt=None):
     tt=np.arange(int(d*SR))/SR;add(tgt if tgt is not None else out,t0,np.sin(2*np.pi*f*tt)*np.exp(-tt*dec)*np.minimum(1,tt/0.01),g)
@@ -94,7 +111,8 @@ drone(44.8,5.2,38,0.13);beat(45.2,49.6,0.5,0.45)
 whoosh(48.0,0.5,0.4)
 add(fxo,49.6,boom(2.2,34),1.0);noise(49.6,0.2,200,3000,0.6,fxo)
 add(out,50.0,boom(2.4,42),0.6);drone(50.0,3.0,40,0.1)
-mix=vo*0.92+out+fxo*0.6;mix=np.tanh(mix*1.1)/np.tanh(1.1)*0.95;fo=int(0.8*SR);mix[-fo:]*=np.linspace(1,0,fo)
+ev=np.convolve(np.abs(vo),np.ones(int(0.06*SR))/int(0.06*SR),'same');duck=1-0.8*np.clip(ev/0.02,0,1);duck=np.convolve(duck,np.ones(int(0.15*SR))/int(0.15*SR),'same')
+mix=vo*0.95+out*duck+fxo*0.55;mix=np.tanh(mix*1.1)/np.tanh(1.1)*0.95;fo=int(0.8*SR);mix[-fo:]*=np.linspace(1,0,fo)
 pcm=(np.stack([mix,mix],1)*32767).clip(-32768,32767).astype('<i2')
 with wave.open('mix.wav','wb') as f:f.setnchannels(2);f.setsampwidth(2);f.setframerate(SR);f.writeframes(pcm.tobytes())
 print('ok')

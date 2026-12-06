@@ -4,7 +4,7 @@ const DSK='#E6B894',DSH='#7F97B8';
 const BABA={top:'#8A2A3A',topT:'cardigan',inner:'#F1E6D6',bot:'#3E3642',botT:'longskirt',tights:'#C9A88A',shoe:'#2A2222',hair:'#D9D4CC',hairS:'bun',skin:'#EBC3A0',iris:'#6A5A4A',glasses:true,wrinkles:true,lid:0.3,brow:'sad',mouth:'sad',pose:'cane',wf:1.0};
 // без озвучки: губы двигаются по таймингу реплик
 const SPK=[['G',10.5,11.8],['D',12.3,14.6],['B',21.3,24.6],['D',48.2,49.6]];
-function lipS(k,t){for(const [kk,a,b] of SPK)if(kk===k&&t>a&&t<b)return 0.3+0.5*Math.abs(Math.sin(t*16))*Math.abs(Math.sin(t*5.3+1));return 0;}
+function lipS(k,t){if(LIPX[k])return LIPX[k][Math.floor(t*30)]||0;for(const [kk,a,b] of SPK)if(kk===k&&t>a&&t<b)return 0.3+0.5*Math.abs(Math.sin(t*16))*Math.abs(Math.sin(t*5.3+1));return 0;}
 const DP=(x,y,Hh,u)=>[x+u[0]*Hh/1250,y+(u[1]-1250)*Hh/1250];
 function lay(off,w,fn){const i0=Math.floor(off/w)-1,i1=Math.floor((off+W)/w)+1;for(let i=i0;i<=i1;i++)fn(i*w-off,i);}
 const ri=(i,k)=>rnd(Math.abs(i)*13+k);
