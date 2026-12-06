@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Один дома · Ночь — окно и часы (SVG)</title>
+<style>
+  html,body{margin:0;height:100%;background:#111;}
+  body{display:flex;align-items:center;justify-content:center;}
+  svg{height:100vh;width:auto;max-width:100vw;aspect-ratio:9/16;display:block;background:#161424;}
+  #again{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);font:700 14px/1 Arial,sans-serif;padding:8px 18px;border:3px solid #111;border-radius:20px;background:#FFD23A;color:#111;cursor:pointer;}
+</style>
+</head>
+<body>
+<svg id="sv" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <pattern id="wp" width="96" height="96" patternUnits="userSpaceOnUse"><rect width="96" height="96" fill="#E3D2B0"/><path d="M48 30 Q56 42 48 54 Q40 42 48 30 Z" fill="#D2BD94"/><path d="M48 54 L48 64" stroke="#D2BD94" stroke-width="4"/></pattern>
+    <clipPath id="glass"><rect x="150" y="330" width="560" height="900"/></clipPath>
+  </defs>
+  <g id="cam">
+    <rect x="-200" y="-200" width="1480" height="2400" fill="url(#wp)"/>
+    <!-- окно -->
+    <rect x="110" y="290" width="640" height="980" rx="10" fill="#F2EEE4" stroke="#111" stroke-width="5"/>
+    <rect x="690" y="300" width="56" height="966" fill="#D6CFC0"/>
+    <g clip-path="url(#glass)">
+      <rect x="150" y="330" width="560" height="900" fill="#0C1430"/>
+      <path d="M150 330 L710 330 L710 560 L150 700 Z" fill="#101A3C"/>
+      <circle cx="600" cy="430" r="46" fill="#F2EAC8" stroke="#111" stroke-width="5"/><path d="M620 392 A46 46 0 0 1 612 474 A52 52 0 0 0 620 392 Z" fill="#D6CC9E"/>
+      <!-- дом напротив -->
+      <rect x="170" y="640" width="500" height="620" fill="#1A2240" stroke="#111" stroke-width="5"/>
+      <rect x="560" y="642" width="108" height="616" fill="#141A32"/>
+      <g id="wins"></g>
+      <!-- фонарь -->
+      <path d="M640 1240 L640 820 Q640 790 610 790 L590 790" fill="none" stroke="#111" stroke-width="14"/>
+      <path d="M640 1240 L640 820 Q640 790 610 790 L590 790" fill="none" stroke="#3A3A44" stroke-width="7"/>
+      <path d="M560 790 L620 790 L610 810 L570 810 Z" fill="#2A2A30" stroke="#111" stroke-width="4"/>
+      <path id="lampLight" d="M570 810 L610 810 L700 1240 L480 1240 Z" fill="#FFD28A" opacity="0.22"/>
+      <circle cx="590" cy="814" r="10" fill="#FFE2A0"/>
+      <g id="snow" fill="#fff"></g>
+      <rect x="150" y="1170" width="560" height="60" fill="#E8EEF6"/>
+    </g>
+    <path d="M430 330 L430 1230 M150 760 L710 760" stroke="#F2EEE4" stroke-width="18"/>
+    <path d="M430 330 L430 1230 M150 760 L710 760" stroke="#111" stroke-width="4" opacity="0.4"/>
+    <!-- иней в углах -->
+    <path d="M150 330 Q200 340 230 330 Q190 360 200 400 Q170 370 150 390 Z" fill="#DDE8F6" opacity="0.8"/>
+    <path d="M710 1230 Q660 1222 630 1230 Q670 1200 664 1160 Q690 1196 710 1180 Z" fill="#DDE8F6" opacity="0.8"/>
+    <!-- шторы -->
+    <path id="curL" fill="#8A2E3A" stroke="#111" stroke-width="5"/>
+    <path id="curLs" fill="#6A1E2A"/>
+    <path id="curR" fill="#8A2E3A" stroke="#111" stroke-width="5"/>
+    <path id="curRs" fill="#6A1E2A"/>
+    <rect x="40" y="250" width="780" height="26" rx="10" fill="#8A5A3A" stroke="#111" stroke-width="5"/>
+    <!-- подоконник с цветком и батарея -->
+    <path d="M80 1270 L780 1270 L800 1310 L60 1310 Z" fill="#F2EEE4" stroke="#111" stroke-width="5"/>
+    <path d="M60 1310 L800 1310 L800 1330 L60 1330 Z" fill="#C8C0B0" stroke="#111" stroke-width="5"/>
+    <path d="M220 1270 L210 1180 L320 1180 L310 1270 Z" fill="#C2603A" stroke="#111" stroke-width="5"/>
+    <path d="M280 1182 L320 1180 L310 1268 L290 1268 Z" fill="#9A4428"/>
+    <g id="plant"><path d="M265 1180 Q230 1110 200 1100 Q250 1090 270 1160 Z" fill="#4A9A5A" stroke="#111" stroke-width="4"/><path d="M265 1180 Q275 1080 300 1060 Q300 1120 272 1178 Z" fill="#3A8048" stroke="#111" stroke-width="4"/><path d="M268 1180 Q320 1120 350 1130 Q310 1150 272 1182 Z" fill="#4A9A5A" stroke="#111" stroke-width="4"/></g>
+    <g id="radiator"></g>
+    <!-- часы на стене -->
+    <g transform="translate(910,620)">
+      <rect x="-130" y="-70" width="260" height="140" rx="20" fill="#111" transform="translate(8,10)"/>
+      <rect x="-130" y="-70" width="260" height="140" rx="20" fill="#1C1A20" stroke="#111" stroke-width="5"/>
+      <rect x="60" y="-66" width="66" height="132" rx="16" fill="#141218"/>
+      <g id="digits"><text id="clk" x="0" y="30" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="84" fill="#FF4A3A">00:18</text></g>
+      <circle cx="-100" cy="-44" r="6" fill="#FF4A3A" id="dot"/>
+    </g>
+    <!-- календарь -->
+    <rect x="830" y="300" width="170" height="200" rx="8" fill="#F6F2EA" stroke="#111" stroke-width="5"/>
+    <rect x="830" y="300" width="170" height="48" rx="8" fill="#C8443A" stroke="#111" stroke-width="5"/>
+    <text x="915" y="334" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="26" fill="#fff">ДЕКАБРЬ</text>
+    <g id="cal"></g>
+    <!-- пол -->
+    <rect x="-200" y="1560" width="1480" height="30" fill="#7A5034" stroke="#111" stroke-width="5"/>
+    <rect x="-200" y="1590" width="1480" height="600" fill="#A8744C"/>
+  </g>
+  <rect x="-200" y="-200" width="1480" height="2400" fill="#1A1440" opacity="0.32" pointer-events="none"/>
+  <g id="tag" opacity="0"><rect x="-200" y="-40" width="400" height="80" rx="18" fill="#16121A" stroke="#5A6ACA" stroke-width="5"/><text x="0" y="14" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="40" fill="#fff">НОЧЬ • 00:19</text></g>
+</svg>
+<button id="again">Заново</button>
+<script>
+const $=id=>document.getElementById(id);const NS='http://www.w3.org/2000/svg';
+const mk=(tag,a,p)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,k)=>a+(b-a)*k,sm=k=>{k=clamp(k,0,1);return k*k*(3-2*k);};
+const bo=k=>{k=clamp(k,0,1);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(k-1,3)+c1*Math.pow(k-1,2);};
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};const f=v=>v.toFixed(1);
+const W=[];for(let r=0;r<6;r++)for(let c=0;c<4;c++)W.push([mk('rect',{x:200+c*110,y:680+r*95,width:64,height:60,rx:4,stroke:'#111','stroke-width':3},$('wins')),r,c]);
+const SN=[];for(let i=0;i<90;i++)SN.push(mk('circle',{r:(2+rnd(i)*4).toFixed(1)},$('snow')));
+for(let i=0;i<20;i++)mk('circle',{cx:850+(i%5)*32,cy:376+Math.floor(i/5)*32,r:5,fill:i===17?'#C8302A':'#4A4A52'},$('cal'));
+for(let i=0;i<7;i++){mk('rect',{x:140+i*86,y:1360,width:70,height:170,rx:16,fill:'#E8E4DC',stroke:'#111','stroke-width':5},$('radiator'));mk('rect',{x:184+i*86,y:1364,width:22,height:162,rx:8,fill:'#C8C2B6'},$('radiator'));}
+const DUR=3.0,QT=new URLSearchParams(location.search).get('t');let t0=performance.now();$('again').onclick=()=>{t0=performance.now();};
+function frame(now){const t=(window.EXT_T!==undefined)?window.EXT_T:(QT!==null?parseFloat(QT):((now-t0)/1000)%DUR);
+ $('cam').setAttribute('transform',`translate(540,900) scale(${(1+t*0.035).toFixed(4)}) translate(-540,-900)`);
+ SN.forEach((c,i)=>{const x=150+((rnd(i)*560+Math.sin(t*0.8+i)*24)%560+560)%560,y=330+((rnd(i+50)*900+(t+5)*90*(0.6+rnd(i+90)*0.8))%900);c.setAttribute('cx',f(x));c.setAttribute('cy',f(y));});
+ W.forEach(([w,r,c],i)=>{const lit=(r*4+c)%5===1||(r===3&&c===2&&Math.sin(t*3)>0);w.setAttribute('fill',lit?'#F2C86A':'#232B48');});
+ const sw=Math.sin(t*1.3)*8;
+ $('curL').setAttribute('d',`M40 270 L190 270 Q${f(150+sw)} 700 ${f(170+sw)} 1250 L40 1250 Z`);$('curLs').setAttribute('d',`M130 272 L190 272 Q${f(150+sw)} 700 ${f(170+sw)} 1248 L120 1248 Q${f(110+sw)} 700 130 272 Z`);
+ $('curR').setAttribute('d',`M820 270 L670 270 Q${f(710-sw)} 700 ${f(690-sw)} 1250 L820 1250 Z`);$('curRs').setAttribute('d',`M780 272 L820 272 L820 1248 L770 1248 Q${f(760-sw)} 700 780 272 Z`);
+ // часы: 00:18 → 00:19 с переворотом
+ const fl=t-1.5;$('clk').textContent=fl<0.06?'00:18':'00:19';const sy=fl>-0.06&&fl<0.12?Math.abs(fl-0.03)/0.09:1;
+ $('digits').setAttribute('transform',`scale(1,${clamp(sy,0.05,1).toFixed(3)})`);$('dot').setAttribute('opacity',Math.sin(t*6)>0?1:0.2);
+ const tk=t-1.55;if(tk>0){$('tag').setAttribute('opacity',Math.min(1,tk*5).toFixed(2));$('tag').setAttribute('transform',`translate(540,180) scale(${bo(tk/0.35).toFixed(3)})`);}else $('tag').setAttribute('opacity',0);
+ if(QT===null&&window.EXT_T===undefined)requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
