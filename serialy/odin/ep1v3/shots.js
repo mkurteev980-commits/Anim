@@ -107,8 +107,8 @@ function S24(t,u){ctx.save();const h=980/6.9,hy=1740-980+h*0.5+2.4*h;cam(1.85,56
 function S25(t,u){ctx.save();cam(1.05+u*0.02,540,1000);landing(t);const thr=u>0.65;
  P2(320,1720,1150,O(GAZ2,{emo:'angry',look:0.6,hR:kf(u,[[0,[0.6,1.0]],[0.4,[0.7,-2.4],'bo']]),mR:'fist',pR:crowP,hL:[-0.3,3.0]}),t);
  const hr=kf(u,[[0,[0.3,2.0]],[0.15,[-0.45,-2.25]],[0.45,[0.6,-2.6]],[0.65,[2.0,0.2],'bo'],[1.2,[0.5,2.6]]]);
- P2(640,1800,1250,O(GAZ,{emo:'angry',look:-0.3,cap:u<0.15?GAZ.cap:null,hR:hr,mR:thr?'open':'fist',pR:(u>=0.15&&!thr)?capP:null,hL:[-0.6,2.4],mL:'fist',lean:kf(u,[[0.4,-0.05],[0.65,0.08,'bo'],[1.0,0]])}),t);
- if(thr){const k=clamp((u-0.65)/0.5,0,1),x=mix(900,980,k),y=1000+k*k*800-Math.sin(k*Math.PI)*200;ctx.save();ctx.translate(x,y);ctx.rotate(k*8);ctx.beginPath();ctx.arc(0,0,40,Math.PI,0);ctx.closePath();F('#3A4658');rr(-10,-4,70,12,6);F('#2A3444');ctx.restore();}
+ P2(640,1800,1250,O(GAZ,{emo:'angry',look:-0.3,hR:hr,mR:thr?'open':'fist',pR:(u>=0.15&&!thr)?idP:null,hL:[-0.6,2.4],mL:'fist',lean:kf(u,[[0.4,-0.05],[0.65,0.08,'bo'],[1.0,0]])}),t);
+ if(thr){const k=clamp((u-0.65)/0.5,0,1),x=mix(900,980,k),y=1000+k*k*800-Math.sin(k*Math.PI)*200;ctx.save();ctx.translate(x,y);ctx.rotate(k*8);rr(-60,-40,120,80,8);F('#F2F0E8',5);rr(-50,-30,36,48,3);ctx.fillStyle='#A8B0BC';ctx.fill();rr(-6,-28,56,12,2);ctx.fillStyle='#C8302A';ctx.fill();ctx.restore();}
  rr(880,0,220,H,0);FB('#26345A',6);rr(880,0,40,H,0);ctx.fillStyle='#F2EEE4';ctx.fill();ctx.restore();topTag('ПЛОЩАДКА · 00:24',u);}
 // --- 46.1 ты накидываешь цепочку
 function S26(t,u){ctx.save();cam(2.4,720,700);const on=t>=47.1;const hx=on?mix(690,760,clamp((t-47.1)/0.4,0,1)):mix(800,700,sm(u/0.9)),hy=on?740:mix(780,650,sm(u/0.9));

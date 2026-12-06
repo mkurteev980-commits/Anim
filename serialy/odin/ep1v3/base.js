@@ -17,12 +17,12 @@ const BC=document.createElement('canvas');BC.width=216;BC.height=384;const BX=BC
 function blurBG(fn,px){const m=ctx;ctx=BX;ctx.setTransform(0.2,0,0,0.2,0,0);ctx.clearRect(0,0,W,H);fn();ctx=m;BX2.clearRect(0,0,216,384);BX2.filter=`blur(${(px||14)*0.2}px)`;BX2.drawImage(BC,0,0);BX2.filter='none';ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(BC2,-10,-10,W+20,H+20);ctx.restore();}
 
 // ---------- персонажи ----------
-const BOY={skin:'#F2CFB0',hair:'#3A2618',hairS:'curly',iris:'#5A3A26',top:'#7AA8D8',stripes:'rgba(60,100,170,0.35)',topT:'jacket',inner:'#9CC2EA',bot:'#5A7AB0',shoe:'#D8D4CC',freckles:true,emo:'worry',ph:0.3};
+const BOY={skin:'#F2CFB0',hair:'#6A4A30',hairS:'curly',iris:'#5A8AD8',top:'#3E6AB0',stripes:'rgba(150,190,240,0.45)',topT:'jacket',inner:'#ECE6DA',bot:'#6A4E9A',shoe:'#E2DED6',freckles:true,emo:'worry',ph:0.3};
 const MAMA={skin:'#F0C8A8',hair:'#7A4426',hairS:'long',iris:'#3A6A4A',top:'#9A3040',topT:'jacket',inner:'#EDE2CC',bot:'#3A3440',shoe:'#2A2228',earring:true,emo:'calm',ph:0.7};
 const PAPA={skin:'#E2B08C',hair:'#3A2A22',hairS:'side',iris:'#4A3A2A',top:'#3E5A48',topT:'jacket',inner:'#D8D0C0',bot:'#2E3440',shoe:'#3A2A22',build:1.1,emo:'calm',ph:1.6};
-const GAZ={skin:'#D8A884',hair:'#2A2220',hairS:'short',cap:'#3A4658',iris:'#3A2A20',top:'#3A4658',topT:'jacket',inner:'#262C36',bot:'#2A2E36',shoe:'#18181C',gloves:'#1C1C22',patch:true,stubble:true,emo:'smirk',build:1.2,ph:1.1};
+const GAZ={skin:'#E2B48E',hair:'#1E1A1A',hairS:'short',iris:'#3A2A20',top:'#262A36',topT:'jacket',inner:'#1C1E26',bot:'#22252E',shoe:'#141418',gloves:'#141418',patch:true,emo:'smirk',build:1.2,hk:7.4,ph:1.1};
 const GAZ2={skin:'#C8987A',hair:'#1E1A1A',hairS:'short',cap:'#3A4658',iris:'#2A2A2A',top:'#3A4658',topT:'jacket',inner:'#262C36',bot:'#2A2E36',shoe:'#18181C',gloves:'#1C1C22',patch:true,mustache:'#2A2020',emo:'angry',hk:7.4,ph:2.4};
-const DED={skin:'#EAC0A0',hair:'#E4E4E8',hairS:'bald',iris:'#5A6A7A',top:'#8A6E50',topT:'jacket',inner:'#E2D8C2',bot:'#45474F',shoe:'#3A2A20',glasses:true,mustache:'#EDEDF0',emo:'calm',ph:2.0};
+const DED={skin:'#EAC0A0',hair:'#ECECF0',hairS:'bald',iris:'#5A7AA8',top:'#5E4A2E',topT:'jacket',inner:'#E2D8C2',bot:'#3A3A42',shoe:'#2A2A2E',glasses:true,mustache:'#F2F2F4',emo:'calm',ph:2.0};
 const O=(a,b)=>Object.assign({},a,b);
 
 function ik(sx,sy,tx,ty,l1,l2,bend){let dx=tx-sx,dy=ty-sy,d=Math.hypot(dx,dy);const m=(l1+l2)*0.995;if(d>m){dx*=m/d;dy*=m/d;d=m;}d=Math.max(d,1);
