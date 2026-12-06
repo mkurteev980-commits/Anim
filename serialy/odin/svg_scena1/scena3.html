@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Один дома · Сцена 3 — удостоверение (SVG)</title>
+<style>
+  html,body{margin:0;height:100%;background:#111;}
+  body{display:flex;align-items:center;justify-content:center;}
+  svg{height:100vh;width:auto;max-width:100vw;aspect-ratio:9/16;display:block;background:#161424;}
+  #again{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);font:700 14px/1 Arial,sans-serif;padding:8px 18px;border:3px solid #111;border-radius:20px;background:#FFD23A;color:#111;cursor:pointer;}
+</style>
+</head>
+<body>
+<svg id="sv" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    
+    <pattern id="wp" width="96" height="96" patternUnits="userSpaceOnUse">
+      <rect width="96" height="96" fill="#E3D2B0"/>
+      <path d="M48 30 Q56 42 48 54 Q40 42 48 30 Z" fill="#D2BD94"/>
+      <path d="M48 54 L48 64" stroke="#D2BD94" stroke-width="4"/>
+      <circle cx="0" cy="0" r="4" fill="#D2BD94"/><circle cx="96" cy="0" r="4" fill="#D2BD94"/>
+      <circle cx="0" cy="96" r="4" fill="#D2BD94"/><circle cx="96" cy="96" r="4" fill="#D2BD94"/>
+    </pattern>
+    <clipPath id="cEyeL"><ellipse cx="-36" cy="-962" rx="27" ry="31"/></clipPath>
+    <clipPath id="cEyeR"><ellipse cx="36" cy="-962" rx="27" ry="31"/></clipPath>
+    <clipPath id="cFace"><path d="M-78 -985 Q-80 -1065 0 -1065 Q80 -1065 78 -985 Q76 -900 0 -872 Q-76 -900 -78 -985 Z"/></clipPath>
+    <clipPath id="cShirt"><path d="M-36 -838 L36 -838 L36 -458 L-36 -458 Z"/></clipPath>
+    <clipPath id="cTorso"><path d="M-22 -838 Q-70 -832 -112 -806 Q-132 -792 -128 -750 L-116 -455 L116 -455 L128 -750 Q132 -792 112 -806 Q70 -832 22 -838 Z"/></clipPath>
+  
+    <filter id="blur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="18"/></filter>
+    <clipPath id="photoClip"><rect x="-290" y="-150" width="190" height="240" rx="12"/></clipPath>
+  </defs>
+
+  <!-- ================= ПЛАН А: удостоверение ================= -->
+  <g id="planA">
+    <g filter="url(#blur)">
+      <rect x="-100" y="-100" width="1280" height="2120" fill="#2A2A40"/>
+      <rect x="160" y="-100" width="760" height="2120" fill="#1E2A4E"/>
+      <rect x="230" y="150" width="620" height="700" fill="#18223F"/>
+      <rect x="230" y="1000" width="620" height="800" fill="#18223F"/>
+      <circle cx="540" cy="520" r="40" fill="#8A8A98"/>
+      <rect x="760" y="900" width="140" height="40" fill="#A8904A"/>
+      <rect x="920" y="-100" width="260" height="2120" fill="#6A6058"/>
+    </g>
+    <rect x="-100" y="-100" width="1280" height="2120" fill="#0E0C1A" opacity="0.3"/>
+    <g id="cardRig">
+      <!-- рукав формы справа -->
+      <g id="sleeve"></g>
+      <!-- карточка -->
+      <g id="card" transform="translate(500,880) rotate(-6)">
+        <path d="M-340 -230 L340 -230 Q370 -230 370 -200 L370 200 Q370 230 340 230 L-340 230 Q-370 230 -370 200 L-370 -200 Q-370 -230 -340 -230 Z" fill="#F4F2EC" stroke="#111" stroke-width="5"/>
+        <path d="M250 -228 L340 -228 Q368 -228 368 -200 L368 200 Q368 228 340 228 L290 228 Q320 0 250 -228 Z" fill="#DCD8CE"/>
+        <path d="M-370 -150 L370 -150" stroke="#C8302A" stroke-width="6"/>
+        <!-- фото -->
+        <rect x="-290" y="-150" width="190" height="240" rx="12" fill="#B4BAC4" stroke="#111" stroke-width="5"/>
+        <g clip-path="url(#photoClip)">
+          <circle cx="-195" cy="-60" r="52" fill="#8A929E"/>
+          <path d="M-290 90 Q-290 0 -195 -4 Q-100 0 -100 90 Z" fill="#8A929E"/>
+          <path d="M-160 -110 A52 52 0 0 1 -146 -20 A60 60 0 0 0 -160 -110 Z M-140 20 Q-110 30 -100 90 L-130 90 Z" fill="#747C88"/>
+        </g>
+        <text x="-60" y="-50" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="88" fill="#C8302A">ГОРГАЗ</text>
+        <text x="-56" y="20" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="40" fill="#1E1E24">МАСТЕР</text>
+        <text x="-56" y="72" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="40" fill="#1E1E24">№ 0471</text>
+        <path d="M-56 110 L300 110" stroke="#C8C4BA" stroke-width="14"/>
+        <path d="M-56 150 L200 150" stroke="#C8C4BA" stroke-width="14"/>
+        <!-- пустое место для печати -->
+        <rect x="-320" y="118" width="230" height="84" rx="10" fill="none" stroke="#8A8890" stroke-width="5" stroke-dasharray="16 12"/>
+        <path id="ring" d="M-205 112 C-120 108 -70 140 -82 168 C-96 204 -200 214 -280 206 C-344 198 -350 146 -310 124 C-280 108 -230 106 -190 110" fill="none" stroke="#E8302A" stroke-width="12" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+        <!-- блик на пластике -->
+        <path d="M-300 -228 L-200 -228 L-370 -60 L-370 -160 Z" fill="#FFFFFF" opacity="0.5"/>
+      </g>
+      <!-- пальцы поверх карточки -->
+      <g id="fingersFront"></g>
+    </g>
+    <!-- плашка НЕТ ПЕЧАТИ -->
+    <g id="noStamp" opacity="0">
+      <path d="M-300 -66 L300 -76 L290 66 L-306 74 Z" fill="#E8302A" stroke="#111" stroke-width="6"/>
+      <path d="M200 -74 L300 -76 L290 66 L230 68 Z" fill="#C42020"/>
+      <text x="0" y="24" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="76" fill="#fff" stroke="#111" stroke-width="10" paint-order="stroke">НЕТ ПЕЧАТИ!</text>
+    </g>
+  </g>
+
+  <!-- ================= ПЛАН Б: герой в ужасе ================= -->
+  <g id="planB" style="display:none">
+    <g id="cam"><g id="shake">
+    <!-- ===== ФОН ===== -->
+    <rect x="-300" y="-300" width="1680" height="1730" fill="url(#wp)"/>
+    <!-- лампа -->
+    <path d="M465 -10 L465 120" stroke="#111" stroke-width="5"/>
+    <path d="M405 200 L430 120 L500 120 L525 200 Z" fill="#F3E3B5" stroke="#111" stroke-width="5"/>
+    <path d="M470 120 L500 120 L525 200 L490 200 Z" fill="#D9C495"/>
+    <!-- вешалка слева -->
+    <rect x="20" y="330" width="200" height="22" rx="6" fill="#8A5A3A" stroke="#111" stroke-width="5"/>
+    <path d="M30 352 Q20 560 30 800 L110 800 Q118 560 100 352 Z" fill="#7A3A7A" stroke="#111" stroke-width="5"/>
+    <path d="M80 352 Q92 560 88 800 L110 800 Q118 560 100 352 Z" fill="#622E62"/>
+    <path d="M110 352 Q100 560 112 780 L200 780 Q206 560 190 352 Z" fill="#C8892E" stroke="#111" stroke-width="5"/>
+    <path d="M168 352 Q182 560 178 780 L200 780 Q206 560 190 352 Z" fill="#A06E24"/>
+    <ellipse cx="70" cy="316" rx="44" ry="24" fill="#C8443A" stroke="#111" stroke-width="5"/>
+    <ellipse cx="170" cy="316" rx="38" ry="22" fill="#3A3A4A" stroke="#111" stroke-width="5"/>
+    <!-- обувница -->
+    <rect x="10" y="1270" width="220" height="140" rx="10" fill="#9A6A44" stroke="#111" stroke-width="5"/>
+    <rect x="170" y="1272" width="58" height="136" fill="#7E5636"/>
+    <path d="M10 1340 L230 1340" stroke="#111" stroke-width="5"/>
+    <rect x="40" y="1232" width="64" height="40" rx="18" fill="#D85A48" stroke="#111" stroke-width="5"/>
+    <rect x="130" y="1232" width="64" height="40" rx="18" fill="#EDE7DA" stroke="#111" stroke-width="5"/>
+
+    <!-- дверь (всегда под персонажем) -->
+    <g id="doorLayer">
+      <rect x="250" y="280" width="430" height="1140" rx="6" fill="#EFE9DC" stroke="#111" stroke-width="5"/>
+      <rect x="650" y="300" width="24" height="1118" fill="#D6CFC0"/>
+      <g id="door">
+        <path id="leaf" d="M280 310 L650 310 L650 1420 L280 1420 Z" fill="#24345E" stroke="#111" stroke-width="5"/>
+        <!-- блик от ночника (плоский) -->
+        <path d="M300 330 L360 330 L300 560 Z" fill="#33467C"/>
+        <path d="M380 330 L410 330 L300 760 L300 640 Z" fill="#2C3E70"/>
+        <rect x="315" y="370" width="300" height="420" fill="none" stroke="#1A2648" stroke-width="5"/>
+        <rect x="315" y="880" width="300" height="470" fill="none" stroke="#1A2648" stroke-width="5"/>
+        <circle cx="465" cy="640" r="16" fill="#C8C8D0" stroke="#111" stroke-width="5"/>
+        <circle cx="465" cy="640" r="6" fill="#111"/>
+        <rect x="596" y="760" width="26" height="46" rx="6" fill="#C8C8D0" stroke="#111" stroke-width="4"/>
+        <rect x="598" y="845" width="24" height="90" rx="10" fill="#E2C46C" stroke="#111" stroke-width="4"/>
+        <rect x="540" y="872" width="94" height="26" rx="13" fill="#ECCE7A" stroke="#111" stroke-width="4"/>
+        <path d="M540 890 L634 890" stroke="#C8A850" stroke-width="6"/>
+        <rect x="596" y="990" width="26" height="46" rx="6" fill="#C8C8D0" stroke="#111" stroke-width="4"/>
+        <!-- планка цепочки — слева на двери -->
+        <rect x="296" y="690" width="18" height="54" rx="4" fill="#B8B8C4" stroke="#111" stroke-width="4"/>
+      </g>
+      <!-- цепочка висит слева, у петель -->
+      <rect x="256" y="680" width="20" height="70" rx="5" fill="#C8C8D4" stroke="#111" stroke-width="4"/>
+      <g id="chain" fill="none" stroke="#111" stroke-width="4">
+        <ellipse cx="266" cy="760" rx="7" ry="10"/><ellipse cx="266" cy="782" rx="10" ry="7"/>
+        <ellipse cx="266" cy="804" rx="7" ry="10"/><ellipse cx="266" cy="826" rx="10" ry="7"/>
+        <ellipse cx="266" cy="848" rx="7" ry="10"/><circle cx="266" cy="874" r="11" fill="#C8C8D4"/>
+      </g>
+      <rect x="284" y="1410" width="362" height="7" fill="#FFE6A0"/>
+    </g>
+
+    <!-- правая стена -->
+    <rect x="870" y="330" width="180" height="230" rx="8" fill="#F6F2EA" stroke="#111" stroke-width="5"/>
+    <rect x="1010" y="335" width="36" height="222" fill="#DCD6CA"/>
+    <rect x="870" y="330" width="180" height="52" rx="8" fill="#C8443A" stroke="#111" stroke-width="5"/>
+    <text x="960" y="367" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="28" fill="#fff">ДЕКАБРЬ</text>
+    <g id="calDots"></g>
+    <rect x="880" y="640" width="180" height="88" rx="12" fill="#1C1A20" stroke="#111" stroke-width="5"/>
+    <text x="970" y="704" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="54" fill="#FF4A3A">00:19</text>
+    <rect x="900" y="1080" width="64" height="64" rx="10" fill="#F6F2EA" stroke="#111" stroke-width="5"/>
+    <circle cx="920" cy="1112" r="6" fill="#111"/><circle cx="944" cy="1112" r="6" fill="#111"/>
+    <g transform="translate(1012,1412) rotate(-14)">
+      <path d="M-14 0 L14 0 L30 -340 Q0 -372 -30 -340 Z" fill="#C8904A" stroke="#111" stroke-width="5"/>
+      <path d="M6 0 L14 0 L30 -340 Q20 -350 10 -352 Z" fill="#A6733A"/>
+      <path d="M-14 -14 L14 -20 M-14 -30 L14 -36 M-15 -46 L15 -52 M-16 -62 L16 -68" stroke="#111" stroke-width="4"/>
+      <ellipse cx="0" cy="4" rx="22" ry="11" fill="#A8743A" stroke="#111" stroke-width="4"/>
+    </g>
+
+    <!-- пол -->
+    <rect x="-300" y="1400" width="1680" height="30" fill="#7A5034" stroke="#111" stroke-width="5"/>
+    <rect x="-300" y="1430" width="1680" height="800" fill="#A8744C"/>
+    <g stroke="#8A5C3A" stroke-width="4" id="planks"></g>
+    <ellipse cx="465" cy="1560" rx="230" ry="50" fill="#A8443A" stroke="#111" stroke-width="5"/>
+    <path d="M465 1510 Q680 1520 690 1560 Q680 1600 465 1610 Q600 1580 600 1560 Q600 1530 465 1510 Z" fill="#8A3630"/>
+
+    <g id="waves" fill="none"></g>
+
+    <!-- ===== ПАРЕНЬ (поверх всего фона) ===== -->
+    <g id="boy" transform="translate(740,1700)">
+      <ellipse cx="0" cy="8" rx="150" ry="22" fill="#000" opacity="0.22"/>
+      <g id="boyInner">
+        <g id="legs"></g>
+        <g id="upper">
+          <!-- шея + тень под подбородком -->
+          <path d="M-20 -880 L20 -880 L24 -828 L-24 -828 Z" fill="#F0C8A6" stroke="#111" stroke-width="5"/>
+          <path d="M-20 -880 L20 -880 L21 -852 Q0 -842 -21 -852 Z" fill="#D2A584"/>
+          <!-- кардиган: покатые плечи -->
+          <path d="M-22 -838 Q-70 -832 -112 -806 Q-132 -792 -128 -750 L-116 -455 L116 -455 L128 -750 Q132 -792 112 -806 Q70 -832 22 -838 Z" fill="#2F5FA8" stroke="#111" stroke-width="5"/>
+          <g clip-path="url(#cTorso)">
+            <path d="M70 -830 Q132 -800 128 -750 L116 -455 L82 -455 Q96 -640 70 -830 Z" fill="#244C88"/>
+            <path d="M-116 -520 Q-60 -505 -40 -520 L-38 -455 L-116 -455 Z" fill="#244C88"/>
+          </g>
+          <!-- футболка в полоску -->
+          <g clip-path="url(#cShirt)">
+            <rect x="-40" y="-840" width="80" height="390" fill="#FFFFFF"/>
+            <g stroke="#8FB3E8" stroke-width="8" id="stripes"></g>
+            <path d="M8 -840 L40 -840 L40 -450 L18 -450 Q26 -640 8 -840 Z" fill="#000" opacity="0.13"/>
+          </g>
+          <path d="M-36 -700 L-36 -458 M36 -700 L36 -458" stroke="#111" stroke-width="5"/>
+          <!-- воротник-лацканы -->
+          <path d="M-22 -838 L-60 -826 L-36 -690 L-24 -760 Z" fill="#3A6EBA" stroke="#111" stroke-width="5"/>
+          <path d="M22 -838 L60 -826 L36 -690 L24 -760 Z" fill="#244C88" stroke="#111" stroke-width="5"/>
+          <path d="M-22 -836 Q0 -812 22 -836" fill="none" stroke="#111" stroke-width="5"/>
+          <!-- пуговицы, складки -->
+          <g fill="#F2E6C8" stroke="#111" stroke-width="4"><circle cx="-52" cy="-650" r="7"/><circle cx="-52" cy="-580" r="7"/><circle cx="-52" cy="-510" r="7"/></g>
+          <path d="M-100 -600 Q-88 -590 -78 -598 M-104 -540 Q-90 -530 -80 -538 M96 -610 Q86 -600 76 -608" fill="none" stroke="#111" stroke-width="4"/>
+          <path d="M-116 -470 L116 -470" stroke="#1E3F72" stroke-width="10"/>
+          <!-- руки (под головой) -->
+          <g id="arms"></g>
+          <!-- голова -->
+          <g id="head">
+            <ellipse cx="-80" cy="-955" rx="16" ry="22" fill="#F0C8A6" stroke="#111" stroke-width="5"/>
+            <path d="M-82 -966 Q-90 -955 -80 -944" fill="none" stroke="#B8866A" stroke-width="4"/>
+            <ellipse cx="80" cy="-955" rx="16" ry="22" fill="#F0C8A6" stroke="#111" stroke-width="5"/>
+            <path d="M82 -966 Q90 -955 80 -944" fill="none" stroke="#B8866A" stroke-width="4"/>
+            <path d="M-78 -985 Q-80 -1065 0 -1065 Q80 -1065 78 -985 Q76 -900 0 -872 Q-76 -900 -78 -985 Z" fill="#F0C8A6" stroke="#111" stroke-width="5"/>
+            <g clip-path="url(#cFace)">
+              <path d="M-80 -1012 Q0 -998 80 -1012 L80 -988 Q0 -974 -80 -988 Z" fill="#D2A584"/>
+              <path d="M52 -1000 Q80 -960 60 -890 L90 -890 L90 -1000 Z" fill="#D2A584"/>
+            </g>
+            <g fill="#C88A66"><circle cx="-52" cy="-918" r="3"/><circle cx="-42" cy="-910" r="3"/><circle cx="-60" cy="-908" r="3"/><circle cx="52" cy="-918" r="3"/><circle cx="42" cy="-910" r="3"/><circle cx="60" cy="-908" r="3"/></g>
+            <!-- глаза -->
+            <g id="eyes"></g>
+            <!-- брови -->
+            <path id="browL" d="M-62 -1008 Q-38 -1018 -14 -1010 L-14 -1000 Q-38 -1008 -62 -998 Z" fill="#4A2A18" stroke="#111" stroke-width="3"/>
+            <path id="browR" d="M62 -1008 Q38 -1018 14 -1010 L14 -1000 Q38 -1008 62 -998 Z" fill="#4A2A18" stroke="#111" stroke-width="3"/>
+            <!-- нос с тенью -->
+            <ellipse cx="-7" cy="-934" rx="6" ry="11" fill="#D2A584"/>
+            <path d="M3 -952 Q13 -930 1 -921" fill="none" stroke="#111" stroke-width="5"/>
+            <!-- рот -->
+            <path id="mouthLine" d="M-14 -898 Q0 -895 14 -898" fill="none" stroke="#111" stroke-width="5"/>
+            <g id="mouthO" style="display:none"><ellipse cx="0" cy="-897" rx="10" ry="12" fill="#5A1E24" stroke="#111" stroke-width="5"/><ellipse cx="0" cy="-890" rx="6" ry="4" fill="#D8606A"/></g>
+            <!-- волосы: тень + основная масса + пряди -->
+            <path id="hairSh" fill="#5E3820"/>
+            <path id="hair" fill="#7A4A2A" stroke="#111" stroke-width="5"/>
+            <path id="hairLines" fill="none" stroke="#5E3820" stroke-width="5"/>
+            <path id="hairHi" fill="none" stroke="#9C6A42" stroke-width="5"/>
+            <path id="sweat" d="M0 -16 Q12 4 0 12 Q-12 4 0 -16 Z" fill="#A8DCFF" stroke="#111" stroke-width="4" opacity="0"/>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <text id="bum" x="0" y="0" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="150" fill="#FFD23A" stroke="#111" stroke-width="18" paint-order="stroke" opacity="0">БУМ!</text>
+    <text id="bum3d" x="0" y="0" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="150" fill="#C8901A" opacity="0">БУМ!</text>
+    
+    </g></g>
+    <rect x="-300" y="-300" width="1680" height="2520" fill="#2A1E5A" opacity="0.22" pointer-events="none"/>
+  </g>
+  <rect id="flash" x="-100" y="-100" width="1280" height="2120" fill="#fff" opacity="0" pointer-events="none"/>
+</svg>
+<button id="again">Заново</button>
+
+<script>
+
+const $=id=>document.getElementById(id);const NS='http://www.w3.org/2000/svg';
+const mk=(tag,a,p)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,k)=>a+(b-a)*k;
+const sm=k=>{k=clamp(k,0,1);return k*k*(3-2*k);};
+const bo=k=>{k=clamp(k,0,1);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(k-1,3)+c1*Math.pow(k-1,2);};
+const L2=(a,b,k)=>[lerp(a[0],b[0],k),lerp(a[1],b[1],k)];
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+const f=v=>v.toFixed(1);
+const SK='#F0C8A6',SKS='#D2A584';
+
+// --- статичное: календарь, доски, полоски, волосы, глаза
+for(let i=0;i<20;i++)mk('circle',{cx:892+(i%5)*34,cy:410+Math.floor(i/5)*36,r:6,fill:i===17?'#C8302A':'#4A4A52'},$('calDots'));
+for(let k=0;k<8;k++){const y=1460+k*k*7+k*22;mk('path',{d:`M-300 ${y} L1380 ${y}`},$('planks'));}
+for(let k=0;k<11;k++){const y=-826+k*36;mk('path',{d:`M-40 ${y} L40 ${y}`},$('stripes'));}
+(function(){let d='M-86 -958 ';const n=10;for(let i=0;i<=n;i++){const a=Math.PI*(1+i/n),r=90+(i%2?16:0),x=Math.cos(a)*r,y=-985+Math.sin(a)*r;const am=a-Math.PI/n/2,ax=Math.cos(am)*(r+26),ay=-985+Math.sin(am)*(r+26);d+=`Q${f(ax)} ${f(ay)} ${f(x)} ${f(y)} `;}
+ d+='Q74 -1004 46 -1022 Q30 -996 6 -1024 Q-14 -998 -36 -1026 Q-56 -1000 -70 -1018 Q-84 -996 -86 -958 Z';
+ $('hair').setAttribute('d',d);$('hairSh').setAttribute('d',d);$('hairSh').setAttribute('transform','translate(4,10)');
+ $('hairLines').setAttribute('d','M-60 -1060 Q-48 -1040 -52 -1022 M-10 -1084 Q0 -1060 -8 -1030 M40 -1072 Q52 -1050 44 -1026 M70 -1040 Q82 -1020 72 -1000');
+ $('hairHi').setAttribute('d','M-44 -1074 Q-30 -1090 -12 -1082 M18 -1086 Q34 -1094 50 -1078');})();
+const EY={};['L','R'].forEach(s=>{const cx=s==='L'?-36:36,g=mk('g',{},$('eyes'));mk('ellipse',{cx,cy:-962,rx:27,ry:31,fill:'#fff'},g);const c=mk('g',{'clip-path':`url(#cEye${s})`},g);
+ EY[s]={cx,iris:mk('circle',{cx,cy:-958,r:17,fill:'#4A7FC0'},c),irisSh:mk('path',{fill:'#36639E'},c),pup:mk('circle',{cx,cy:-958,r:9,fill:'#111'},c),hl:mk('circle',{cx:cx-6,cy:-966,r:5,fill:'#fff'},c),
+  lid:mk('rect',{x:cx-34,y:-1000,width:68,height:10,fill:SK},c),lidSh:mk('rect',{x:cx-34,y:-1000,width:68,height:6,fill:SKS},c),lidLine:mk('path',{stroke:'#111','stroke-width':6,fill:'none'},c),
+  low:mk('rect',{x:cx-34,y:-934,width:68,height:20,fill:SK},c),lowLine:mk('path',{stroke:'#111','stroke-width':3.5,fill:'none'},c)};
+ mk('ellipse',{cx,cy:-962,rx:27,ry:31,fill:'none',stroke:'#111','stroke-width':5},g);});
+// волны у глазка
+const WV=[];for(let i=0;i<3;i++)for(const s of [-1,1]){const r=40+i*30,a=0.75,x0=465+s*Math.cos(a)*r;const d=`M${f(x0)} ${f(640-Math.sin(a)*r)} A${r} ${r} 0 0 ${s>0?1:0} ${f(x0)} ${f(640+Math.sin(a)*r)}`;
+ WV.push([mk('path',{d,stroke:'#111','stroke-width':18},$('waves')),mk('path',{d,stroke:'#fff','stroke-width':9},$('waves')),i]);}
+
+// --- сужающиеся конечности: полигон по кривой + тень сбоку + складка на сгибе
+function limbParts(g,col,shc){return{cap0:mk('circle',{fill:col,stroke:'#111','stroke-width':5},g),cap1:mk('circle',{fill:col,stroke:'#111','stroke-width':5},g),body:mk('path',{fill:col,stroke:'#111','stroke-width':5},g),sh:mk('path',{fill:shc},g),crease:mk('path',{fill:'none',stroke:'#111','stroke-width':4},g)};}
+function limb(P,s,e,h,w0,w1){const c=[2*e[0]-(s[0]+h[0])/2,2*e[1]-(s[1]+h[1])/2],N=18,L=[],R=[],S=[];
+ for(let i=0;i<=N;i++){const t=i/N,u=1-t,x=u*u*s[0]+2*u*t*c[0]+t*t*h[0],y=u*u*s[1]+2*u*t*c[1]+t*t*h[1],tx=2*u*(c[0]-s[0])+2*t*(h[0]-c[0]),ty=2*u*(c[1]-s[1])+2*t*(h[1]-c[1]),l=Math.hypot(tx,ty)||1;
+  let nx=-ty/l,ny=tx/l;if(nx<0){nx=-nx;ny=-ny;}const w=lerp(w0,w1,t)/2;L.push([x-nx*w,y-ny*w]);R.push([x+nx*w,y+ny*w]);S.push([x+nx*w*0.25,y+ny*w*0.25]);}
+ const pd=pts=>pts.map((p,i)=>(i?'L':'M')+f(p[0])+' '+f(p[1])).join(' ');
+ P.body.setAttribute('d',pd(L)+' '+pd(R.slice().reverse()).replace('M','L')+' Z');
+ P.sh.setAttribute('d',pd(S)+' '+pd(R.slice().reverse()).replace('M','L')+' Z');
+ P.cap0.setAttribute('cx',f(s[0]));P.cap0.setAttribute('cy',f(s[1]));P.cap0.setAttribute('r',f(w0/2));
+ P.cap1.setAttribute('cx',f(h[0]));P.cap1.setAttribute('cy',f(h[1]));P.cap1.setAttribute('r',f(w1/2));
+ // складка на сгибе: дуга у локтя/колена, сильнее при сгибе
+ const bend=Math.abs(Math.atan2(h[1]-e[1],h[0]-e[0])-Math.atan2(e[1]-s[1],e[0]-s[0]));const k=clamp(bend*1.6,0.25,1),m=[(s[0]+2*e[0]+h[0])/4,(s[1]+2*e[1]+h[1])/4];
+ P.crease.setAttribute('d',`M${f(m[0]-12*k)} ${f(m[1]-4)} Q${f(m[0])} ${f(m[1]+8*k)} ${f(m[0]+12*k)} ${f(m[1]-4)}`);return c;}
+// ноги
+const LG=$('legs'),legL=limbParts(LG,'#4A3478','#38275E'),legR=limbParts(LG,'#4A3478','#38275E');
+limb(legL,[-44,-480],[-48,-265],[-46,-60],78,56);limb(legR,[44,-480],[48,-265],[46,-60],78,56);
+mk('path',{d:'M-104 -12 Q-108 -52 -60 -56 Q-12 -56 -10 -22 Q-10 -2 -56 0 Q-100 2 -104 -12 Z',fill:'#ECE8E0',stroke:'#111','stroke-width':5},LG);
+mk('path',{d:'M104 -12 Q108 -52 60 -56 Q12 -56 10 -22 Q10 -2 56 0 Q100 2 104 -12 Z',fill:'#ECE8E0',stroke:'#111','stroke-width':5},LG);
+mk('path',{d:'M-100 -10 L-14 -10',stroke:'#C8C2B6','stroke-width':6},LG);mk('path',{d:'M14 -10 L100 -10',stroke:'#C8C2B6','stroke-width':6},LG);
+// руки + кисти (открытая с отдельным большим пальцем / кулак)
+const AG=$('arms'),armL=limbParts(AG,'#2F5FA8','#244C88'),armR=limbParts(AG,'#2F5FA8','#244C88');
+function handG(mirror){const g=mk('g',{},AG),o=mk('g',{},g),fi=mk('g',{style:'display:none'},g),m=mirror?-1:1;
+ mk('path',{d:`M${-24*m} 6 Q${-28*m} 50 ${-6*m} 58 Q${20*m} 60 ${26*m} 34 L${24*m} 4 Q0 -8 ${-24*m} 6 Z`,fill:SK,stroke:'#111','stroke-width':5},o);
+ mk('path',{d:`M${-8*m} 34 L${-8*m} 54 M${6*m} 36 L${6*m} 56 M${18*m} 32 L${18*m} 48`,stroke:'#111','stroke-width':3.5},o);
+ mk('path',{d:`M${-10*m} 18 Q0 26 ${14*m} 16`,fill:'none',stroke:'#B8866A','stroke-width':3.5},o);
+ mk('path',{d:`M${-22*m} 10 Q${-44*m} 22 ${-36*m} 40 Q${-28*m} 46 ${-20*m} 32 Z`,fill:SK,stroke:'#111','stroke-width':5},o);
+ mk('rect',{x:-28,y:-4,width:56,height:52,rx:20,fill:SK,stroke:'#111','stroke-width':5},fi);
+ mk('path',{d:`M${12*m} -2 Q${26*m} 22 ${14*m} 46 L${26*m} 44 L${28*m} 0 Z`,fill:SKS},fi);
+ mk('path',{d:'M-14 30 L-14 44 M0 30 L0 46 M14 30 L14 44',stroke:'#111','stroke-width':3.5},fi);
+ mk('path',{d:`M${-26*m} 16 Q0 8 ${18*m} 22 Q${4*m} 30 ${-24*m} 30 Z`,fill:SK,stroke:'#111','stroke-width':4.5},fi);
+ return{g,o,fi};}
+const hL=handG(false),hR=handG(true);
+function setArm(P,H,s,e,h,fist,rot){const c=limb(P,s,e,h,54,40);const a=Math.atan2(h[1]-c[1],h[0]-c[0])*180/Math.PI-90+(rot||0);
+ H.g.setAttribute('transform',`translate(${f(h[0])},${f(h[1])}) rotate(${f(a)})`);H.o.style.display=fist?'none':'';H.fi.style.display=fist?'':'none';}
+function eye(E,look,pr,lid,low){const ix=E.cx+look*9;E.iris.setAttribute('cx',f(ix));E.pup.setAttribute('cx',f(ix));E.pup.setAttribute('r',f(pr));E.hl.setAttribute('cx',f(ix-6));
+ E.irisSh.setAttribute('d',`M${f(ix-17)} -962 A17 17 0 0 0 ${f(ix+17)} -962 Q${f(ix)} -950 ${f(ix-17)} -962 Z`);
+ const y=-993+lid*64;E.lid.setAttribute('height',f(Math.max(0,y+1000)));E.lidSh.setAttribute('y',f(y-1));E.lidSh.setAttribute('height',lid>0.02?6:0);
+ E.lidLine.setAttribute('d',`M${E.cx-30} ${f(y)} Q${E.cx} ${f(y+(lid>0.9?0:7))} ${E.cx+30} ${f(y)}`);
+ const ly=-931-low*14;E.low.setAttribute('y',f(ly));E.lowLine.setAttribute('d',`M${E.cx-24} ${f(ly+4)} Q${E.cx} ${f(ly-4)} ${E.cx+24} ${f(ly+4)}`);}
+
+
+$('waves').style.display='none';
+// ---------- общие: палец с ногтем и складками ----------
+const NAIL='#F8DCD2',NAILS='#E4B8AC';
+function finger(g,x,y,a,len,w,skin,skinSh,noNail){const gg=mk('g',{transform:`translate(${x},${y}) rotate(${a})`},g);
+ mk('path',{d:`M${-w/2} 0 L${-w/2} ${-len+w/2} A${w/2} ${w/2} 0 0 1 ${w/2} ${-len+w/2} L${w/2} 0 Z`,fill:skin,stroke:'#111','stroke-width':5},gg);
+ mk('path',{d:`M${w*0.15} 0 L${w*0.15} ${-len+w/2} A${w/2} ${w/2} 0 0 1 ${w/2} ${-len+w/2} L${w/2} 0 Z`,fill:skinSh},gg);
+ mk('path',{d:`M${-w*0.3} ${-len*0.36} Q0 ${-len*0.32} ${w*0.3} ${-len*0.36} M${-w*0.28} ${-len*0.62} Q0 ${-len*0.58} ${w*0.28} ${-len*0.62}`,fill:'none',stroke:'#9A6E52','stroke-width':3},gg);
+ if(!noNail){mk('path',{d:`M${-w*0.3} ${-len+w*0.75} L${-w*0.3} ${-len+w*0.45} A${w*0.3} ${w*0.3} 0 0 1 ${w*0.3} ${-len+w*0.45} L${w*0.3} ${-len+w*0.75} Q0 ${-len+w*0.85} ${-w*0.3} ${-len+w*0.75} Z`,fill:NAIL,stroke:'#111','stroke-width':3},gg);
+  mk('path',{d:`M${w*0.08} ${-len+w*0.75} L${w*0.3} ${-len+w*0.75} L${w*0.3} ${-len+w*0.45} A${w*0.3} ${w*0.3} 0 0 0 ${w*0.12} ${-len+w*0.18} Z`,fill:NAILS},gg);}
+ return gg;}
+function taper(g,s,c,h,w0,w1,col,shc){const N=16,L=[],R=[],S=[];for(let i=0;i<=N;i++){const t=i/N,u=1-t,x=u*u*s[0]+2*u*t*c[0]+t*t*h[0],y=u*u*s[1]+2*u*t*c[1]+t*t*h[1],tx=2*u*(c[0]-s[0])+2*t*(h[0]-c[0]),ty=2*u*(c[1]-s[1])+2*t*(h[1]-c[1]),l=Math.hypot(tx,ty)||1;let nx=-ty/l,ny=tx/l;if(ny>0){nx=-nx;ny=-ny;}const w=lerp(w0,w1,t)/2;L.push([x-nx*w,y-ny*w]);R.push([x+nx*w,y+ny*w]);S.push([x-nx*w*0.3,y-ny*w*0.3]);}
+ const pd=p=>p.map((q,i)=>(i?'L':'M')+f(q[0])+' '+f(q[1])).join(' ');mk('path',{d:pd(L)+' '+pd(R.slice().reverse()).replace('M','L')+' Z',fill:col,stroke:'#111','stroke-width':5},g);mk('path',{d:pd(L)+' '+pd(S.slice().reverse()).replace('M','L')+' Z',fill:shc},g);return {L,R};}
+
+// ---------- план А: рука газовщика ----------
+(function(){const S=$('sleeve'),FR=$('fingersFront'),U='#1F2A46',US='#151E34',GS='#E2B48E',GSS='#C4946E';
+ const ed=taper(S,[1300,1500],[1060,1250],[870,1060],250,150,U,US);
+ // жёлтая полоса на рукаве
+ mk('path',{d:'M1020 1250 Q1040 1170 1060 1120 L1120 1150 Q1096 1210 1080 1280 Z',fill:'#E8C030',stroke:'#111','stroke-width':5},S);
+ mk('path',{d:'M1064 1124 L1120 1150 Q1100 1200 1090 1240 Z',fill:'#C29E22'},S);
+ mk('path',{d:'M990 1330 Q1010 1300 1030 1320 M1100 1380 Q1120 1350 1140 1372',fill:'none',stroke:'#0E1424','stroke-width':4},S);
+ // манжета
+ mk('path',{d:'M800 1000 Q860 940 950 990 L940 1060 Q870 1020 810 1080 Z',fill:US,stroke:'#111','stroke-width':5},S);
+ // ладонь (за карточкой, видна у правого края)
+ mk('path',{d:'M760 980 Q740 900 780 860 L880 880 Q930 930 900 1010 Q850 1060 790 1040 Z',fill:GS,stroke:'#111','stroke-width':5},S);
+ mk('path',{d:'M860 880 Q930 930 900 1010 Q880 1030 850 1036 Q900 960 860 880 Z',fill:GSS},S);
+ // пальцы сзади карточки: кончики выглядывают снизу
+ [[700,1080,190,70,40],[650,1090,186,64,38],[606,1096,182,56,36]].forEach(([x,y,a,l,w])=>finger(S,x,y-40,a,l,w,GS,GSS));
+ // большой палец поверх карточки
+ const th=mk('g',{},FR);mk('path',{d:'M790 1010 Q760 940 740 900 Q780 880 820 930 Q840 980 830 1030 Z',fill:GS,stroke:'#111','stroke-width':5},th);
+ finger(th,752,912,-62,120,50,GS,GSS);
+ mk('path',{d:'M790 960 Q805 950 818 962',fill:'none',stroke:'#9A6E52','stroke-width':3.5},th);})();
+
+// ---------- план Б: руки у рта (поверх лица) ----------
+const mouthHands=mk('g',{},$('upper'));
+(function(){const g=mouthHands;
+ function backHand(x,y,a,m){const h=mk('g',{transform:`translate(${x},${y}) rotate(${a}) scale(${m},1)`},g);
+  [[-23,-20,-6,50],[-8,-24,-2,58],[7,-24,2,56],[21,-20,6,46]].forEach(([fx,fy,fa,l])=>finger(h,fx,fy,fa,l,17,SK,SKS));
+  mk('path',{d:'M-33 32 Q-38 -6 -31 -24 Q0 -32 31 -24 Q38 -6 33 32 Q0 46 -33 32 Z',fill:SK,stroke:'#111','stroke-width':5},h);
+  mk('path',{d:'M12 -28 Q31 -26 31 -24 Q38 -6 33 32 Q24 38 14 40 Q30 6 12 -28 Z',fill:SKS},h);
+  mk('path',{d:'M-24 -18 Q-16 -24 -8 -18 M-6 -20 Q2 -26 10 -20 M12 -18 Q20 -24 26 -18',fill:'none',stroke:'#9A6E52','stroke-width':3},h);
+  mk('path',{d:'M-14 6 L-10 26 M2 4 L4 26 M16 6 L16 24',fill:'none',stroke:'#C49A7C','stroke-width':3},h);
+  finger(h,-30,18,-58,46,20,SK,SKS);return h;}
+ backHand(-20,-868,30,1);backHand(20,-872,-30,-1);})();
+
+const SHL=[-104,-790],SHR=[104,-790];const foreL=limbParts($('arms'),'#2F5FA8','#244C88'),foreR=limbParts($('arms'),'#2F5FA8','#244C88');
+const DUR=4.5,CUT=2.8,QT=new URLSearchParams(location.search).get('t');let t0=performance.now();$('again').onclick=()=>{t0=performance.now();};
+function frame(now){const t=QT!==null?parseFloat(QT):((now-t0)/1000)%DUR;const fi=Math.floor(t*60);
+ const A=t<CUT;$('planA').style.display=A?'':'none';$('planB').style.display=A?'none':'';
+ $('flash').setAttribute('opacity',(t>=CUT&&t<CUT+0.07)?(0.85*(1-(t-CUT)/0.07)).toFixed(2):0);
+ if(A){
+  // рука вытягивается справа, лёгкая дрожь, медленный наезд
+  const ext=bo(t/0.5),jx=Math.sin(t*19)*3,jy=Math.cos(t*23)*3,z=1+t*0.03;
+  $('cardRig').setAttribute('transform',`translate(540,900) scale(${z.toFixed(4)}) translate(-540,-900) translate(${f(lerp(700,0,ext)+jx)},${f(lerp(120,0,ext)+jy)})`);
+  const rk=clamp((t-1.0)/0.45,0,1);$('ring').setAttribute('stroke-dashoffset',(1-rk).toFixed(3));
+  const pk=t-1.4;if(pk>0){const s=pk<0.1?pk/0.1*1.3:(pk<0.22?lerp(1.3,1,(pk-0.1)/0.12):1);$('noStamp').setAttribute('opacity',1);$('noStamp').setAttribute('transform',`translate(${f(540+Math.sin(pk*40)*Math.max(0,3-pk*6))},1300) rotate(-3) scale(${s.toFixed(3)})`);}else $('noStamp').setAttribute('opacity',0);
+ } else {
+  const u=t-CUT;
+  // камера: герой по грудь, медленный наезд
+  const z=2.3+u*0.06;$('cam').setAttribute('transform',`translate(540,960) scale(${z.toFixed(4)}) translate(-740,-880)`);
+  const tr=(rnd(fi)-0.5)*5,tr2=(rnd(fi+3)-0.5)*4;
+  $('shake').setAttribute('transform',`translate(${f(tr*0.6)},${f(tr2*0.4)})`);
+  $('upper').setAttribute('transform',`translate(${f(tr)},${f(Math.sin(t*14)*3+tr2)})`);
+  $('boyInner').setAttribute('transform','');
+  // руки от плеч к лицу (рукава под головой, кисти — поверх)
+  limb(armL,SHL,[-150,-700],[-168,-600],54,50);limb(armR,SHR,[150,-700],[168,-600],54,50);
+  limb(foreL,[-168,-600],[-110,-720],[-46,-834],50,40);limb(foreR,[168,-600],[110,-720],[46,-834],50,40);
+  hL.g.style.display='none';hR.g.style.display='none';
+  $('head').setAttribute('transform',`translate(0,-4) rotate(${f(-3+Math.sin(t*9)*1.2)} 0 -862)`);
+  const lookX=-0.85+Math.sin(t*12)*0.12;eye(EY.L,lookX,4.2,0,0.02);eye(EY.R,lookX,4.2,0,0.02);
+  $('browL').setAttribute('transform','translate(6,-12) rotate(-18 -14 -1005)');$('browR').setAttribute('transform','translate(-6,-12) rotate(18 14 -1005)');
+  $('mouthLine').style.display='none';$('mouthO').style.display='none';
+  const swk=(u*0.55)%1;$('sweat').setAttribute('opacity',1);$('sweat').setAttribute('transform',`translate(${f(48-swk*6)},${f(-1040+swk*110)})`);
+ }
+ if(QT===null)requestAnimationFrame(frame);}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
