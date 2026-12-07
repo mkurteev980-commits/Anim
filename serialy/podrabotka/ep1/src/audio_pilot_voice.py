@@ -82,7 +82,7 @@ add(2012, sum(np.sin(2*np.pi*f*tt) for f in (220, 261.6, 329.6))*np.minimum(1, t
 # ---- voices ----
 def load(name):
     w = wv.open(f'vo/{name}.wav'); return np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float)/32768
-VO = {n: load(n) for n in ('narr', 'artur', 'timur', 'hero', 'guard')}
+VO = {n: load(n) for n in ('narr', 'artur', 'timur', 'hero', 'guard', 'final')}
 voice = np.zeros(L)
 for name, a, b, st in V.CLIPS:
     seg = VO[name][int(a*SR):int(b*SR)].copy(); f = int(0.01*SR)

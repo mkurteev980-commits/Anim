@@ -484,7 +484,7 @@ def sh_choice(ctx, f, lf):
     paint_bg(ctx, 'checkpoint'); ctx.rectangle(0, 0, W, H); col(ctx, '#0b0c12', 0.75); ctx.fill()
     s = pop(f, 1862, 6); ctx.save(); ctx.translate(540, 330); ctx.scale(s, s); text(ctx, 'ЧТО ТЫ ВЫБЕРЕШЬ?', 0, 0, 64, '#f6c21c'); ctx.restore()
     opts = ((1868, 470, '#2ec27e', '1', 'ОСТАТЬСЯ НА МЕСЯЦ', 'и вернуть паспорт', dict(phone=False, face=dict(mouth='F', brow=-1.2, look=(0, 0.2)))),
-            (1882, 880, '#ff3b30', '2', 'УЙТИ БЕЗ ПАСПОРТА', 'и рассказать маме', dict(phone=False, face=dict(mouth='X', brow=0.6, look=(0, 0)))))
+            (1882, 880, '#ff3b30', '2', 'ПОЗВОНИТЬ МАМЕ', 'и уйти без паспорта', dict(phone=False, face=dict(mouth='X', brow=0.6, look=(0, 0)))))
     for t0, y, c, num, a, b, st in opts:
         if f < t0: continue
         k = pop(f, t0, 7)
@@ -546,7 +546,7 @@ def setup_voice():
     global VOICE, PAGES, N
     import voice_tl as V, wave as wv
     env = {}
-    for name in ('narr', 'artur', 'timur', 'hero', 'guard'):
+    for name in ('narr', 'artur', 'timur', 'hero', 'guard', 'final'):
         w = wv.open(f'vo/{name}.wav'); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float)/32768; sr = w.getframerate()
         hop = sr//30; e = np.array([np.sqrt((x[i*hop:(i+1)*hop]**2).mean() + 1e-12) for i in range(len(x)//hop)])
         env[name] = e/max(e.max(), 1e-6)
