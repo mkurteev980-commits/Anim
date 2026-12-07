@@ -29,13 +29,26 @@ def pop(f, t0, d=6):
     return max(0.05, ease((f - t0 + 1)/d, 'b')) if f >= t0 else 0.01
 
 def blink_at(f, period=83, off=0):
-    d = (f + off) % period
+    d = int(f + off) % period
     return [0.5, 1, 1, 0.5][d] if d < 4 else 0
 
 TALK = 'EOAMEOEAMO'
-def talk(f, t0, t1):
+def _talk_cycle(f, t0, t1):
     if not (t0 <= f < t1): return 'X'
-    return TALK[((f - t0)//3) % len(TALK)]
+    return TALK[int((f - t0)//3) % len(TALK)]
+VOICE = None
+def talk(f, t0, t1):
+    if VOICE is None: return _talk_cycle(f, t0, t1)
+    hit = [c for c in VOICE['clips'] if c[0] != 'narr' and c[4] < t1 + 20 and c[5] > t0 - 20]
+    if not hit: return _talk_cycle(f, t0, t1)
+    fo = VOICE['src2out'](f)
+    for name, a, b, start, s0, s1 in hit:
+        k = int(round(fo - start*30))
+        if 0 <= k < int((b - a)*30):
+            amp = VOICE['env'][name][min(len(VOICE['env'][name])-1, int(a*30) + k)]
+            if amp < 0.06: return 'M' if amp > 0.02 else 'X'
+            return ('A' if amp > 0.35 else 'O' if amp > 0.2 else 'E') if (int(fo)//2) % 3 else 'E'
+    return 'X'
 
 def breathe(f, off=0):
     return 3*math.sin((f + off)*0.09)
@@ -337,7 +350,7 @@ def sh_wh_wide(ctx, f, lf):
     cam(ctx, 1.0 + 0.03*lf/90, (540, 990)); paint_bg(ctx, 'warehouse')
     person(ctx, C.draw_hero, 250, 1800, dict(phone=False, drop=breathe(f), face=dict(mouth='E', brow=0.0, look=(0.8, 0), blink=blink_at(f, 77, 5))), 0.92)
     person(ctx, C.draw_timur, 520, 1800, dict(drop=breathe(f, 20), face=dict(mouth='E', look=(0.8, 0), blink=blink_at(f, 81, 30))), 0.92)
-    person(ctx, C.draw_artur, 830, 1800, dict(drop=breathe(f, 40), face=dict(mouth=talk(f, 270, 330) if lf % 40 < 30 else 'S', look=(-0.7, 0.1), blink=blink_at(f, 73, 50))), 0.92)
+    person(ctx, C.draw_artur, 830, 1800, dict(drop=breathe(f, 40), face=dict(mouth='S', look=(-0.7, 0.1), blink=blink_at(f, 73, 50))), 0.92)
     s = pop(f, 268, 7)
     ctx.save(); ctx.translate(830, 900); ctx.scale(s, s)
     rrect(ctx, -170, -40, 340, 80, 20); col(ctx, '#121117'); ctx.fill_preserve(); ctx.set_line_width(5); col(ctx, '#e3b23c'); ctx.stroke()
@@ -503,7 +516,21 @@ def render(ctx, f):
         ctx.pop_group_to_source(); ctx.paint_with_alpha(a)
     for p in PAGES: caption(ctx, f, p)
 
+def setup_voice():
+    global VOICE, PAGES, N
+    import voice_tl as V, wave as wv
+    env = {}
+    for name in ('narr', 'artur', 'timur', 'hero', 'guard'):
+        w = wv.open(f'vo/{name}.wav'); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float)/32768; sr = w.getframerate()
+        hop = sr//30; e = np.array([np.sqrt((x[i*hop:(i+1)*hop]**2).mean() + 1e-12) for i in range(len(x)//hop)])
+        env[name] = e/max(e.max(), 1e-6)
+    clips = [(n, a, b, st, V.out2src(st*30), V.out2src((st + b - a)*30)) for n, a, b, st in V.CLIPS]
+    VOICE = dict(clips=clips, env=env, src2out=V.src2out)
+    PAGES = V.pages_src(); N = V.N_OUT
+    return V.out2src
+
 def main():
+    out2src = setup_voice() if os.environ.get('VOICE') else (lambda x: x)
     only = [int(x) for x in sys.argv[1:]]
     surf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); ff = None
     if not only:
@@ -511,7 +538,7 @@ def main():
                                '-i', '-', '-c:v', 'libx264', '-crf', '18', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', 'pilot_tmp.mp4'],
                               stdin=subprocess.PIPE)
     for f in (only or range(N)):
-        ctx = cairo.Context(surf); col(ctx, '#000000'); ctx.paint(); render(ctx, f); surf.flush()
+        ctx = cairo.Context(surf); col(ctx, '#000000'); ctx.paint(); render(ctx, out2src(f)); surf.flush()
         if only: surf.write_to_png(f'pt_{f:04d}.png')
         else: ff.stdin.write(bytes(surf.get_data()))
     if ff:
