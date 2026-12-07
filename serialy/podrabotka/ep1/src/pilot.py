@@ -454,6 +454,32 @@ def portrait(ctx, cx, cy, r, st):
     ctx.restore()
     ctx.arc(cx, cy, r, 0, 2*math.pi); ctx.set_line_width(6); col(ctx, OUT); ctx.stroke()
 
+def choice_pic(ctx, cx, cy, r, kind, lf):
+    ctx.save(); ctx.arc(cx, cy, r, 0, 2*math.pi); ctx.clip()
+    if kind == 1:      # stay a month: warehouse + "30 days" calendar + locked passport
+        ctx.save(); ctx.translate(cx, cy); ctx.scale(0.42, 0.42); ctx.translate(-550, -1050); paint_bg(ctx, 'warehouse'); ctx.restore()
+        ctx.rectangle(cx-r, cy-r, 2*r, 2*r); col(ctx, '#0b0c12', 0.35); ctx.fill()
+        rrect(ctx, cx-70, cy-82, 120, 130, 12); fill_stroke(ctx, '#ffffff', 5)
+        ctx.rectangle(cx-70, cy-82, 120, 36); col(ctx, '#d43b30'); ctx.fill()
+        text(ctx, 'ДНЕЙ', cx-10, cy-56, 20, '#ffffff'); text(ctx, '30', cx-10, cy+26, 64, OUT)
+        for k in range(3): ellipse(ctx, cx-46+k*36, cy-82, 6, 6, '#c8ced6', 3)
+        passport(ctx, cx+58, cy+52, 0.15, 0.5)
+        for k in range(4):
+            ctx.move_to(cx+30+k*18, cy+8); ctx.line_to(cx+30+k*18, cy+98); ctx.set_line_width(6); col(ctx, '#3a3f46'); ctx.stroke()
+    else:              # leave: exit door + calling mum
+        ctx.save(); ctx.translate(cx, cy); ctx.scale(0.5, 0.5); ctx.translate(-710, -820); paint_bg(ctx, 'checkpoint'); ctx.restore()
+        ctx.rectangle(cx-r, cy-r, 2*r, 2*r); col(ctx, '#0b0c12', 0.25); ctx.fill()
+        ctx.save(); ctx.translate(cx+50, cy+30); ctx.rotate(0.15)
+        rrect(ctx, -40, -70, 80, 140, 14); fill_stroke(ctx, '#15161c', 5); rrect(ctx, -32, -60, 64, 120, 8); col(ctx, '#2a3446'); ctx.fill()
+        p = 1 + 0.08*math.sin(lf*0.4)
+        ellipse(ctx, 0, -18, 22*p, 22*p, '#2ec27e', 0, 0.3); ellipse(ctx, 0, -18, 17, 17, '#ff9fb2', 3); text(ctx, 'М', 0, -11, 18, OUT)
+        text(ctx, 'Мама', 0, 24, 16, '#ffffff'); ellipse(ctx, 0, 46, 9, 9, '#2ec27e', 2)
+        ctx.restore()
+        for k in range(3):
+            ctx.arc(cx+50, cy+10, 60 + k*16, -0.8, 0.2); ctx.set_line_width(5); col(ctx, '#2ec27e', 0.8 - k*0.25); ctx.stroke()
+    ctx.restore()
+    ctx.arc(cx, cy, r, 0, 2*math.pi); ctx.set_line_width(6); col(ctx, OUT); ctx.stroke()
+
 def sh_choice(ctx, f, lf):
     paint_bg(ctx, 'checkpoint'); ctx.rectangle(0, 0, W, H); col(ctx, '#0b0c12', 0.75); ctx.fill()
     s = pop(f, 1862, 6); ctx.save(); ctx.translate(540, 330); ctx.scale(s, s); text(ctx, 'ЧТО ТЫ ВЫБЕРЕШЬ?', 0, 0, 64, '#f6c21c'); ctx.restore()
@@ -464,12 +490,12 @@ def sh_choice(ctx, f, lf):
         k = pop(f, t0, 7)
         ctx.push_group(); ctx.translate(540, y + 160); ctx.scale(k, k); ctx.translate(-540, -(y + 160))
         rrect(ctx, 60, y, 960, 320, 36); col(ctx, '#14151d'); ctx.fill_preserve(); ctx.set_line_width(8); col(ctx, c); ctx.stroke()
-        portrait(ctx, 230, y + 160, 120, st)
+        choice_pic(ctx, 230, y + 160, 120, int(num), lf)
         text(ctx, a, 630, y + 150, 38, '#ffffff'); text(ctx, b, 630, y + 200, 30, '#b9bccb')
-        ellipse(ctx, 950, y + 60, 36, 36, c, 5); text(ctx, num, 950, y + 76, 44, '#ffffff')
+        ctx.new_path(); ellipse(ctx, 950, y + 60, 36, 36, c, 5); text(ctx, num, 950, y + 76, 44, '#ffffff')
         ctx.pop_group_to_source(); ctx.paint()
     if f >= 1876:
-        ellipse(ctx, 540, 840, 34, 34, '#14151d', 5); text(ctx, 'или', 540, 848, 22, '#ffffff')
+        ctx.new_path(); ellipse(ctx, 540, 840, 34, 34, '#14151d', 5); text(ctx, 'или', 540, 848, 22, '#ffffff')
     if f >= 1900:
         a = min(1, (f-1900)/6); rrect(ctx, 170, 1260, 740, 80, 20); col(ctx, '#14151d', a); ctx.fill_preserve(); ctx.set_line_width(4); col(ctx, '#ffffff', 0.4*a); ctx.stroke()
         ctx.push_group(); text(ctx, 'ПИШИ 1 ИЛИ 2 В КОММЕНТАРИЯХ', 540, 1312, 32, '#ffffff'); ctx.pop_group_to_source(); ctx.paint_with_alpha(a)
