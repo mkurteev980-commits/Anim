@@ -110,7 +110,7 @@ def page_words(t0, t1, txt):
 def caption(ctx, f, page, y0=1530, size=80):
     t0, t1, lines = page
     if not (t0 <= f < t1): return
-    a = min(1, (f-t0+1)/2 if t0 > 0 else 1, (t1-f)/2)
+    a = 1
     setfont(ctx, size); sp0 = ctx.text_extents('  ').x_advance*1.05
     mw = max(sum(ctx.text_extents(w).x_advance for w, _, _ in line) + sp0*(len(line)-1) for line in lines)
     if mw > 990: size = size*990/mw

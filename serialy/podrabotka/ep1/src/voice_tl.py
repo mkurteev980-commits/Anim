@@ -3,11 +3,12 @@ import math, numpy as np
 
 FPS = 30
 N_SRC = 2130
-LEAD, GAP, TAIL = 5, 8, 10
+LEAD, GAP, TAIL = 3, 6, 7
+MIN_KEEP = 0.5          # a page may shrink to half its drawn length if the voice is shorter
 
 # (src_start, src_end, caption text, [(voice file, start s, end s), ...])
 PAGES = [
-    (0, 48, "НАЧАЛЬНИК *ЗАБИРАЕТ / ТВОЙ ПАСПОРТ", [('narr', 0.16, 1.92)]),
+    (0, 48, "НАЧАЛЬНИК *ЗАБИРАЕТ / ТВОЙ ПАСПОРТ", [('narr', 0.13, 1.92)]),
     (48, 100, "И ЗАПИРАЕТ ЕГО / В *СЕЙФ.", [('narr', 2.62, 4.12)]),
     (100, 160, "«ДЛЯ *ОФОРМЛЕНИЯ», / — УЛЫБАЕТСЯ ОН.", [('artur', 0.32, 1.48), ('narr', 4.37, 5.52)]),
     (160, 205, "НЕДЕЛЮ НАЗАД / В ШКОЛЬНОМ ЧАТЕ:", [('narr', 5.92, 7.76)]),
@@ -32,11 +33,33 @@ PAGES = [
     (1550, 1620, "«ОН НЕ ОТДАЁТ / *ПАСПОРТ!»", [('hero', 0.08, 1.76)]),
     (1620, 1680, "ОХРАННИК МОЛЧА / *ЗВОНИТ:", [('narr', 39.76, 41.36)]),
     (1680, 1740, "«АРТУР, ТУТ ТВОЙ / *ОПЯТЬ.»", [('guard', 0.08, 2.0)]),
-    (1740, 1800, "«ОТРАБОТАЕШЬ / *МЕСЯЦ —", [('artur', 12.08, 13.52)]),
-    (1800, 1860, "— И ВСЁ ВЕРНУ. / *ДОГОВОРИЛИСЬ?»", [('artur', 13.56, 15.76)]),
+    (1740, 1800, "«ОТРАБОТАЕШЬ МЕСЯЦ — / И ВСЁ *ВЕРНУ.»", [('artur', 12.08, 14.52)]),
+    (1800, 1860, "«*ДОГОВОРИЛИСЬ?»", [('artur', 14.8, 15.76)]),
     (1860, 1930, "ЧТО ТЫ / *ВЫБЕРЕШЬ?", [('narr', 41.6, 42.48)]),
     (1930, 2010, "ПИШИ *1 ИЛИ *2 / В КОММЕНТАРИЯХ.", [('narr', 42.70, 44.8)]),
 ]
+
+import wave as _wv
+_E = {}
+def _env(name):
+    if name not in _E:
+        w = _wv.open(f'vo/{name}.wav'); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float)/32768
+        hop = w.getframerate()//100
+        e = np.array([np.sqrt((x[i*hop:(i+1)*hop]**2).mean()) for i in range(len(x)//hop)]); _E[name] = e/e.max()
+    return _E[name]
+
+def snap(name, a, b, thr=0.035):
+    """move cut points out into real silence so no word is clipped."""
+    E = _env(name); ia, ib = int(a*100), int(b*100)
+    lo = max(0, ia - 45)
+    while ia > lo and E[ia-1] > thr: ia -= 1
+    ia = max(0, ia - 2)
+    hi = min(len(E), ib + 45)
+    while ib < hi and E[ib] > thr: ib += 1
+    ib = min(len(E), ib + 4)
+    return ia/100, ib/100
+
+PAGES = [(s, e, t, [(n,) + snap(n, a, b) for n, a, b in cl]) for s, e, t, cl in PAGES]
 
 def build():
     knots = [(0.0, 0.0)]; out = 0.0; prev_end = 0; clips = []; spans = []
@@ -44,11 +67,11 @@ def build():
         out += s - prev_end                      # untouched gap between pages
         if s - prev_end > 0: knots.append((out, float(s)))
         need = LEAD + sum((b - a)*FPS for _, a, b in cl) + GAP*(len(cl)-1) + TAIL
-        L = max(e - s, math.ceil(need))
-        t = out + LEAD; v0 = t
+        L = max((e - s)*MIN_KEEP, math.ceil(need))
+        t = out + LEAD; sp = []
         for name, a, b in cl:
-            clips.append((name, a, b, t/FPS)); t += (b - a)*FPS + GAP
-        spans.append((v0, t - GAP))
+            clips.append((name, a, b, t/FPS)); sp.append((t, t + (b - a)*FPS)); t += (b - a)*FPS + GAP
+        spans.append(sp)
         out += L; knots.append((out, float(e))); prev_end = e
     out += N_SRC - prev_end; knots.append((out, float(N_SRC)))
     return knots, int(round(out)), clips, spans
@@ -61,20 +84,24 @@ def src2out(fs): return float(np.interp(fs, _ks, _ko))
 def pages_src():
     """caption pages in source frames, word highlights spread over the spoken span."""
     res = []
-    for (s, e, text, cl), (v0, v1) in zip(PAGES, SPANS):
+    for (s, e, text, cl), sp in zip(PAGES, SPANS):
         lines = [l.split() for l in text.split('/')]
-        words = [w for l in lines for w in l]
-        lens = [len(w.replace('*', '')) + 2 for w in words]; tot = sum(lens); acc = 0; i = 0; L = []
-        for line in lines:
-            row = []
-            for w in line:
-                to = v0 + (v1 - v0)*acc/tot; acc += lens[i]; i += 1
-                row.append((w.replace('*', ''), out2src(to), '*' in w))
-            L.append(row)
+        groups = [lines] if len(sp) == 1 else [[l] for l in lines]      # one voice clip per caption line
+        L = []
+        for grp, (v0, v1) in zip(groups, sp):
+            v0 += 3; v1 -= 4                                              # skip the padded silence
+            words = [w for l in grp for w in l]
+            lens = [len(w.replace('*', '')) + 2 for w in words]; tot = sum(lens); acc = 0; i = 0
+            for line in grp:
+                row = []
+                for w in line:
+                    to = v0 + (v1 - v0)*acc/tot; acc += lens[i]; i += 1
+                    row.append((w.replace('*', ''), out2src(to), '*' in w))
+                L.append(row)
         res.append((s, e, L))
     return res
 
 if __name__ == '__main__':
     print('N_OUT', N_OUT, 'sec', N_OUT/FPS)
-    for (s, e, t, c), (v0, v1) in zip(PAGES, SPANS):
+    for (s, e, t, c), sp in zip(PAGES, SPANS):
         print(s, e, '->', round(src2out(s)), round(src2out(e)), t[:30])
